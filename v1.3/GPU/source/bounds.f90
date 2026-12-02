@@ -262,7 +262,7 @@ subroutine bounds
    use bounds_inl
    use boxes ,box34_p=>box34
    use colvars     ,only: use_colvars,ncvatomsmol,cvatomsmol
-   use plumed      ,only: lplumed
+   use plumed      ,only: lplumed,pl_wrapmol
    use parallel    ,only: gather_positions
    use molcul
    implicit none
@@ -308,6 +308,24 @@ subroutine bounds
             nlist = nlist + 1
             list(nlist) = k
 20          continue
+         end do
+         call boundslist(nlist,list)
+      end do
+
+   else if (lplumed.and.pl_wrapmol) then
+!
+!      keyword PLUMED-WRAPMOL: wrap molecule by molecule, as
+!      without PLUMED (every PLUMED variable must then use periodic
+!      boundary conditions). Without it nothing is wrapped while PLUMED
+!      is active, and the neighbour-list cells, which take one periodic
+!      image only, fail once an atom is more than one box length outside
+!      the box.
+!
+      do i = 1, nmol
+         nlist = 0
+         do j = imol(1,i), imol(2,i)
+            nlist = nlist + 1
+            list(nlist) = kmol(j)
          end do
          call boundslist(nlist,list)
       end do

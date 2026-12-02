@@ -21,6 +21,7 @@ submodule(plumed) PlumedImp
    use tinheader,only:ti_p,re_p
    use timestat
    use inform
+   use keys     ,only: nkey,keyline
    use domdec
    use parallel, only: get_domain_comm, get_root_comm
    use replicas
@@ -33,9 +34,22 @@ contains
       implicit none
       real(r_p),intent(in):: dt
 #ifdef PLUMED
-      integer i
+      integer i,inext
+      character*20  keyword
+      character*240 record
       ! Initiate plumed
       if (deb_Path) write(*,*) "plumed_init"
+
+      ! keyword PLUMED-WRAPMOL (see subroutine bounds)
+      pl_wrapmol = .false.
+      do i = 1, nkey
+         inext  = 1
+         record = keyline(i)
+         call gettext (record,keyword,inext)
+         call upcase (keyword)
+         if (keyword(1:15) .eq. 'PLUMED-WRAPMOL ')&
+            &pl_wrapmol = .true.
+      end do
 
       ! Allocate memory
       call prmem_requestm(pl_force,3,n)

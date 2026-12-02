@@ -10,6 +10,9 @@ module plumed
    implicit none
    integer  :: ncount = 0
    logical:: lplumed=.false.
+!     pl_wrapmol  wrap molecules into the box while PLUMED is active
+!                 (keyword PLUMED-WRAPMOL)
+   logical:: pl_wrapmol=.false.
    real(r_p) energyUnits
    real(r_p) lengthUnits
    real(r_p) timeUnits
