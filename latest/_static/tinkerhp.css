@@ -1,0 +1,21 @@
+/* CPU/GPU availability badges */
+.thpbadge {
+  display: inline-block;
+  padding: 0 0.45em;
+  border-radius: 0.35em;
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: middle;
+  color: var(--pst-color-on-surface);
+  background: var(--pst-color-surface);
+  border: 1px solid var(--pst-color-primary);
+}
+.thpbadge.thpno {
+  border-color: var(--pst-color-border);
+  color: var(--pst-color-text-muted);
+  text-decoration: line-through;
+}
+.thpbadge.thppartial {
+  border-style: dashed;
+}

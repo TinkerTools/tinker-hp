@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>CPU and GPU features &#8212; Tinker-HP v1.3.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/tinkerhp.css?v=1b45be8c" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../_static/documentation_options.js?v=e49d06fc"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/features';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Bibliography" href="bibliography.html" />
+    <link rel="prev" title="Keyword index" href="keywords.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="v1.3.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Tinker-HP v1.3.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../potential/index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../methods/index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../potential/index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../methods/index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="keywords.html">Keyword index</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">CPU and GPU features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">CPU and GPU features</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="cpu-and-gpu-features">
+<h1>CPU and GPU features<a class="headerlink" href="#cpu-and-gpu-features" title="Link to this heading">#</a></h1>
+<p>Availability of each feature in the CPU and GPU codes.</p>
+<div class="pst-scrollable-table-container"><table class="thpmatrix table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 8.0%" />
+<col style="width: 8.0%" />
+<col style="width: 54.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>CPU</p></th>
+<th class="head"><p>GPU</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Van der Waals term (parameters, scaling, cutoff)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Buffered 14-7 van der Waals</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Lennard-Jones van der Waals</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Long-range van der Waals correction</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Fixed point charges</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Permanent atomic multipoles (up to quadrupoles)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Ewald summation (smooth particle mesh Ewald)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Choice of the GPU kernels (RUN-MODE)</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Vacuum boundary condition of the Ewald sum (EWALD-BOUNDARY)</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>the GPU code stops when it is requested</p></td>
+</tr>
+<tr class="row-odd"><td><p>Induced dipole polarization (Thole damping)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Polarization solver: preconditioned conjugate gradient</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Polarization solver: Jacobi/DIIS</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>the GPU code stops on POLAR-ALG 2</p></td>
+</tr>
+<tr class="row-even"><td><p>Polarization solver: truncated conjugate gradient</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>the GPU code stops on POLAR-ALG 3; the CPU TCG computes no polarization virial and stops with charge penetration</p></td>
+</tr>
+<tr class="row-odd"><td><p>Polarization solver: divide and conquer Jacobi/DIIS</p></td>
+<td><p>yes</p></td>
+<td><p>partial</p></td>
+<td><p>GPU: no k-means blocks (CLUSTER-ALG 1), and stops with PME-PROCS or a RESPA1 integrator (RESPA1, BAOABRESPA1)</p></td>
+</tr>
+<tr class="row-even"><td><p>Induced dipole predictor</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>POLAR-PREDICT without a value: ASPC on the CPU, LSQR on the GPU; both codes select LSQR for any unrecognised value</p></td>
+</tr>
+<tr class="row-odd"><td><p>Number of stored induced dipole sets of the predictor</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>SVLS induced dipole predictor</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Sparse preconditioner of the conjugate gradient (USOLVE-CUTOFF, USOLVE-DIAGONAL)</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>the GPU PCG always uses the diagonal preconditioner</p></td>
+</tr>
+<tr class="row-even"><td><p>Thole value of a pair of atom types (POLPAIR)</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>the GPU code has no POLPAIR</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bond stretching</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Morse bond stretching</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Flat-bottom bond stretching</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Angle bending</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>MMFF94 force field</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Urey-Bradley, angle repulsion and quartic Urey-Bradley</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Stretch-bend coupling</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Angle-angle coupling</p></td>
+<td><p>yes</p></td>
+<td><p>partial</p></td>
+<td><p>computed on the host CPU, without a GPU kernel</p></td>
+</tr>
+<tr class="row-odd"><td><p>Out-of-plane bending</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Out-of-plane distance</p></td>
+<td><p>yes</p></td>
+<td><p>partial</p></td>
+<td><p>computed on the host CPU, without a GPU kernel</p></td>
+</tr>
+<tr class="row-odd"><td><p>Improper dihedral (CHARMM)</p></td>
+<td><p>yes</p></td>
+<td><p>partial</p></td>
+<td><p>the GPU code does not read the per-atom IMPROPER lines (negative atom numbers) of the key file</p></td>
+</tr>
+<tr class="row-even"><td><p>Improper torsion (AMBER)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Torsion</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Pi-orbital torsion</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Stretch-torsion coupling</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Angle-torsion coupling</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Switch of the angle-torsion term (ANGTORTERM)</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>not read by the GPU code, where the term is on whenever ANGTORS parameters apply</p></td>
+</tr>
+<tr class="row-even"><td><p>Torsion-torsion coupling (2D grid)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>the CPU code also reads Tinker 8 grids with up to three points per line in any order; the GPU code needs one point per line</p></td>
+</tr>
+<tr class="row-odd"><td><p>Switch of all the valence terms (VALENCETERM)</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Switch of all the nonbonded terms (NONBONDTERM)</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Charge penetration</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Thole damping of the direct field (AMOEBA+)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Charge transfer</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Geometry-dependent charge flux</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Switch of the charge flux (CHGFLXTERM)</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>the GPU code has no CHGFLXTERM keyword; charge flux is on whenever its parameters are present</p></td>
+</tr>
+<tr class="row-even"><td><p>Pauli repulsion (HIPPO)</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>the GPU code stops when repulsion parameters are present (REPULSIONTERM NONE to run without)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Damped dispersion (HIPPO), with optional PME</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>the GPU code stops when dispersion parameters are present (DISPERSIONTERM NONE to run without)</p></td>
+</tr>
+<tr class="row-even"><td><p>Long-range dispersion correction</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>the GPU code has no HIPPO dispersion</p></td>
+</tr>
+<tr class="row-odd"><td><p>Deep-HP machine learning potentials (FeNNol models)</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Deep-HP embedding of an ML region in a force field</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Distilled multiple time step with two ML models (DMTS)</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Programs analyze, dynamic, minimize, bar and pimd</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Program testgrad</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Programs pibar, radial and analyze_beads</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Key file, output and restart files</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Molecules wrapped together (WRAP-TOGETHER)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Separate processes for the reciprocal space (PME-PROCS)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Communication distance of the spatial decomposition (DD-CUTOFF)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Integrators VERLET, BEEMAN and BAOAB</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>GPU: REMOVE-INERTIA is ignored with the Langevin integrators (N_f keeps 3N), steered MD and aMD, and mixed or single precision builds have a smaller default LIST-BUFFER</p></td>
+</tr>
+<tr class="row-even"><td><p>Multiple time step integrators RESPA, RESPA1, BAOABRESPA, BAOABRESPA1</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>GPU: DSHORT defaults to 0.001 ps with RESPA and BAOABRESPA (0.00025 ps on the CPU)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hydrogen mass repartitioning</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Thermostats Bussi, Berendsen, Andersen and Langevin</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Nosé-Hoover-Langevin thermostats (NOSE_LGV, NOSE_MLGV)</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Barostats Bussi (stochastic cell rescaling, the default), Berendsen, Monte Carlo and Langevin piston</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Stochastic cell rescaling barostat (BAROSTAT BUSSI)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Semi-isotropic and anisotropic versions of the Bussi, Berendsen and Langevin piston barostats (PRESSURE)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>GPU: refused in a truncated octahedron</p></td>
+</tr>
+<tr class="row-odd"><td><p>Molecular Monte Carlo volume moves (VOLUME-SCALE)</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>the GPU code does not read VOLUME-SCALE; its Monte Carlo moves scale the atoms</p></td>
+</tr>
+<tr class="row-even"><td><p>Alchemical transformations (soft-core van der Waals, scaled electrostatics)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>without LAMBDADYN, the GPU code sets VDW-LAMBDA and ELE-LAMBDA from LAMBDA through the lambda path, the CPU code ignores LAMBDA; the HIPPO repulsion and dispersion are scaled on the CPU only (the GPU code refuses these terms)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Lambda dynamics and lambda-ABF (with Colvars)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>the GPU code stops without a Colvars input, the CPU code then keeps lambda fixed; the CPU code refuses PME-PROCS, the GPU code does not check it</p></td>
+</tr>
+<tr class="row-even"><td><p>Bennett acceptance ratio (program bar)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Path integral molecular dynamics (pimd program)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Quantum thermal bath and adaptive QTB</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>also with path integrals (pimd): PI-QTB and adaptive PI-QTB</p></td>
+</tr>
+<tr class="row-odd"><td><p>Batched colored noise generation of the QTB (QTB_BATCH_SIZE)</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>On-the-fly infrared spectra</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Holonomic constraints (RATTLE)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>single process only on the GPU (it stops with several MPI processes); RATTLE-PLANE, RATTLE-LINE and RATTLE-ORIGIN are not implemented: ignored by the CPU, refused by the GPU</p></td>
+</tr>
+<tr class="row-even"><td><p>Geometric restraints</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Colvars interface</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>refuses the Monte Carlo barostat, whose trial energy has no bias</p></td>
+</tr>
+<tr class="row-even"><td><p>PLUMED interface</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>refuses the Monte Carlo barostat, whose trial energy has no bias</p></td>
+</tr>
+<tr class="row-odd"><td><p>Steered molecular dynamics</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>SMDFOL writes no file on the GPU</p></td>
+</tr>
+<tr class="row-even"><td><p>Accelerated MD and Gaussian accelerated MD</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Groups of atoms and group weights</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Switches of the group treatment of multipoles and polarization (NO-GROUP-MPOLE, NO-GROUP-POLAR)</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>QM/MM with electrostatic or polarizable embedding (Python interface)</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>the QM/MM entry points (thp_set_qm_atoms, thp_qmmm_*) exist in the CPU library only</p></td>
+</tr>
+<tr class="row-even"><td><p>Python interface (tinkerhp package)</p></td>
+<td><p>yes</p></td>
+<td><p>partial</p></td>
+<td><p>GPU: no views of the arrays (positions, velocities, accelerations, masses, atomic_numbers, group_list), energy_terms(), compute_fresh_energy(), broadcast() or QM/MM (they raise NotImplementedError), and plumed_stop_step is always 0; alchemical changes, groups, splitting operators, minimize() and replicas are available; one MPI process per replica (a single process without replicas), in MPI_COMM_WORLD only</p></td>
+</tr>
+<tr class="row-odd"><td><p>Replicas in the Python interface</p></td>
+<td><p>yes</p></td>
+<td><p>partial</p></td>
+<td><p>GPU: one MPI process per replica; the replica index is known after initialize()</p></td>
+</tr>
+<tr class="row-even"><td><p>Andersen thermostat</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>refused by the GPU code on the device</p></td>
+</tr>
+<tr class="row-odd"><td><p>Truncated octahedron cell (OCTAHEDRON)</p></td>
+<td><p>no</p></td>
+<td><p>partial</p></td>
+<td><p>GPU: with a single MPI process, not with Colvars, isotropic pressure control only</p></td>
+</tr>
+<tr class="row-even"><td><p>Width of the flat-bottom bonds (FLATBTM-DELTA)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Global cutoff and taper keywords (CUTOFF, TAPER)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Truncated cutoffs without switching (TRUNCATE)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Seed of the random numbers (RANDOMSEED)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>without RANDOMSEED, both codes seed from the clock plus the MPI rank (11 times the rank on the GPU); the GPU also seeds cuRAND and a stream shared by the processes, independent of their number</p></td>
+</tr>
+<tr class="row-even"><td><p>Virial and pressure in any ensemble (VIRIALTERM)</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p>the CPU code always computes the virial</p></td>
+</tr>
+<tr class="row-odd"><td><p>Finite difference dE/dV (VIRNUM)</p></td>
+<td><p>partial</p></td>
+<td><p>partial</p></td>
+<td><p>read by both codes, which print a notice that it has no effect; the pressure comes from the virial</p></td>
+</tr>
+<tr class="row-even"><td><p>Kinetic energy of the target temperature in the pressure (KIN_PRES_AVG)</p></td>
+<td><p>partial</p></td>
+<td><p>no</p></td>
+<td><p>CPU: read but has no effect (the code using it is commented out); it prints a notice</p></td>
+</tr>
+<tr class="row-odd"><td><p>Interval of the restart file (DUMPDYN)</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Umbrella sampling output of the distance restraints (U-SAMPLING)</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p>dynamic on a single process only (the other programs print a notice and ignore it); turns itself off with a save interval below 0.5 ps</p></td>
+</tr>
+<tr class="row-odd"><td><p>Precomputed pair tensors in the divide and conquer solver (PRECOMPUTE)</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+<td><p>the CPU code reads PRECOMPUTE, prints a notice and ignores it; the GPU code stops with PRECOMPUTE 1 and POLAR-ALG 5</p></td>
+</tr>
+<tr class="row-even"><td><p>Active and inactive atoms (ACTIVE, INACTIVE, SPHERE)</p></td>
+<td><p>yes</p></td>
+<td><p>partial</p></td>
+<td><p>GPU: the van der Waals, charge, multipole, polarization and charge transfer terms also compute the pairs of inactive atoms (constant energy, same forces on the active atoms)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Minimize without a new coordinate file (NO-MINIMIZE-XYZ)</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Unversioned file names (NOVERSION)</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>the GPU code prints a notice that the keyword is retired; its files are always versioned</p></td>
+</tr>
+<tr class="row-odd"><td><p>Choice of the spatial and FFT decompositions (DECOMP3D, DECOMPFFT-GRID, DECOMPFFT-OPTIM)</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>default FFT grid: fitted to the nodes on the CPU, chosen by 2DECOMP&amp;FFT on the GPU (DECOMPFFT-OPTIM is then the default)</p></td>
+</tr>
+<tr class="row-even"><td><p>Slab decomposition along z (DECOMP1D)</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="keywords.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Keyword index</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="bibliography.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Bibliography</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/reference/features.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Sorbonne Université, Washington University in Saint Louis, University of Texas at Austin.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

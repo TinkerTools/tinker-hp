@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Programs &#8212; Tinker-HP v1.3.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/tinkerhp.css?v=1b45be8c" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../_static/documentation_options.js?v=e49d06fc"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"tex": {"macros": {"kw": ["\\style{font-size:80%}{\\texttt{#1}}", 1]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'getting-started/programs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Python interface" href="python.html" />
+    <link rel="prev" title="Running" href="running.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="v1.3.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Tinker-HP v1.3.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../potential/index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../methods/index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../potential/index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../methods/index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="files.html">Input and output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running.html">Running</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python interface</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Getting started</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Programs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="programs">
+<h1>Programs<a class="headerlink" href="#programs" title="Link to this heading">#</a></h1>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>All the programs take the coordinate file and the optional <code class="docutils literal notranslate"><span class="pre">-k</span></code> key file
+(<a class="reference internal" href="running.html"><span class="doc">Running</span></a>), followed by the arguments below, in this order.</p>
+<section id="dynamic">
+<h2><code class="docutils literal notranslate"><span class="pre">dynamic</span></code><a class="headerlink" href="#dynamic" title="Link to this heading">#</a></h2>
+<p>Molecular dynamics.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>steps</p></td>
+<td><p>number of time steps</p></td>
+</tr>
+<tr class="row-odd"><td><p>time step</p></td>
+<td><p>in fs</p></td>
+</tr>
+<tr class="row-even"><td><p>dump interval</p></td>
+<td><p>time between two written frames, in ps</p></td>
+</tr>
+<tr class="row-odd"><td><p>ensemble</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code> NVE, <code class="docutils literal notranslate"><span class="pre">2</span></code> NVT, <code class="docutils literal notranslate"><span class="pre">4</span></code> NPT (periodic systems only)</p></td>
+</tr>
+<tr class="row-even"><td><p>temperature</p></td>
+<td><p>in K (NVT and NPT, periodic systems only)</p></td>
+</tr>
+<tr class="row-odd"><td><p>pressure</p></td>
+<td><p>in atm (NPT, periodic systems only)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The ensemble, temperature and pressure are read only for a periodic system;
+a non periodic system takes the first three arguments and runs in the NVE
+ensemble.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mpirun<span class="w"> </span>-np<span class="w"> </span><span class="m">16</span><span class="w"> </span>dynamic<span class="w"> </span>water.xyz<span class="w"> </span><span class="m">100000</span><span class="w"> </span><span class="m">2</span>.0<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">300</span><span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p>runs, for a periodic system, 100 000 steps of 2 fs (200 ps) at 300 K and 1 atm, writing a frame
+every 10 ps. The integrator, thermostat and barostat are chosen in the key
+file (<a class="reference internal" href="../methods/index.html"><span class="doc">Methods</span></a>).</p>
+</section>
+<section id="minimize">
+<h2><code class="docutils literal notranslate"><span class="pre">minimize</span></code><a class="headerlink" href="#minimize" title="Link to this heading">#</a></h2>
+<p>Energy minimization with the limited memory BFGS algorithm, until the root
+mean square gradient per atom is below the given value (kcal/mol/Å). The
+minimized coordinates are written to a new version of the coordinate file
+(<code class="docutils literal notranslate"><span class="pre">water.xyz_2</span></code>).</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mpirun<span class="w"> </span>-np<span class="w"> </span><span class="m">16</span><span class="w"> </span>minimize<span class="w"> </span>water.xyz<span class="w"> </span><span class="m">0</span>.1
+</pre></div>
+</div>
+<p>Every <a class="reference internal" href="files.html#kw-printout" title="kw-printout"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">PRINTOUT</span></code></a> iterations (1 by default) the energy and gradient are
+printed, and every <a class="reference internal" href="#kw-writeout" title="kw-writeout"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">WRITEOUT</span></code></a> iterations the current coordinates are
+written to that new version. With <a class="reference internal" href="#kw-save-cycle" title="kw-save-cycle"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">SAVE-CYCLE</span></code></a> they go
+instead to one numbered file per save (<code class="docutils literal notranslate"><span class="pre">water.001</span></code>, …), or are appended to
+<code class="docutils literal notranslate"><span class="pre">water.arc</span></code> with <a class="reference internal" href="files.html#kw-archive" title="kw-archive"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ARCHIVE</span></code></a>. At each write, the run stops if a file
+<code class="docutils literal notranslate"><span class="pre">water.end</span></code> or <code class="docutils literal notranslate"><span class="pre">tinker.end</span></code> exists (<code class="docutils literal notranslate"><span class="pre">water.end</span></code> is then deleted).</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-writeout">
+<span class="sig-name descname"><span class="pre">WRITEOUT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-writeout" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>1 (GPU 25)</p>
+<p>Interval, in iterations of <code class="docutils literal notranslate"><span class="pre">minimize</span></code>, between two writes of the
+intermediate coordinates; the last iteration is always written. The GPU code
+also accepts the spelling <code class="docutils literal notranslate"><span class="pre">IWRITE</span></code>, and its keyword <a class="reference internal" href="#kw-no-minimize-xyz" title="kw-no-minimize-xyz"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">NO-MINIMIZE-XYZ</span></code></a> skips
+the new version of the coordinate file (the intermediate coordinates are
+then written only when <a class="reference internal" href="#kw-writeout" title="kw-writeout"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">WRITEOUT</span></code></a> is given).</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-save-cycle">
+<span class="sig-name descname"><span class="pre">SAVE-CYCLE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-save-cycle" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Writes the intermediate coordinates of <code class="docutils literal notranslate"><span class="pre">minimize</span></code> to one file per write,
+numbered by the iteration (<code class="docutils literal notranslate"><span class="pre">water.001</span></code>, …), or appends them to <code class="docutils literal notranslate"><span class="pre">water.arc</span></code>
+with <a class="reference internal" href="files.html#kw-archive" title="kw-archive"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ARCHIVE</span></code></a>, instead of rewriting the new version of the coordinate
+file. It has no effect on <code class="docutils literal notranslate"><span class="pre">dynamic</span></code>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-no-minimize-xyz">
+<span class="sig-name descname"><span class="pre">NO-MINIMIZE-XYZ</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-no-minimize-xyz" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Does not write the minimized coordinates to a new version of the coordinate
+file. The intermediate coordinates are still written there with
+<a class="reference internal" href="#kw-writeout" title="kw-writeout"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">WRITEOUT</span></code></a>, or to numbered files with <a class="reference internal" href="#kw-save-cycle" title="kw-save-cycle"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">SAVE-CYCLE</span></code></a>; without either,
+<code class="docutils literal notranslate"><span class="pre">minimize</span></code> writes no coordinate file.</p>
+</dd></dl>
+
+<p>The optimizer works on the Cartesian coordinates multiplied by 12, and each
+iteration does a line search along the L-BFGS direction. It stops on the RMS
+gradient given on the command line (<code class="docutils literal notranslate"><span class="pre">SmallGrad</span></code>), on <a class="reference internal" href="#kw-fctmin" title="kw-fctmin"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">FCTMIN</span></code></a>
+(<code class="docutils literal notranslate"><span class="pre">SmallFct</span></code>), on <a class="reference internal" href="#kw-maxiter" title="kw-maxiter"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">MAXITER</span></code></a> (<code class="docutils literal notranslate"><span class="pre">IterLimit</span></code>), or after two successive failed
+line searches. The keywords below are rarely needed; the two codes share
+them and their defaults.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-lbfgs-vectors">
+<span class="sig-name descname"><span class="pre">LBFGS-VECTORS</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-lbfgs-vectors" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>the smaller of 20 and 3 times the number of atoms</p>
+<p>Number of previous steps stored to build the L-BFGS direction. 0 gives the
+steepest descent; a negative value or one above the default is reset to the
+default, with a message.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-steepest-descent">
+<span class="sig-name descname"><span class="pre">STEEPEST-DESCENT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-steepest-descent" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Minimizes along the gradient (same as <code class="docutils literal notranslate"><span class="pre">LBFGS-VECTORS</span> <span class="pre">0</span></code>). Of
+<a class="reference internal" href="#kw-lbfgs-vectors" title="kw-lbfgs-vectors"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">LBFGS-VECTORS</span></code></a> and <a class="reference internal" href="#kw-steepest-descent" title="kw-steepest-descent"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">STEEPEST-DESCENT</span></code></a>, the last one in the key file
+is used.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-maxiter">
+<span class="sig-name descname"><span class="pre">MAXITER</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-maxiter" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>1000000</p>
+<p>Maximum number of iterations of <code class="docutils literal notranslate"><span class="pre">minimize</span></code>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-fctmin">
+<span class="sig-name descname"><span class="pre">FCTMIN</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-fctmin" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>-1000000000  ·  <strong>Units: </strong>kcal/mol</p>
+<p>Stops the minimization when the energy falls to this value or below.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-stepmax">
+<span class="sig-name descname"><span class="pre">STEPMAX</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-stepmax" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>5.0</p>
+<p>Maximum step of the line search, as the length of the displacement of all
+the atoms together in the scaled coordinates (12 times the Cartesian ones):
+5.0 is about 0.42 Å.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-stepmin">
+<span class="sig-name descname"><span class="pre">STEPMIN</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-stepmin" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1e-16</p>
+<p>Minimum step of the line search, in the same scaled coordinates as
+<a class="reference internal" href="#kw-stepmax" title="kw-stepmax"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">STEPMAX</span></code></a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-cappa">
+<span class="sig-name descname"><span class="pre">CAPPA</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-cappa" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.9</p>
+<p>Accuracy of the line search, between 0 and 1: a step is accepted when the
+energy has decreased and the gradient along the search direction has fallen
+below this fraction of its initial value. A smaller value gives more exact
+line searches, at the cost of more energy evaluations; 0 is read as 0.1.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-slopemax">
+<span class="sig-name descname"><span class="pre">SLOPEMAX</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-slopemax" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>10000</p>
+<p>When the gradient along the search direction grows by more than this factor
+over the first step of a line search, the step is divided by 10 and the line
+search restarts (<code class="docutils literal notranslate"><span class="pre">ScaleStep</span></code>).</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-angmax">
+<span class="sig-name descname"><span class="pre">ANGMAX</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-angmax" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>180  ·  <strong>Units: </strong>degree</p>
+<p>Maximum angle between the search direction and the downhill gradient; a
+larger angle skips the line search (<code class="docutils literal notranslate"><span class="pre">WideAngle</span></code>). The default never does.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-intmax">
+<span class="sig-name descname"><span class="pre">INTMAX</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-intmax" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>5</p>
+<p>Maximum number of cubic interpolations in one line search.</p>
+</dd></dl>
+
+</section>
+<section id="analyze">
+<h2><code class="docutils literal notranslate"><span class="pre">analyze</span></code><a class="headerlink" href="#analyze" title="Link to this heading">#</a></h2>
+<p>Energy analysis of the structure, or of each frame of an archive or <code class="docutils literal notranslate"><span class="pre">.dcd</span></code>
+trajectory, with one or more letters:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Letter</p></th>
+<th class="head"><p>Output</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>total potential energy and its components</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">D</span></code></p></td>
+<td><p>total dipole moment</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">M</span></code></p></td>
+<td><p>dipole moments of the molecules</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mpirun<span class="w"> </span>-np<span class="w"> </span><span class="m">16</span><span class="w"> </span>analyze<span class="w"> </span>water.xyz<span class="w"> </span>E
+</pre></div>
+</div>
+</section>
+<section id="bar">
+<h2><code class="docutils literal notranslate"><span class="pre">bar</span></code><a class="headerlink" href="#bar" title="Link to this heading">#</a></h2>
+<p>Free energy differences by the Bennett acceptance ratio, in two stages.</p>
+<ol class="arabic">
+<li><p><code class="docutils literal notranslate"><span class="pre">bar</span> <span class="pre">1</span></code> computes, for the frames of two trajectories, their energies with
+both Hamiltonians, and writes them in a <code class="docutils literal notranslate"><span class="pre">.bar</span></code> file. It takes, for each
+state, its coordinates (and trajectory), key file and temperature. The
+trajectory of a state is <code class="docutils literal notranslate"><span class="pre">statea.arc</span></code> (run <code class="docutils literal notranslate"><span class="pre">dynamic</span></code> with <a class="reference internal" href="files.html#kw-archive" title="kw-archive"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ARCHIVE</span></code></a>)
+or <code class="docutils literal notranslate"><span class="pre">statea.dcd</span></code> (with <a class="reference internal" href="files.html#kw-dcdio" title="kw-dcdio"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">DCDIO</span></code></a>):</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mpirun<span class="w"> </span>-np<span class="w"> </span><span class="m">16</span><span class="w"> </span>bar<span class="w"> </span><span class="m">1</span><span class="w"> </span>statea.xyz<span class="w"> </span>-k<span class="w"> </span>statea.key<span class="w"> </span><span class="m">300</span><span class="w"> </span>stateb.xyz<span class="w"> </span>-k<span class="w"> </span>stateb.key<span class="w"> </span><span class="m">300</span>
+</pre></div>
+</div>
+<p>The key file of a state is the first <code class="docutils literal notranslate"><span class="pre">-k</span></code> after its coordinates; without
+one, the last <code class="docutils literal notranslate"><span class="pre">-k</span></code> before them (so a single <code class="docutils literal notranslate"><span class="pre">-k</span></code> after the first state
+applies to both); without any, the key file of the same name.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bar</span> <span class="pre">2</span></code> computes the free energy difference from the <code class="docutils literal notranslate"><span class="pre">.bar</span></code> file,
+optionally followed by the first frame, last frame and step of each
+trajectory (otherwise asked):</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mpirun<span class="w"> </span>-np<span class="w"> </span><span class="m">1</span><span class="w"> </span>bar<span class="w"> </span><span class="m">2</span><span class="w"> </span>statea.bar
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="pimd">
+<h2><code class="docutils literal notranslate"><span class="pre">pimd</span></code><a class="headerlink" href="#pimd" title="Link to this heading">#</a></h2>
+<p>Path integral molecular dynamics, for the nuclear quantum effects. The
+arguments are those of <code class="docutils literal notranslate"><span class="pre">dynamic</span></code>, for a periodic system and with the
+ensembles <code class="docutils literal notranslate"><span class="pre">2</span></code> (NVT) and <code class="docutils literal notranslate"><span class="pre">4</span></code> (NPT) only (otherwise the run stops). It uses the BAOAB integrators and, for NPT, the Langevin barostat;
+the number of beads and the quantum methods are set in the key file
+(methods, Quantum-HP).</p>
+</section>
+<section id="testgrad">
+<h2><code class="docutils literal notranslate"><span class="pre">testgrad</span></code><a class="headerlink" href="#testgrad" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>Checks the gradient of each energy term, analytically and by finite
+differences:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Y</span></code>/<code class="docutils literal notranslate"><span class="pre">N</span></code></p></td>
+<td><p>compute the analytical gradient</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Y</span></code>/<code class="docutils literal notranslate"><span class="pre">N</span></code></p></td>
+<td><p>compute the numerical gradient</p></td>
+</tr>
+<tr class="row-even"><td><p>step</p></td>
+<td><p>finite difference step, in Å (only with the numerical gradient; <span class="math notranslate nohighlight">\(\le 0\)</span> gives <span class="math notranslate nohighlight">\(10^{-5}\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Y</span></code>/<code class="docutils literal notranslate"><span class="pre">N</span></code></p></td>
+<td><p>print the breakdown by term (only for more than 100 atoms; otherwise always printed)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mpirun<span class="w"> </span>-np<span class="w"> </span><span class="m">4</span><span class="w"> </span>testgrad<span class="w"> </span>water.xyz<span class="w"> </span>Y<span class="w"> </span>Y<span class="w"> </span><span class="m">0</span>.0001<span class="w"> </span>Y
+</pre></div>
+</div>
+</section>
+<section id="gpu-only">
+<h2>GPU only<a class="headerlink" href="#gpu-only" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge thpno">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>The GPU code has three more programs:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">pibar</span></code>: Bennett acceptance ratio for path integral simulations, in the
+two stages of <code class="docutils literal notranslate"><span class="pre">bar</span></code>. <code class="docutils literal notranslate"><span class="pre">pibar</span> <span class="pre">1</span></code> takes the same arguments as <code class="docutils literal notranslate"><span class="pre">bar</span> <span class="pre">1</span></code>
+(coordinates, key file and temperature of each state, with the same <code class="docutils literal notranslate"><span class="pre">-k</span></code>
+rule). <code class="docutils literal notranslate"><span class="pre">pibar</span> <span class="pre">2</span></code> takes</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pibar<span class="w"> </span><span class="m">2</span><span class="w"> </span>file.bar<span class="w"> </span><span class="o">[</span>Y<span class="p">|</span>N<span class="o">]</span><span class="w"> </span><span class="o">[</span>startA<span class="w"> </span>stopA<span class="w"> </span>stepA<span class="o">]</span><span class="w"> </span><span class="o">[</span>startB<span class="w"> </span>stopB<span class="w"> </span>stepB<span class="o">]</span>
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">Y</span></code> or <code class="docutils literal notranslate"><span class="pre">N</span></code> says whether to use the contraction file <code class="docutils literal notranslate"><span class="pre">file.bar.ctr</span></code>
+(asked when the answer is missing and that file exists). This slot is
+always reserved, so the frames of the trajectories are the arguments 4 to
+6 and 7 to 9 (counting the <code class="docutils literal notranslate"><span class="pre">2</span></code>), one later than for <code class="docutils literal notranslate"><span class="pre">bar</span> <span class="pre">2</span></code>.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">radial</span></code>: radial distribution function between two atom names or type
+numbers over the frames of an archive or <code class="docutils literal notranslate"><span class="pre">.dcd</span></code> trajectory. Its arguments
+are the first frame, last frame and step, the two names or types, the
+maximum distance in Å (non periodic systems only, 10 by default), the bin
+width in Å (0.01 by default) and <code class="docutils literal notranslate"><span class="pre">Y</span></code> to include the intramolecular pairs
+(<code class="docutils literal notranslate"><span class="pre">N</span></code> by default).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">analyze_beads</span></code>: energy analysis (<code class="docutils literal notranslate"><span class="pre">E</span></code> only) of the bead trajectories
+<code class="docutils literal notranslate"><span class="pre">water_beads001.arc</span></code>, <code class="docutils literal notranslate"><span class="pre">water_beads002.arc</span></code>, … (or <code class="docutils literal notranslate"><span class="pre">.dcd</span></code> with
+<a class="reference internal" href="files.html#kw-dcdio" title="kw-dcdio"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">DCDIO</span></code></a>), written by <code class="docutils literal notranslate"><span class="pre">pimd</span></code> with <a class="reference internal" href="files.html#kw-archive" title="kw-archive"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ARCHIVE</span></code></a> (or <a class="reference internal" href="files.html#kw-dcdio" title="kw-dcdio"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">DCDIO</span></code></a>); its arguments
+are the analysis letter and the temperature of the trajectory in K.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="running.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Running</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="python.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Python interface</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic"><code class="docutils literal notranslate"><span class="pre">dynamic</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#minimize"><code class="docutils literal notranslate"><span class="pre">minimize</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analyze"><code class="docutils literal notranslate"><span class="pre">analyze</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bar"><code class="docutils literal notranslate"><span class="pre">bar</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pimd"><code class="docutils literal notranslate"><span class="pre">pimd</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testgrad"><code class="docutils literal notranslate"><span class="pre">testgrad</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gpu-only">GPU only</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/getting-started/programs.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Sorbonne Université, Washington University in Saint Louis, University of Texas at Austin.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

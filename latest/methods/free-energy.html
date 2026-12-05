@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Alchemical free energies &#8212; Tinker-HP v1.3.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/tinkerhp.css?v=1b45be8c" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../_static/documentation_options.js?v=e49d06fc"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"tex": {"macros": {"kw": ["\\style{font-size:80%}{\\texttt{#1}}", 1]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'methods/free-energy';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Enhanced sampling" href="sampling.html" />
+    <link rel="prev" title="Constraints and restraints" href="constraints.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="v1.3.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Tinker-HP v1.3.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../potential/index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../potential/index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="integrators.html">Integrators and multiple time steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembles.html">Thermostats and barostats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constraints.html">Constraints and restraints</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Alchemical free energies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sampling.html">Enhanced sampling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quantum.html">Nuclear quantum effects (Quantum-HP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qmmm.html">QM/MM</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Methods</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Alchemical free energies</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="alchemical-free-energies">
+<h1>Alchemical free energies<a class="headerlink" href="#alchemical-free-energies" title="Link to this heading">#</a></h1>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>Alchemical free energy calculations (solvation, binding) switch off the
+interactions of a group of atoms, the “ligand”, with the rest of the system,
+through a coupling parameter <span class="math notranslate nohighlight">\(\lambda\)</span> that goes from 1 (fully coupled) to 0
+(decoupled). Tinker-HP scales the van der Waals and the electrostatic
+interactions with separate parameters <span class="math notranslate nohighlight">\(\lambda_{\mathrm{vdw}}\)</span> and
+<span class="math notranslate nohighlight">\(\lambda_{\mathrm{ele}}\)</span>, which can be set for a series of fixed-<span class="math notranslate nohighlight">\(\lambda\)</span>
+simulations, or follow a single <span class="math notranslate nohighlight">\(\lambda\)</span> that is itself a dynamic variable
+(lambda dynamics, lambda-ABF).</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-ligand">
+<span class="sig-name descname"><span class="pre">LIGAND</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-ligand" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>list of atoms and ranges  ·  <strong>Default: </strong>none</p>
+<p>Alchemical atoms: positive numbers are atoms, a negative number followed by
+a positive one is a range (<code class="docutils literal notranslate"><span class="pre">LIGAND</span> <span class="pre">-1</span> <span class="pre">24</span></code> for atoms 1 to 24). Several lines
+add up.</p>
+</dd></dl>
+
+<section id="van-der-waals-soft-core">
+<h2>Van der Waals: soft-core<a class="headerlink" href="#van-der-waals-soft-core" title="Link to this heading">#</a></h2>
+<p>The van der Waals interactions of the ligand with its environment are scaled
+by <span class="math notranslate nohighlight">\(\lambda_{\mathrm{vdw}}\)</span> with a soft-core form, which removes the
+singularity at <span class="math notranslate nohighlight">\(r = 0\)</span> when the interactions vanish. By default the
+interactions within the ligand are kept intact (“decoupling”); with
+<a class="reference internal" href="#kw-vdw-annihilate" title="kw-vdw-annihilate"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">VDW-ANNIHILATE</span></code></a> they are scaled too.</p>
+<p>For the buffered 14-7 potential <a class="reference internal" href="../potential/vdw.html#equation-vdw-buffered147">Eq. (14)</a>, with
+<span class="math notranslate nohighlight">\(\rho = r/R^0_{ij}\)</span> and <span class="math notranslate nohighlight">\(s = \alpha_{\mathrm{sc}}(1 - \lambda_{\mathrm{vdw}})^2\)</span>:</p>
+<div class="math notranslate nohighlight" id="equation-alch-sc-hal">
+<span class="eqno">(53)<a class="headerlink" href="#equation-alch-sc-hal" title="Link to this equation">#</a></span>\[
+u_{ij}(r) = \varepsilon_{ij}\, \lambda_{\mathrm{vdw}}^{\,n}\;
+\frac{(1+\delta)^7}{s + (\rho + \delta)^7}
+\left(\frac{1+\gamma}{s + \rho^7 + \gamma} - 2\right)
+\]</div>
+<p>For the Lennard-Jones potential <a class="reference internal" href="../potential/vdw.html#equation-vdw-lj">Eq. (15)</a>, the distance is replaced by
+the soft-core distance</p>
+<div class="math notranslate nohighlight" id="equation-alch-sc-lj">
+<span class="eqno">(54)<a class="headerlink" href="#equation-alch-sc-lj" title="Link to this equation">#</a></span>\[
+r_{\mathrm{sc}} = R^0_{ij}\left[\frac{\alpha_{\mathrm{sc}}}{2^{k/6}}
+(1 - \lambda_{\mathrm{vdw}})^{s_{\mathrm{exp}}} + \rho^{k}\right]^{1/k},
+\qquad
+u_{ij}(r) = \lambda_{\mathrm{vdw}}^{\,t}\, \varepsilon_{ij}
+\left[\left(\frac{R^0_{ij}}{r_{\mathrm{sc}}}\right)^{12}
+- 2\left(\frac{R^0_{ij}}{r_{\mathrm{sc}}}\right)^{6}\right]
+\]</div>
+<p>The long-range correction <a class="reference internal" href="../potential/vdw.html#equation-vdw-lrc">Eq. (19)</a> follows the scaling of the
+ligand’s interactions; it is linear in <span class="math notranslate nohighlight">\(\lambda_{\mathrm{vdw}}\)</span>, and with
+lambda dynamics its derivative is added to
+<span class="math notranslate nohighlight">\(\partial E/\partial \lambda_{\mathrm{vdw}}\)</span>. The HIPPO repulsion and dispersion of the ligand pairs
+(the same pairs as above) are scaled by <span class="math notranslate nohighlight">\(\lambda_{\mathrm{vdw}}\)</span> too (CPU
+only: the GPU code refuses these terms): the repulsion energy is multiplied
+by the soft-core factor
+<span class="math notranslate nohighlight">\(\lambda_{\mathrm{vdw}}\, r/\sqrt{1 - \lambda_{\mathrm{vdw}} + r^2}\)</span> (<span class="math notranslate nohighlight">\(r\)</span> in
+Å), the dispersion energy by <span class="math notranslate nohighlight">\(\lambda_{\mathrm{vdw}}\)</span>.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-vdw-lambda">
+<span class="sig-name descname"><span class="pre">VDW-LAMBDA</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-vdw-lambda" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p><span class="math notranslate nohighlight">\(\lambda_{\mathrm{vdw}}\)</span> of a fixed-<span class="math notranslate nohighlight">\(\lambda\)</span> simulation.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-vdw-sc-alpha">
+<span class="sig-name descname"><span class="pre">VDW-SC-ALPHA</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-vdw-sc-alpha" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.3</p>
+<p>Soft-core parameter <span class="math notranslate nohighlight">\(\alpha_{\mathrm{sc}}\)</span> of <a class="reference internal" href="#equation-alch-sc-hal">Eq. (53)</a> and
+<a class="reference internal" href="#equation-alch-sc-lj">Eq. (54)</a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-vdw-sc-exp">
+<span class="sig-name descname"><span class="pre">VDW-SC-EXP</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-vdw-sc-exp" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>2.0</p>
+<p>Exponent <span class="math notranslate nohighlight">\(n\)</span> of <span class="math notranslate nohighlight">\(\lambda_{\mathrm{vdw}}\)</span> in the buffered 14-7 soft-core
+<a class="reference internal" href="#equation-alch-sc-hal">Eq. (53)</a>. The defaults of <code class="docutils literal notranslate"><span class="pre">VDW-SC-ALPHA</span></code> and <code class="docutils literal notranslate"><span class="pre">VDW-SC-EXP</span></code> differ
+from those of Tinker 8 (0.7 and 5).</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-vdw-sc-k">
+<span class="sig-name descname"><span class="pre">VDW-SC-K</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-vdw-sc-k" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>6.0</p>
+<p>Power <span class="math notranslate nohighlight">\(k\)</span> of the Lennard-Jones soft-core distance <a class="reference internal" href="#equation-alch-sc-lj">Eq. (54)</a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-vdw-sc-s">
+<span class="sig-name descname"><span class="pre">VDW-SC-S</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-vdw-sc-s" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>2.0</p>
+<p>Exponent <span class="math notranslate nohighlight">\(s_{\mathrm{exp}}\)</span> of <span class="math notranslate nohighlight">\((1 - \lambda_{\mathrm{vdw}})\)</span> in
+<a class="reference internal" href="#equation-alch-sc-lj">Eq. (54)</a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-vdw-sc-t">
+<span class="sig-name descname"><span class="pre">VDW-SC-T</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-vdw-sc-t" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Exponent <span class="math notranslate nohighlight">\(t\)</span> of <span class="math notranslate nohighlight">\(\lambda_{\mathrm{vdw}}\)</span> in <a class="reference internal" href="#equation-alch-sc-lj">Eq. (54)</a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-vdw-annihilate">
+<span class="sig-name descname"><span class="pre">VDW-ANNIHILATE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-vdw-annihilate" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off (decoupling)</p>
+<p>Scales also the van der Waals interactions within the ligand.</p>
+</dd></dl>
+
+</section>
+<section id="electrostatics">
+<h2>Electrostatics<a class="headerlink" href="#electrostatics" title="Link to this heading">#</a></h2>
+<p>The electrostatic parameters of the ligand atoms are multiplied by
+<span class="math notranslate nohighlight">\(\lambda_{\mathrm{ele}}\)</span>: charges, multipoles, polarizabilities, and the
+charge penetration and charge flux parameters. The interactions of the ligand
+with its environment therefore scale as <span class="math notranslate nohighlight">\(\lambda_{\mathrm{ele}}\)</span>, those within
+the ligand as <span class="math notranslate nohighlight">\(\lambda_{\mathrm{ele}}^2\)</span>, and the polarization non-linearly:
+the electrostatic leg is an annihilation, to be completed by the same leg in
+the gas phase. The charge transfer energy of the pairs involving a ligand
+atom is multiplied by <span class="math notranslate nohighlight">\(\lambda_{\mathrm{ele}}\)</span>.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-ele-lambda">
+<span class="sig-name descname"><span class="pre">ELE-LAMBDA</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-ele-lambda" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p><span class="math notranslate nohighlight">\(\lambda_{\mathrm{ele}}\)</span> of a fixed-<span class="math notranslate nohighlight">\(\lambda\)</span> simulation.</p>
+</dd></dl>
+
+<p>The torsions of the ligand around chosen bonds can also be scaled, by
+<span class="math notranslate nohighlight">\(\lambda_{\mathrm{tors}}\)</span>, to help the sampling of the decoupled state:</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tors-lambda">
+<span class="sig-name descname"><span class="pre">TORS-LAMBDA</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tors-lambda" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Scaling <span class="math notranslate nohighlight">\(\lambda_{\mathrm{tors}}\)</span> of the amplitudes of the torsions whose
+four atoms are in the ligand and whose central bond is a
+<a class="reference internal" href="#kw-rotatable-bond" title="kw-rotatable-bond"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ROTATABLE-BOND</span></code></a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-rotatable-bond">
+<span class="sig-name descname"><span class="pre">ROTATABLE-BOND</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-rotatable-bond" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>pairs of atoms  ·  <strong>Default: </strong>none</p>
+<p>Bonds whose torsions are scaled by <a class="reference internal" href="#kw-tors-lambda" title="kw-tors-lambda"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TORS-LAMBDA</span></code></a>.</p>
+</dd></dl>
+
+</section>
+<section id="fixed-simulations-and-bar">
+<h2>Fixed-λ simulations and BAR<a class="headerlink" href="#fixed-simulations-and-bar" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>A series of simulations at fixed values of <a class="reference internal" href="#kw-vdw-lambda" title="kw-vdw-lambda"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">VDW-LAMBDA</span></code></a> and
+<a class="reference internal" href="#kw-ele-lambda" title="kw-ele-lambda"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ELE-LAMBDA</span></code></a> (the electrostatics switched off first, then the van der
+Waals interactions) gives the free energy difference between consecutive
+windows with the Bennett acceptance ratio <span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id50" title="Charles H. Bennett. Efficient estimation of free energy differences from Monte Carlo data. Journal of Computational Physics, 22:245–268, 1976. doi:10.1016/0021-9991(76)90078-4.">Bennett, 1976</a>]</span>, computed by
+the <code class="docutils literal notranslate"><span class="pre">bar</span></code> program from their trajectories
+(<a class="reference internal" href="../getting-started/programs.html"><span class="doc">Programs</span></a>).</p>
+<div class="thpciting tip admonition">
+<p class="admonition-title">Citing</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id2">[<a class="reference internal" href="#id50" title="Charles H. Bennett. Efficient estimation of free energy differences from Monte Carlo data. Journal of Computational Physics, 22:245–268, 1976. doi:10.1016/0021-9991(76)90078-4.">Bennett, 1976</a>]</span>.</p>
+</div>
+</section>
+<section id="lambda-dynamics-and-lambda-abf">
+<h2>Lambda dynamics and lambda-ABF<a class="headerlink" href="#lambda-dynamics-and-lambda-abf" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>With <a class="reference internal" href="#kw-lambdadyn" title="kw-lambdadyn"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">LAMBDADYN</span></code></a>, a single <span class="math notranslate nohighlight">\(\lambda \in [0, 1]\)</span> defines both parameters
+through the “lambda path”:</p>
+<div class="math notranslate nohighlight" id="equation-alch-path">
+<span class="eqno">(55)<a class="headerlink" href="#equation-alch-path" title="Link to this equation">#</a></span>\[
+\lambda_{\mathrm{vdw}} = \min\!\left(1, \frac{\lambda}{b_v}\right),
+\qquad
+\lambda_{\mathrm{ele}} = \max\!\left(0, \frac{\lambda - b_e}{1 - b_e}\right)
+\]</div>
+<p>with <span class="math notranslate nohighlight">\(b_v\)</span> = <a class="reference internal" href="#kw-bound-vdw-lambda" title="kw-bound-vdw-lambda"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">BOUND-VDW-LAMBDA</span></code></a> and <span class="math notranslate nohighlight">\(b_e\)</span> = <a class="reference internal" href="#kw-bound-ele-lambda" title="kw-bound-ele-lambda"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">BOUND-ELE-LAMBDA</span></code></a> (by
+default 0.5 both: the van der Waals interactions are switched on over
+<span class="math notranslate nohighlight">\([0, 0.5]\)</span>, the electrostatics over <span class="math notranslate nohighlight">\([0.5, 1]\)</span>). <span class="math notranslate nohighlight">\(\lambda\)</span> is then a
+collective variable of Colvars <span class="bibtex-citation" id="id3">[<a class="reference internal" href="#id49" title="Giacomo Fiorin, Michael L. Klein, and Jérôme Hénin. Using collective variables to drive molecular dynamics simulations. Molecular Physics, 111:3345–3362, 2013. doi:10.1080/00268976.2013.813594.">Fiorin <em>et al.</em>, 2013</a>]</span>, an extended variable
+that Tinker-HP provides with the derivative</p>
+<div class="math notranslate nohighlight" id="equation-alch-dedl">
+<span class="eqno">(56)<a class="headerlink" href="#equation-alch-dedl" title="Link to this equation">#</a></span>\[
+\frac{\partial E}{\partial \lambda} =
+\frac{\partial E}{\partial \lambda_{\mathrm{vdw}}}\,
+\frac{\mathrm{d}\lambda_{\mathrm{vdw}}}{\mathrm{d}\lambda}
++ \frac{\partial E}{\partial \lambda_{\mathrm{ele}}}\,
+\frac{\mathrm{d}\lambda_{\mathrm{ele}}}{\mathrm{d}\lambda}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\partial E/\partial \lambda_{\mathrm{ele}}\)</span> includes the polarization.
+Any Colvars bias can act on <span class="math notranslate nohighlight">\(\lambda\)</span>. Lambda-ABF <span class="bibtex-citation" id="id4">[<a class="reference internal" href="#id44" title="Louis Lagardère, Lise Maurin, Olivier Adjoua, Krystel El Hage, Pierre Monmarché, Jean-Philip Piquemal, and Jérôme Hénin. Lambda-ABF: simplified, portable, accurate, and cost-effective alchemical free-energy computation. Journal of Chemical Theory and Computation, 20:4481–4498, 2024. doi:10.1021/acs.jctc.3c01249.">Lagardère <em>et al.</em>, 2024</a>]</span>
+propagates it with a strongly damped Langevin dynamics of large mass and
+flattens its free energy profile with the adaptive biasing force; the free
+energy is the thermodynamic integral of the mean force, and multiple walkers
+(<a class="reference internal" href="#kw-replicas" title="kw-replicas"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">REPLICAS</span></code></a>) share the sampling. The profile is written by Colvars in the
+<code class="docutils literal notranslate"><span class="pre">.pmf</span></code> file (<code class="docutils literal notranslate"><span class="pre">.all.pmf</span></code> with multiple walkers), and the values of <span class="math notranslate nohighlight">\(\lambda\)</span>
+along the run in the <code class="docutils literal notranslate"><span class="pre">.colvars.traj</span></code> file.</p>
+<p>The Colvars input (<code class="docutils literal notranslate"><span class="pre">system.colvars</span></code>, next to <code class="docutils literal notranslate"><span class="pre">system.xyz</span></code>) defines <span class="math notranslate nohighlight">\(\lambda\)</span>
+and the bias, here over the van der Waals leg <span class="math notranslate nohighlight">\([0, 0.5]\)</span>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>colvar {
+  name l
+  extendedLagrangian on
+  extendedLangevinDamping 1000
+  extendedTemp 300
+  extendedMass 150000
+  lowerBoundary 0.0
+  upperBoundary 0.5
+  reflectingLowerBoundary
+  reflectingUpperBoundary
+  width 0.01
+  alchLambda {
+  }
+  outputTotalForce
+  outputAppliedForce
+  subtractAppliedForce
+}
+
+abf {
+  colvars l
+  fullSamples 5000
+  shared                 # multiple walkers
+  sharedFreq 1000
+}
+</pre></div>
+</div>
+<p>The damping, mass and width above are those of <span class="bibtex-citation" id="id5">Lagardère <em>et al.</em> [<a class="reference internal" href="#id44" title="Louis Lagardère, Lise Maurin, Olivier Adjoua, Krystel El Hage, Pierre Monmarché, Jean-Philip Piquemal, and Jérôme Hénin. Lambda-ABF: simplified, portable, accurate, and cost-effective alchemical free-energy computation. Journal of Chemical Theory and Computation, 20:4481–4498, 2024. doi:10.1021/acs.jctc.3c01249.">2024</a>]</span>,
+found accurate for a wide range of systems: keep them. <code class="docutils literal notranslate"><span class="pre">extendedTemp</span></code> is the
+temperature of the simulation. The electrostatics leg uses the same input
+with <code class="docutils literal notranslate"><span class="pre">lowerBoundary</span> <span class="pre">0.5</span></code> and <code class="docutils literal notranslate"><span class="pre">upperBoundary</span> <span class="pre">1.0</span></code>. Without <code class="docutils literal notranslate"><span class="pre">shared</span></code> and
+<code class="docutils literal notranslate"><span class="pre">sharedFreq</span></code>, the <code class="docutils literal notranslate"><span class="pre">abf</span></code> block runs a single walker.</p>
+<p>Lambda-ABF-OPES replaces the <code class="docutils literal notranslate"><span class="pre">abf</span></code> block by an OPES bias on <span class="math notranslate nohighlight">\(\lambda\)</span>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>opes_metad {
+  name opes_l
+  colvars l
+  newHillFrequency 300
+  barrier 5
+  adaptiveSigma on
+  neighborList on
+  printTrajectoryFrequency 1000
+  pmf on
+  pmfColvars l
+  pmfHistoryFrequency 1000
+  outputEnergy on
+  explore on
+}
+</pre></div>
+</div>
+<p>The options of these blocks are described in the
+<a class="reference external" href="https://colvars.github.io/master/html-tinkerhp/">Colvars reference manual for Tinker-HP</a>.
+The directory <code class="docutils literal notranslate"><span class="pre">examples/free-energy/lambda-abf</span></code> holds the inputs of three
+examples: a water molecule decoupled in bulk water with AMOEBA and with
+TIP3P, and a guest decoupled from its host.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-lambdadyn">
+<span class="sig-name descname"><span class="pre">LAMBDADYN</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-lambdadyn" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Lambda dynamics: <span class="math notranslate nohighlight">\(\lambda\)</span> becomes the <code class="docutils literal notranslate"><span class="pre">alchLambda</span></code> variable of Colvars,
+which requires a build with Colvars. Without a Colvars input file, the GPU
+code stops, while the CPU code keeps <span class="math notranslate nohighlight">\(\lambda\)</span> fixed at <a class="reference internal" href="#kw-lambda" title="kw-lambda"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">LAMBDA</span></code></a> (and
+computes <span class="math notranslate nohighlight">\(\partial E/\partial \lambda\)</span>). The CPU code refuses it with
+<a class="reference internal" href="../getting-started/running.html#kw-pme-procs" title="kw-pme-procs"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">PME-PROCS</span></code></a>; the GPU code does not check it.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-lambda">
+<span class="sig-name descname"><span class="pre">LAMBDA</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-lambda" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Initial value of <span class="math notranslate nohighlight">\(\lambda\)</span> in lambda dynamics. A Colvars state file, when
+present, takes precedence. Without <a class="reference internal" href="#kw-lambdadyn" title="kw-lambdadyn"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">LAMBDADYN</span></code></a>, the GPU code also sets
+<span class="math notranslate nohighlight">\(\lambda_{\mathrm{vdw}}\)</span> and <span class="math notranslate nohighlight">\(\lambda_{\mathrm{ele}}\)</span> from <code class="docutils literal notranslate"><span class="pre">LAMBDA</span></code> through
+<a class="reference internal" href="#equation-alch-path">Eq. (55)</a>, in place of <a class="reference internal" href="#kw-vdw-lambda" title="kw-vdw-lambda"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">VDW-LAMBDA</span></code></a> and <a class="reference internal" href="#kw-ele-lambda" title="kw-ele-lambda"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ELE-LAMBDA</span></code></a>; the CPU
+code then ignores it.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-bound-vdw-lambda">
+<span class="sig-name descname"><span class="pre">BOUND-VDW-LAMBDA</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-bound-vdw-lambda" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.5</p>
+<p>Value <span class="math notranslate nohighlight">\(b_v\)</span> of <span class="math notranslate nohighlight">\(\lambda\)</span> at which <span class="math notranslate nohighlight">\(\lambda_{\mathrm{vdw}}\)</span> reaches 1, in
+<span class="math notranslate nohighlight">\(]0, 1]\)</span>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-bound-ele-lambda">
+<span class="sig-name descname"><span class="pre">BOUND-ELE-LAMBDA</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-bound-ele-lambda" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.5</p>
+<p>Value <span class="math notranslate nohighlight">\(b_e\)</span> of <span class="math notranslate nohighlight">\(\lambda\)</span> at which <span class="math notranslate nohighlight">\(\lambda_{\mathrm{ele}}\)</span> starts from 0, in
+<span class="math notranslate nohighlight">\([0, 1[\)</span> and at most <span class="math notranslate nohighlight">\(b_v\)</span>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-replicas">
+<span class="sig-name descname"><span class="pre">REPLICAS</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-replicas" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>1</p>
+<p>Number of replicas (walkers) run together; the MPI processes are split
+evenly among them.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-lambdastart">
+<span class="sig-name descname"><span class="pre">LAMBDASTART</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-lambdastart" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>one real per replica  ·  <strong>Default: </strong>LAMBDA for every replica</p>
+<p>Starting value of <span class="math notranslate nohighlight">\(\lambda\)</span> of each replica, in replica order, in place of
+<a class="reference internal" href="#kw-lambda" title="kw-lambda"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">LAMBDA</span></code></a>. The GPU code reads it only with <a class="reference internal" href="#kw-lambdadyn" title="kw-lambdadyn"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">LAMBDADYN</span></code></a> and stops on a
+value it cannot read; the CPU code takes a missing value as 0.</p>
+</dd></dl>
+
+<div class="thpciting tip admonition">
+<p class="admonition-title">Citing</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id6">[<a class="reference internal" href="#id49" title="Giacomo Fiorin, Michael L. Klein, and Jérôme Hénin. Using collective variables to drive molecular dynamics simulations. Molecular Physics, 111:3345–3362, 2013. doi:10.1080/00268976.2013.813594.">Fiorin <em>et al.</em>, 2013</a>, <a class="reference internal" href="#id44" title="Louis Lagardère, Lise Maurin, Olivier Adjoua, Krystel El Hage, Pierre Monmarché, Jean-Philip Piquemal, and Jérôme Hénin. Lambda-ABF: simplified, portable, accurate, and cost-effective alchemical free-energy computation. Journal of Chemical Theory and Computation, 20:4481–4498, 2024. doi:10.1021/acs.jctc.3c01249.">Lagardère <em>et al.</em>, 2024</a>]</span>.</p>
+</div>
+<section id="binding-free-energies">
+<h3>Binding free energies<a class="headerlink" href="#binding-free-energies" title="Link to this heading">#</a></h3>
+<p>For an absolute binding free energy, restraints keep the ligand in its site
+and define the bound state, which makes the weakly coupled states converge.
+They are defined in Colvars as well, with any of the usual schemes (Boresch
+restraints, for instance), or with the distance to bound configuration (DBC)
+variable <span class="bibtex-citation" id="id7">[<a class="reference internal" href="#id45" title="Reza Salari, Thomas Joseph, Ruchi Lohia, Jérôme Hénin, and Grace Brannigan. A streamlined, general approach for computing ligand binding free energies and its application to GPCR-bound cholesterol. Journal of Chemical Theory and Computation, 14:6560–6573, 2018. doi:10.1021/acs.jctc.8b00447.">Salari <em>et al.</em>, 2018</a>]</span> used by <span class="bibtex-citation" id="id8">Lagardère <em>et al.</em> [<a class="reference internal" href="#id44" title="Louis Lagardère, Lise Maurin, Olivier Adjoua, Krystel El Hage, Pierre Monmarché, Jean-Philip Piquemal, and Jérôme Hénin. Lambda-ABF: simplified, portable, accurate, and cost-effective alchemical free-energy computation. Journal of Chemical Theory and Computation, 20:4481–4498, 2024. doi:10.1021/acs.jctc.3c01249.">2024</a>]</span>: the RMSD of
+(some of) the ligand atoms in the moving frame of the binding site.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>colvar {
+  name DBC
+  rmsd {
+    refPositionsFile alchemy_site.pdb    # reference ligand coordinates
+    atoms {
+      atomNumbers 1 3 5 7 9 11 12        # ligand atoms
+      centerReference yes
+      rotateReference yes
+      fittingGroup {                     # binding site atoms
+        atomNumbers 1207 1315 1370 1386 1556 1566 1599 1616 1730 1827
+      }
+      refPositionsFile alchemy_site.pdb  # reference site coordinates
+    }
+  }
+}
+</pre></div>
+</div>
+<p>The DBC variable can be chosen by monitoring a plain MD run of the complex
+with the Colvars Dashboard of VMD <span class="bibtex-citation" id="id9">[<a class="reference internal" href="#id46" title="Jérôme Hénin, Laura J. S. Lopes, and Giacomo Fiorin. Human learning for molecular simulations: the collective variables dashboard in VMD. Journal of Chemical Theory and Computation, 18:1945–1956, 2022. doi:10.1021/acs.jctc.1c01081.">Hénin <em>et al.</em>, 2022</a>]</span>, and the free energy of
+its restraint is computed numerically in the gas phase, as in the SAFEP
+approach <span class="bibtex-citation" id="id10">[<a class="reference internal" href="#id47" title="Ezry Santiago-McRae, Mina Ebrahimi, Jesse W. Sandberg, Grace Brannigan, and Jérôme Hénin. Computing absolute binding affinities by streamlined alchemical free energy perturbation (SAFEP). Living Journal of Computational Molecular Science, 5:2067, 2023. doi:10.33011/livecoms.5.1.2067.">Santiago-McRae <em>et al.</em>, 2023</a>]</span>.</p>
+</section>
+<section id="restarts">
+<h3>Restarts<a class="headerlink" href="#restarts" title="Link to this heading">#</a></h3>
+<p><span class="math notranslate nohighlight">\(\lambda\)</span> and the biases restart from the Colvars state file, the atoms from
+the <code class="docutils literal notranslate"><span class="pre">.dyn</span></code> file: both must come from the same step, so the restart
+frequencies of Tinker-HP (the dump interval) and of Colvars
+(<code class="docutils literal notranslate"><span class="pre">colvarsRestartFrequency</span></code>) should match. With multiple walkers, a global
+<code class="docutils literal notranslate"><span class="pre">system.dyn</span></code> takes precedence over the per-walker files <code class="docutils literal notranslate"><span class="pre">system_reps000.dyn</span></code>,
+<code class="docutils literal notranslate"><span class="pre">system_reps001.dyn</span></code>, …; remove it to restart each walker from its own.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Implementation</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">CPU: <code class="docutils literal notranslate"><span class="pre">mutate.f90</span></code> (keywords, ligand, <code class="docutils literal notranslate"><span class="pre">altelec</span></code> and <code class="docutils literal notranslate"><span class="pre">alttors</span></code> scaling,
+<code class="docutils literal notranslate"><span class="pre">def_lambdadyn</span></code> path), the soft-core in <code class="docutils literal notranslate"><span class="pre">ehal.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">elj.f90</span></code>, the
+scaling of the HIPPO repulsion and dispersion in <code class="docutils literal notranslate"><span class="pre">erepel.f90</span></code> and
+<code class="docutils literal notranslate"><span class="pre">edisp.f90</span></code>, the <span class="math notranslate nohighlight">\(\lambda\)</span> derivatives accumulated in <code class="docutils literal notranslate"><span class="pre">delambdav</span></code> and <code class="docutils literal notranslate"><span class="pre">delambdae</span></code> by the
+energy routines (<code class="docutils literal notranslate"><span class="pre">evcorr1</span></code> in <code class="docutils literal notranslate"><span class="pre">evcorr.f90</span></code> for the long-range
+correction), <code class="docutils literal notranslate"><span class="pre">MOD_colvars.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">colvarproxy_tinkerhp.cpp</span></code> (Colvars
+interface).</p></li>
+<li><p class="sd-card-text">GPU: <code class="docutils literal notranslate"><span class="pre">mutate.f90</span></code>, the soft-core in the van der Waals kernels
+(<code class="docutils literal notranslate"><span class="pre">elj1.gpu.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">eljcu.tpl.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">pair_ehal.inc.f90</span></code>, …), the charge
+transfer of the ligand pairs in <code class="docutils literal notranslate"><span class="pre">pair_chgtrn.inc.f90</span></code>.</p></li>
+</ul>
+</div>
+</details><p class="rubric">References</p>
+<div class="docutils container" id="id11">
+<div role="list" class="citation-list">
+<div class="citation" id="id50" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Ben76<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id2">2</a>)</span>
+<p>Charles H. Bennett. Efficient estimation of free energy differences from Monte Carlo data. <em>Journal of Computational Physics</em>, 22:245–268, 1976. <a class="reference external" href="https://doi.org/10.1016/0021-9991(76)90078-4">doi:10.1016/0021-9991(76)90078-4</a>.</p>
+</div>
+<div class="citation" id="id49" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>FKH13<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id6">2</a>)</span>
+<p>Giacomo Fiorin, Michael L. Klein, and Jérôme Hénin. Using collective variables to drive molecular dynamics simulations. <em>Molecular Physics</em>, 111:3345–3362, 2013. <a class="reference external" href="https://doi.org/10.1080/00268976.2013.813594">doi:10.1080/00268976.2013.813594</a>.</p>
+</div>
+<div class="citation" id="id46" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id9">HLF22</a><span class="fn-bracket">]</span></span>
+<p>Jérôme Hénin, Laura J. S. Lopes, and Giacomo Fiorin. Human learning for molecular simulations: the collective variables dashboard in VMD. <em>Journal of Chemical Theory and Computation</em>, 18:1945–1956, 2022. <a class="reference external" href="https://doi.org/10.1021/acs.jctc.1c01081">doi:10.1021/acs.jctc.1c01081</a>.</p>
+</div>
+<div class="citation" id="id44" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>LMA+24<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id4">1</a>,<a role="doc-backlink" href="#id5">2</a>,<a role="doc-backlink" href="#id6">3</a>,<a role="doc-backlink" href="#id8">4</a>)</span>
+<p>Louis Lagardère, Lise Maurin, Olivier Adjoua, Krystel El Hage, Pierre Monmarché, Jean-Philip Piquemal, and Jérôme Hénin. Lambda-ABF: simplified, portable, accurate, and cost-effective alchemical free-energy computation. <em>Journal of Chemical Theory and Computation</em>, 20:4481–4498, 2024. <a class="reference external" href="https://doi.org/10.1021/acs.jctc.3c01249">doi:10.1021/acs.jctc.3c01249</a>.</p>
+</div>
+<div class="citation" id="id45" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">SJL+18</a><span class="fn-bracket">]</span></span>
+<p>Reza Salari, Thomas Joseph, Ruchi Lohia, Jérôme Hénin, and Grace Brannigan. A streamlined, general approach for computing ligand binding free energies and its application to GPCR-bound cholesterol. <em>Journal of Chemical Theory and Computation</em>, 14:6560–6573, 2018. <a class="reference external" href="https://doi.org/10.1021/acs.jctc.8b00447">doi:10.1021/acs.jctc.8b00447</a>.</p>
+</div>
+<div class="citation" id="id47" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id10">SMES+23</a><span class="fn-bracket">]</span></span>
+<p>Ezry Santiago-McRae, Mina Ebrahimi, Jesse W. Sandberg, Grace Brannigan, and Jérôme Hénin. Computing absolute binding affinities by streamlined alchemical free energy perturbation (SAFEP). <em>Living Journal of Computational Molecular Science</em>, 5:2067, 2023. <a class="reference external" href="https://doi.org/10.33011/livecoms.5.1.2067">doi:10.33011/livecoms.5.1.2067</a>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="constraints.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Constraints and restraints</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="sampling.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Enhanced sampling</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#van-der-waals-soft-core">Van der Waals: soft-core</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#electrostatics">Electrostatics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed-simulations-and-bar">Fixed-λ simulations and BAR</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lambda-dynamics-and-lambda-abf">Lambda dynamics and lambda-ABF</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#binding-free-energies">Binding free energies</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#restarts">Restarts</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/methods/free-energy.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Sorbonne Université, Washington University in Saint Louis, University of Texas at Austin.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

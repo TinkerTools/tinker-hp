@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Bonded terms &#8212; Tinker-HP v1.3.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/tinkerhp.css?v=1b45be8c" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../_static/documentation_options.js?v=e49d06fc"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"tex": {"macros": {"kw": ["\\style{font-size:80%}{\\texttt{#1}}", 1]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'potential/bonded';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Van der Waals" href="vdw.html" />
+    <link rel="prev" title="Notation and units" href="notation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="v1.3.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Tinker-HP v1.3.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../methods/index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../methods/index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="notation.html">Notation and units</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Bonded terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vdw.html">Van der Waals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="electrostatics.html">Fixed charges and permanent multipoles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ewald.html">Ewald summation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="polarization.html">Polarization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="amoebaplus.html">AMOEBA+ terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hippo.html">Repulsion and dispersion (HIPPO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deephp.html">Machine learning potentials (Deep-HP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="groups.html">Groups of atoms</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Potential energy</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Bonded terms</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="bonded-terms">
+<h1>Bonded terms<a class="headerlink" href="#bonded-terms" title="Link to this heading">#</a></h1>
+<p>The bonded terms depend on the internal coordinates of atoms linked by one to
+three bonds. Their parameters are looked up by atom classes in the parameter
+file.</p>
+<p>Conventions, common to all the terms below:</p>
+<ul class="simple">
+<li><p>Force constants carry no factor <span class="math notranslate nohighlight">\(\tfrac12\)</span>: a bond is <span class="math notranslate nohighlight">\(k\,\Delta r^2\)</span>, not
+<span class="math notranslate nohighlight">\(\tfrac12 k\,\Delta r^2\)</span>.</p></li>
+<li><p>Angles are in degrees in the parameter files and in the expressions below;
+each term has a <em>unit</em> keyword, a factor that converts the result to
+kcal/mol. Its default, <span class="math notranslate nohighlight">\((\pi/180)^2\)</span> for a quadratic term in an angle, makes
+the force constant an energy per rad².</p></li>
+<li><p>Torsional terms are Fourier series
+<span class="math notranslate nohighlight">\(\sum_n V_n\,[1 + \cos(n\varphi - \delta_n)]\)</span> in the dihedral angle
+<span class="math notranslate nohighlight">\(\varphi\)</span>, with <span class="math notranslate nohighlight">\(V_n\)</span> in kcal/mol and the phases <span class="math notranslate nohighlight">\(\delta_n\)</span> in degrees.</p></li>
+<li><p>Each term has a switch keyword of the form <code class="docutils literal notranslate"><span class="pre">BONDTERM</span></code>: without a value it
+turns the term on, <code class="docutils literal notranslate"><span class="pre">NONE</span></code> turns it off and <code class="docutils literal notranslate"><span class="pre">ONLY</span></code> turns off every other term.</p></li>
+</ul>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-valenceterm">
+<span class="sig-name descname"><span class="pre">VALENCETERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-valenceterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Switch of all the terms of this page at once (Tinker 8 keyword): <code class="docutils literal notranslate"><span class="pre">NONE</span></code> turns
+them off, <code class="docutils literal notranslate"><span class="pre">ONLY</span></code> turns off every other term. Without a value it changes
+nothing.</p>
+</dd></dl>
+
+<section id="bond-stretching">
+<h2>Bond stretching<a class="headerlink" href="#bond-stretching" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<div class="math notranslate nohighlight" id="equation-bond-harmonic">
+<span class="eqno">(2)<a class="headerlink" href="#equation-bond-harmonic" title="Link to this equation">#</a></span>\[
+E_{\mathrm{bond}} = \kw{BONDUNIT} \sum_{\mathrm{bonds}} k_b\, \Delta r^2
+\left(1 + c\,\Delta r + q\,\Delta r^2\right),
+\qquad \Delta r = r - r_0
+\]</div>
+<p>with the anharmonic coefficients <span class="math notranslate nohighlight">\(c\)</span> (<a class="reference internal" href="#kw-bond-cubic" title="kw-bond-cubic"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">BOND-CUBIC</span></code></a>) and <span class="math notranslate nohighlight">\(q\)</span>
+(<a class="reference internal" href="#kw-bond-quartic" title="kw-bond-quartic"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">BOND-QUARTIC</span></code></a>), zero by default. The AMOEBA parameter files use the
+MM3 values <span class="math notranslate nohighlight">\(c = -2.55\)</span> Å⁻¹ and <span class="math notranslate nohighlight">\(q = 3.793125\)</span> Å⁻².</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-bond">
+<span class="sig-name descname"><span class="pre">BOND</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-bond" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: class, class, force constant, length  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>kcal/(mol Å²), Å</p>
+<p>Force constant <span class="math notranslate nohighlight">\(k_b\)</span> and ideal length <span class="math notranslate nohighlight">\(r_0\)</span> of a bond. <code class="docutils literal notranslate"><span class="pre">BOND3</span></code>, <code class="docutils literal notranslate"><span class="pre">BOND4</span></code> and
+<code class="docutils literal notranslate"><span class="pre">BOND5</span></code> give separate values for bonds in 3-, 4- and 5-membered rings.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-bondterm">
+<span class="sig-name descname"><span class="pre">BONDTERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-bondterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>none, NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Switch of the bond stretching term.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-bondtype">
+<span class="sig-name descname"><span class="pre">BONDTYPE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-bondtype" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>HARMONIC, MORSE, MORSE4 or FLATBTM  ·  <strong>Default: </strong>HARMONIC</p>
+<p>Form of the bonds given by <a class="reference internal" href="#kw-bond" title="kw-bond"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">BOND</span></code></a> lines: <a class="reference internal" href="#equation-bond-harmonic">Eq. (2)</a>, the
+Morse forms below with the exponent <span class="math notranslate nohighlight">\(a = 2\)</span> Å⁻¹, or the flat-bottom form
+with the width <a class="reference internal" href="#kw-flatbtm-delta" title="kw-flatbtm-delta"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">FLATBTM-DELTA</span></code></a>. Any other value stops the run.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-bondunit">
+<span class="sig-name descname"><span class="pre">BONDUNIT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-bondunit" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Conversion factor of the bond energy.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-bond-cubic">
+<span class="sig-name descname"><span class="pre">BOND-CUBIC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-bond-cubic" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>Å⁻¹</p>
+<p>Cubic coefficient <span class="math notranslate nohighlight">\(c\)</span> of <a class="reference internal" href="#equation-bond-harmonic">Eq. (2)</a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-bond-quartic">
+<span class="sig-name descname"><span class="pre">BOND-QUARTIC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-bond-quartic" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>Å⁻²</p>
+<p>Quartic coefficient <span class="math notranslate nohighlight">\(q\)</span> of <a class="reference internal" href="#equation-bond-harmonic">Eq. (2)</a>.</p>
+</dd></dl>
+
+<section id="morse-bonds">
+<h3>Morse bonds<a class="headerlink" href="#morse-bonds" title="Link to this heading">#</a></h3>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<div class="math notranslate nohighlight" id="equation-bond-morse">
+<span class="eqno">(3)<a class="headerlink" href="#equation-bond-morse" title="Link to this equation">#</a></span>\[
+E = \kw{BONDUNIT}\, \frac{k_b}{a^2}\left(1 - e^{-a\,\Delta r}\right)^2
+\]</div>
+<p>and its expansion to fourth order</p>
+<div class="math notranslate nohighlight" id="equation-bond-morse4">
+<span class="eqno">(4)<a class="headerlink" href="#equation-bond-morse4" title="Link to this equation">#</a></span>\[
+E = \kw{BONDUNIT}\, k_b\, \Delta r^2
+\left(1 - a\,\Delta r + \tfrac{7}{12}\, a^2 \Delta r^2\right)
+\]</div>
+<p>Both have the curvature <span class="math notranslate nohighlight">\(2k_b\)</span> of <a class="reference internal" href="#equation-bond-harmonic">Eq. (2)</a> at <span class="math notranslate nohighlight">\(r_0\)</span>.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-morse">
+<span class="sig-name descname"><span class="pre">MORSE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-morse" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: class, class, force constant, length [, exponent]  ·  <strong>Default: </strong>exponent 2.0  ·  <strong>Units: </strong>kcal/(mol Å²), Å, Å⁻¹</p>
+<p>Morse bond: <span class="math notranslate nohighlight">\(k_b\)</span>, <span class="math notranslate nohighlight">\(r_0\)</span> and the exponent <span class="math notranslate nohighlight">\(a\)</span> of <a class="reference internal" href="#equation-bond-morse">Eq. (3)</a>. Used
+only for the bonds with no matching <a class="reference internal" href="#kw-bond" title="kw-bond"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">BOND</span></code></a> line.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-morse4">
+<span class="sig-name descname"><span class="pre">MORSE4</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-morse4" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: class, class, force constant, length [, exponent]  ·  <strong>Default: </strong>exponent 2.0  ·  <strong>Units: </strong>kcal/(mol Å²), Å, Å⁻¹</p>
+<p>Quartic expansion of the Morse bond, <a class="reference internal" href="#equation-bond-morse4">Eq. (4)</a>. Used only for the
+bonds with no matching <a class="reference internal" href="#kw-bond" title="kw-bond"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">BOND</span></code></a> line.</p>
+</dd></dl>
+
+</section>
+<section id="flat-bottom-bonds">
+<h3>Flat-bottom bonds<a class="headerlink" href="#flat-bottom-bonds" title="Link to this heading">#</a></h3>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>The energy is zero up to <span class="math notranslate nohighlight">\(r_0 + \delta\)</span>, compressed bonds included, and
+harmonic beyond:
+<span class="math notranslate nohighlight">\(E = \kw{BONDUNIT}\, k_b\, (\Delta r - \delta)^2\)</span> for
+<span class="math notranslate nohighlight">\(\Delta r &gt; \delta\)</span>. It only keeps the bonds from breaking, for instance in
+non-reactive simulations with a machine learning potential.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-flatbtm">
+<span class="sig-name descname"><span class="pre">FLATBTM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-flatbtm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: class, class, force constant, length [, width]  ·  <strong>Default: </strong>width 0.3  ·  <strong>Units: </strong>kcal/(mol Å²), Å, Å</p>
+<p>Flat-bottom bond: <span class="math notranslate nohighlight">\(k_b\)</span>, <span class="math notranslate nohighlight">\(r_0\)</span> and the width <span class="math notranslate nohighlight">\(\delta\)</span>. Used only for the
+bonds with no matching <a class="reference internal" href="#kw-bond" title="kw-bond"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">BOND</span></code></a>, <a class="reference internal" href="#kw-morse" title="kw-morse"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">MORSE</span></code></a> or <a class="reference internal" href="#kw-morse4" title="kw-morse4"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">MORSE4</span></code></a> line.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-flatbtm-delta">
+<span class="sig-name descname"><span class="pre">FLATBTM-DELTA</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-flatbtm-delta" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.3  ·  <strong>Units: </strong>Å</p>
+<p>Default width <span class="math notranslate nohighlight">\(\delta\)</span> of the flat-bottom bonds: for the <a class="reference internal" href="#kw-flatbtm" title="kw-flatbtm"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">FLATBTM</span></code></a>
+lines without one, and for the bonds made flat-bottom by <a class="reference internal" href="#kw-bondtype" title="kw-bondtype"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">BONDTYPE</span></code></a>.</p>
+</dd></dl>
+
+</section>
+</section>
+<section id="angle-bending">
+<h2>Angle bending<a class="headerlink" href="#angle-bending" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<div class="math notranslate nohighlight" id="equation-angle-harmonic">
+<span class="eqno">(5)<a class="headerlink" href="#equation-angle-harmonic" title="Link to this equation">#</a></span>\[
+E_{\mathrm{angle}} = \kw{ANGLEUNIT} \sum_{\mathrm{angles}} k_\theta\,
+\Delta\theta^2 \left(1 + c\,\Delta\theta + q\,\Delta\theta^2
++ p\,\Delta\theta^3 + s\,\Delta\theta^4\right),
+\qquad \Delta\theta = \theta - \theta_0
+\]</div>
+<p>with the anharmonic coefficients of <a class="reference internal" href="#kw-angle-cubic" title="kw-angle-cubic"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ANGLE-CUBIC</span></code></a>, <a class="reference internal" href="#kw-angle-quartic" title="kw-angle-quartic"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ANGLE-QUARTIC</span></code></a>,
+<a class="reference internal" href="#kw-angle-pentic" title="kw-angle-pentic"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ANGLE-PENTIC</span></code></a> and <a class="reference internal" href="#kw-angle-sextic" title="kw-angle-sextic"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ANGLE-SEXTIC</span></code></a> (zero by default; AMOEBA uses the
+MM3 values). For a central atom with exactly three neighbours, an
+<a class="reference internal" href="#kw-anglep" title="kw-anglep"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ANGLEP</span></code></a> parameter makes the angle <em>in-plane</em>: <span class="math notranslate nohighlight">\(\theta\)</span> is measured at
+the projection of the central atom on the plane of its three neighbours.
+With MMFF94 (<a class="reference internal" href="#mmff94"><span class="std std-ref">MMFF94</span></a>), an angle whose ideal value is 180° is <em>linear</em>:
+<span class="math notranslate nohighlight">\(E = 2\,\kw{ANGLEUNIT}\,(180/\pi)^2\, k_\theta\,(1 + \cos\theta)\)</span>.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-angle">
+<span class="sig-name descname"><span class="pre">ANGLE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-angle" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: class, class, class, force constant, angle(s)  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>kcal/(mol rad²), degree</p>
+<p>Force constant <span class="math notranslate nohighlight">\(k_\theta\)</span> and ideal angle <span class="math notranslate nohighlight">\(\theta_0\)</span>. Up to three ideal
+angles can be given, for a central atom bearing 0, 1 or 2 hydrogens (not
+counting the end atoms of the angle).
+<code class="docutils literal notranslate"><span class="pre">ANGLE3</span></code>, <code class="docutils literal notranslate"><span class="pre">ANGLE4</span></code> and <code class="docutils literal notranslate"><span class="pre">ANGLE5</span></code> give separate values in small rings.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-anglep">
+<span class="sig-name descname"><span class="pre">ANGLEP</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-anglep" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: class, class, class, force constant, angle(s)  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>kcal/(mol rad²), degree</p>
+<p>In-plane angle of a trigonal centre, same values as <a class="reference internal" href="#kw-angle" title="kw-angle"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ANGLE</span></code></a>.</p>
+</dd></dl>
+
+<p>The Partridge-Schwenke bend <span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id9" title="Harry Partridge and David W. Schwenke. The determination of an accurate isotope dependent potential energy surface for water from extensive ab initio calculations and experimental data. The Journal of Chemical Physics, 106:4618–4639, 1997. doi:10.1063/1.473987.">Partridge and Schwenke, 1997</a>]</span> of water (<a class="reference internal" href="#kw-angleps" title="kw-angleps"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ANGLEPS</span></code></a>)
+couples the angle H-O-H to the lengths <span class="math notranslate nohighlight">\(r_1\)</span> and <span class="math notranslate nohighlight">\(r_2\)</span> of its two O-H bonds:</p>
+<div class="math notranslate nohighlight" id="equation-angle-ps">
+<span class="eqno">(6)<a class="headerlink" href="#equation-angle-ps" title="Link to this equation">#</a></span>\[
+E_{\mathrm{PS}} = e^{-\beta\,(\Delta r_1^2 + \Delta r_2^2)}
+\sum_{j} c_j \left(x_1^{a_j} x_2^{b_j} + x_1^{b_j} x_2^{a_j}\right) x_3^{c_j},
+\qquad x_k = \frac{\Delta r_k}{r_e},\;
+x_3 = \cos\theta - \cos\theta_e
+\]</div>
+<p>with <span class="math notranslate nohighlight">\(\Delta r_k = r_k - r_e\)</span>. The 244 coefficients <span class="math notranslate nohighlight">\(c_j\)</span> and exponents of
+the intramolecular part of the Partridge-Schwenke water surface are built
+into the code, in kcal/mol; <a class="reference internal" href="#kw-angleunit" title="kw-angleunit"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ANGLEUNIT</span></code></a> and the anharmonic coefficients
+do not apply. None of the parameter files of Tinker-HP uses it.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-angleps">
+<span class="sig-name descname"><span class="pre">ANGLEPS</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-angleps" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: class, class, class, angle, distance, exponent  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>degree, Å, Å⁻²</p>
+<p>Ideal angle <span class="math notranslate nohighlight">\(\theta_e\)</span>, bond length <span class="math notranslate nohighlight">\(r_e\)</span> and Gaussian exponent <span class="math notranslate nohighlight">\(\beta\)</span> of
+<a class="reference internal" href="#equation-angle-ps">Eq. (6)</a>, which replaces <a class="reference internal" href="#equation-angle-harmonic">Eq. (5)</a> for the angles of these
+classes.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-anglef">
+<span class="sig-name descname"><span class="pre">ANGLEF</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-anglef" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: class, class, class, force constant, phase, periodicity  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>kcal/mol, degree</p>
+<p>Fourier angle: <span class="math notranslate nohighlight">\(E = 2\,\kw{ANGLEUNIT}\,\bigl(180/(\pi n)\bigr)^2\, k_\theta
+\left[1 + \cos(n\theta - \theta_0)\right]\)</span>, which has the curvature of
+<a class="reference internal" href="#equation-angle-harmonic">Eq. (5)</a> at its minimum.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-angleterm">
+<span class="sig-name descname"><span class="pre">ANGLETERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-angleterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>none, NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Switch of the angle bending term.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-angleunit">
+<span class="sig-name descname"><span class="pre">ANGLEUNIT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-angleunit" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>(π/180)²</p>
+<p>Conversion factor of the angle energy.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-angle-cubic">
+<span class="sig-name descname"><span class="pre">ANGLE-CUBIC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-angle-cubic" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>degree⁻¹</p>
+<p>Coefficient <span class="math notranslate nohighlight">\(c\)</span> of <a class="reference internal" href="#equation-angle-harmonic">Eq. (5)</a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-angle-quartic">
+<span class="sig-name descname"><span class="pre">ANGLE-QUARTIC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-angle-quartic" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>degree⁻²</p>
+<p>Coefficient <span class="math notranslate nohighlight">\(q\)</span> of <a class="reference internal" href="#equation-angle-harmonic">Eq. (5)</a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-angle-pentic">
+<span class="sig-name descname"><span class="pre">ANGLE-PENTIC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-angle-pentic" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>degree⁻³</p>
+<p>Coefficient <span class="math notranslate nohighlight">\(p\)</span> of <a class="reference internal" href="#equation-angle-harmonic">Eq. (5)</a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-angle-sextic">
+<span class="sig-name descname"><span class="pre">ANGLE-SEXTIC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-angle-sextic" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>degree⁻⁴</p>
+<p>Coefficient <span class="math notranslate nohighlight">\(s\)</span> of <a class="reference internal" href="#equation-angle-harmonic">Eq. (5)</a>.</p>
+</dd></dl>
+
+</section>
+<section id="urey-bradley">
+<h2>Urey-Bradley<a class="headerlink" href="#urey-bradley" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>A Urey-Bradley term acts on the distance <span class="math notranslate nohighlight">\(r_{AC}\)</span> between the two outer atoms
+of an angle A-B-C:</p>
+<div class="math notranslate nohighlight" id="equation-urey">
+<span class="eqno">(7)<a class="headerlink" href="#equation-urey" title="Link to this equation">#</a></span>\[
+E_{\mathrm{UB}} = \kw{UREYUNIT} \sum k_u\, \Delta r_{AC}^2
+\left(1 + c\,\Delta r_{AC} + q\,\Delta r_{AC}^2\right)
+\]</div>
+<p>An angle can have instead an angle repulsion term
+<span class="math notranslate nohighlight">\(\kw{UREYUNIT}\, k_u\, e^{-r_{AC}/r_0}\)</span> (<a class="reference internal" href="#kw-angrep" title="kw-angrep"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ANGREP</span></code></a>) or a quartic
+Urey-Bradley term <span class="math notranslate nohighlight">\(\kw{UREYUNIT}\, k_u\, [(r_0/r_{AC})^2 - 1]^2\)</span>
+(<a class="reference internal" href="#kw-ureyquartic" title="kw-ureyquartic"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">UREYQUARTIC</span></code></a>).</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-ureybrad">
+<span class="sig-name descname"><span class="pre">UREYBRAD</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-ureybrad" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: class, class, class, force constant, distance  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>kcal/(mol Å²), Å</p>
+<p>Force constant <span class="math notranslate nohighlight">\(k_u\)</span> and ideal distance <span class="math notranslate nohighlight">\(r_0\)</span> of <a class="reference internal" href="#equation-urey">Eq. (7)</a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-angrep">
+<span class="sig-name descname"><span class="pre">ANGREP</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-angrep" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: class, class, class, prefactor, distance  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>kcal/mol, Å</p>
+<p>Angle repulsion between the outer atoms.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-ureyquartic">
+<span class="sig-name descname"><span class="pre">UREYQUARTIC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-ureyquartic" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: class, class, class, force constant, distance  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>kcal/mol, Å</p>
+<p>Quartic Urey-Bradley term.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-ureyterm">
+<span class="sig-name descname"><span class="pre">UREYTERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-ureyterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>none, NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Switch of the Urey-Bradley terms. The CPU code also accepts the Tinker 8
+spelling <code class="docutils literal notranslate"><span class="pre">UREYBRADTERM</span></code>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-ureyunit">
+<span class="sig-name descname"><span class="pre">UREYUNIT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-ureyunit" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Conversion factor of the Urey-Bradley energy.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-urey-cubic">
+<span class="sig-name descname"><span class="pre">UREY-CUBIC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-urey-cubic" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>Å⁻¹</p>
+<p>Coefficient <span class="math notranslate nohighlight">\(c\)</span> of <a class="reference internal" href="#equation-urey">Eq. (7)</a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-urey-quartic">
+<span class="sig-name descname"><span class="pre">UREY-QUARTIC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-urey-quartic" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>Å⁻²</p>
+<p>Coefficient <span class="math notranslate nohighlight">\(q\)</span> of <a class="reference internal" href="#equation-urey">Eq. (7)</a>.</p>
+</dd></dl>
+
+</section>
+<section id="stretch-bend-and-angle-angle-couplings">
+<h2>Stretch-bend and angle-angle couplings<a class="headerlink" href="#stretch-bend-and-angle-angle-couplings" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>For an angle A-B-C, with the deviations <span class="math notranslate nohighlight">\(\Delta r_{AB}\)</span> and <span class="math notranslate nohighlight">\(\Delta r_{CB}\)</span> of
+its bonds from their ideal lengths:</p>
+<div class="math notranslate nohighlight" id="equation-strbnd">
+<span class="eqno">(8)<a class="headerlink" href="#equation-strbnd" title="Link to this equation">#</a></span>\[
+E_{\mathrm{sb}} = \kw{STRBNDUNIT} \sum
+\left(k_1\, \Delta r_{AB} + k_2\, \Delta r_{CB}\right) \Delta\theta
+\]</div>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-strbnd">
+<span class="sig-name descname"><span class="pre">STRBND</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-strbnd" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: class, class, class, force constants  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>kcal/(mol Å rad)</p>
+<p>Force constants <span class="math notranslate nohighlight">\(k_1\)</span> and <span class="math notranslate nohighlight">\(k_2\)</span> of <a class="reference internal" href="#equation-strbnd">Eq. (8)</a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-strbndterm">
+<span class="sig-name descname"><span class="pre">STRBNDTERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-strbndterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>none, NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Switch of the stretch-bend term.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-strbndunit">
+<span class="sig-name descname"><span class="pre">STRBNDUNIT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-strbndunit" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>π/180</p>
+<p>Conversion factor of the stretch-bend energy.</p>
+</dd></dl>
+
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge thppartial">GPU (partial)</span> </span></p>
+<p>Two angles that share their central atom are coupled by
+<span class="math notranslate nohighlight">\(E = \kw{ANGANGUNIT}\, k\, \Delta\theta_1\, \Delta\theta_2\)</span>.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-angang">
+<span class="sig-name descname"><span class="pre">ANGANG</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thppartial"><span class="pre">GPU</span> <span class="pre">(partial)</span></span> </span><a class="headerlink" href="#kw-angang" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: class, force constants  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>kcal/(mol rad²) for the product $k$</p>
+<p>Angle-angle values of a central atom class: three values, for angles with
+0, 1 or 2 hydrogens among their two end atoms. The force constant <span class="math notranslate nohighlight">\(k\)</span> of a
+pair of angles is the product of the values of the two angles.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-angangterm">
+<span class="sig-name descname"><span class="pre">ANGANGTERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thppartial"><span class="pre">GPU</span> <span class="pre">(partial)</span></span> </span><a class="headerlink" href="#kw-angangterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>none, NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Switch of the angle-angle term.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-angangunit">
+<span class="sig-name descname"><span class="pre">ANGANGUNIT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thppartial"><span class="pre">GPU</span> <span class="pre">(partial)</span></span> </span><a class="headerlink" href="#kw-angangunit" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>(π/180)²</p>
+<p>Conversion factor of the angle-angle energy.</p>
+</dd></dl>
+
+</section>
+<section id="out-of-plane-terms">
+<h2>Out-of-plane terms<a class="headerlink" href="#out-of-plane-terms" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>For a trigonal centre B bonded to A, C and D, the out-of-plane bend of D is</p>
+<div class="math notranslate nohighlight" id="equation-opbend">
+<span class="eqno">(9)<a class="headerlink" href="#equation-opbend" title="Link to this equation">#</a></span>\[
+E_{\mathrm{opb}} = \kw{OPBENDUNIT} \sum k\, \chi^2
+\left(1 + c\,\chi + q\,\chi^2 + p\,\chi^3 + s\,\chi^4\right)
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\chi\)</span> is the angle between the bond B-D and the plane A-B-C
+(<code class="docutils literal notranslate"><span class="pre">W-D-C</span></code>, Wilson-Decius-Cross) or the plane A-C-D (<code class="docutils literal notranslate"><span class="pre">ALLINGER</span></code>).</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-opbend">
+<span class="sig-name descname"><span class="pre">OPBEND</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-opbend" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: class, class, class, class, force constant  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>kcal/(mol rad²)</p>
+<p>Force constant <span class="math notranslate nohighlight">\(k\)</span> of the out-of-plane bend of the first atom (D) at the
+second (B); the last two classes, or all classes but the second, can be 0 as
+wildcards.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-opbendtype">
+<span class="sig-name descname"><span class="pre">OPBENDTYPE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-opbendtype" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>W-D-C or ALLINGER  ·  <strong>Default: </strong>W-D-C</p>
+<p>Definition of the angle <span class="math notranslate nohighlight">\(\chi\)</span>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-opbendterm">
+<span class="sig-name descname"><span class="pre">OPBENDTERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-opbendterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>none, NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Switch of the out-of-plane bend.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-opbendunit">
+<span class="sig-name descname"><span class="pre">OPBENDUNIT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-opbendunit" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>(π/180)²</p>
+<p>Conversion factor of the out-of-plane bend energy.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-opbend-cubic">
+<span class="sig-name descname"><span class="pre">OPBEND-CUBIC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-opbend-cubic" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>degree⁻¹</p>
+<p>Coefficient <span class="math notranslate nohighlight">\(c\)</span> of <a class="reference internal" href="#equation-opbend">Eq. (9)</a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-opbend-quartic">
+<span class="sig-name descname"><span class="pre">OPBEND-QUARTIC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-opbend-quartic" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>degree⁻²</p>
+<p>Coefficient <span class="math notranslate nohighlight">\(q\)</span> of <a class="reference internal" href="#equation-opbend">Eq. (9)</a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-opbend-pentic">
+<span class="sig-name descname"><span class="pre">OPBEND-PENTIC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-opbend-pentic" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>degree⁻³</p>
+<p>Coefficient <span class="math notranslate nohighlight">\(p\)</span> of <a class="reference internal" href="#equation-opbend">Eq. (9)</a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-opbend-sextic">
+<span class="sig-name descname"><span class="pre">OPBEND-SEXTIC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-opbend-sextic" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>degree⁻⁴</p>
+<p>Coefficient <span class="math notranslate nohighlight">\(s\)</span> of <a class="reference internal" href="#equation-opbend">Eq. (9)</a>.</p>
+</dd></dl>
+
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge thppartial">GPU (partial)</span> </span></p>
+<p>The out-of-plane distance term acts on the distance <span class="math notranslate nohighlight">\(d\)</span> of the central atom
+from the plane of its three neighbours:
+<span class="math notranslate nohighlight">\(E = \kw{OPDISTUNIT}\, k\, d^2 (1 + c\,d + q\,d^2 + p\,d^3 + s\,d^4)\)</span>.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-opdist">
+<span class="sig-name descname"><span class="pre">OPDIST</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thppartial"><span class="pre">GPU</span> <span class="pre">(partial)</span></span> </span><a class="headerlink" href="#kw-opdist" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: class, class, class, class, force constant  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>kcal/(mol Å²)</p>
+<p>Force constant <span class="math notranslate nohighlight">\(k\)</span> of the out-of-plane distance of a trigonal centre, whose
+class comes first; the three other classes can be 0 as wildcards.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-opdistterm">
+<span class="sig-name descname"><span class="pre">OPDISTTERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thppartial"><span class="pre">GPU</span> <span class="pre">(partial)</span></span> </span><a class="headerlink" href="#kw-opdistterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>none, NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Switch of the out-of-plane distance term.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-opdistunit">
+<span class="sig-name descname"><span class="pre">OPDISTUNIT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thppartial"><span class="pre">GPU</span> <span class="pre">(partial)</span></span> </span><a class="headerlink" href="#kw-opdistunit" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Conversion factor of the out-of-plane distance energy.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-opdist-cubic">
+<span class="sig-name descname"><span class="pre">OPDIST-CUBIC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thppartial"><span class="pre">GPU</span> <span class="pre">(partial)</span></span> </span><a class="headerlink" href="#kw-opdist-cubic" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>Å⁻¹</p>
+<p>Coefficient <span class="math notranslate nohighlight">\(c\)</span> of the out-of-plane distance.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-opdist-quartic">
+<span class="sig-name descname"><span class="pre">OPDIST-QUARTIC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thppartial"><span class="pre">GPU</span> <span class="pre">(partial)</span></span> </span><a class="headerlink" href="#kw-opdist-quartic" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>Å⁻²</p>
+<p>Coefficient <span class="math notranslate nohighlight">\(q\)</span> of the out-of-plane distance.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-opdist-pentic">
+<span class="sig-name descname"><span class="pre">OPDIST-PENTIC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thppartial"><span class="pre">GPU</span> <span class="pre">(partial)</span></span> </span><a class="headerlink" href="#kw-opdist-pentic" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>Å⁻³</p>
+<p>Coefficient <span class="math notranslate nohighlight">\(p\)</span> of the out-of-plane distance.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-opdist-sextic">
+<span class="sig-name descname"><span class="pre">OPDIST-SEXTIC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thppartial"><span class="pre">GPU</span> <span class="pre">(partial)</span></span> </span><a class="headerlink" href="#kw-opdist-sextic" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>Å⁻⁴</p>
+<p>Coefficient <span class="math notranslate nohighlight">\(s\)</span> of the out-of-plane distance.</p>
+</dd></dl>
+
+</section>
+<section id="improper-terms">
+<h2>Improper terms<a class="headerlink" href="#improper-terms" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge thppartial">GPU (partial)</span> </span></p>
+<p>The CHARMM improper dihedral is harmonic in the dihedral angle <span class="math notranslate nohighlight">\(\xi\)</span> of four
+atoms around a centre:
+<span class="math notranslate nohighlight">\(E = \kw{IMPROPUNIT}\, k\, (\xi - \xi_0)^2\)</span>, with <span class="math notranslate nohighlight">\(\xi_0\)</span> replaced by
+<span class="math notranslate nohighlight">\(-\xi_0\)</span> when that is closer to <span class="math notranslate nohighlight">\(\xi\)</span>.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-improper">
+<span class="sig-name descname"><span class="pre">IMPROPER</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thppartial"><span class="pre">GPU</span> <span class="pre">(partial)</span></span> </span><a class="headerlink" href="#kw-improper" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: class, class, class, class, force constant, angle  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>kcal/(mol rad²), degree</p>
+<p>Force constant <span class="math notranslate nohighlight">\(k\)</span> and ideal angle <span class="math notranslate nohighlight">\(\xi_0\)</span>. In the key file of the CPU code,
+negative atom numbers instead of classes set the values of one improper
+dihedral.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-impropterm">
+<span class="sig-name descname"><span class="pre">IMPROPTERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thppartial"><span class="pre">GPU</span> <span class="pre">(partial)</span></span> </span><a class="headerlink" href="#kw-impropterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>none, NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Switch of the improper dihedral term.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-impropunit">
+<span class="sig-name descname"><span class="pre">IMPROPUNIT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thppartial"><span class="pre">GPU</span> <span class="pre">(partial)</span></span> </span><a class="headerlink" href="#kw-impropunit" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>(π/180)²</p>
+<p>Conversion factor of the improper dihedral energy.</p>
+</dd></dl>
+
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>The AMBER improper torsion is a Fourier series of up to three terms in the
+improper dihedral angle:
+<span class="math notranslate nohighlight">\(E = \kw{IMPTORUNIT} \sum_{n=1}^{3} V_n [1 + \cos(n\varphi - \delta_n)]\)</span>.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-imptors">
+<span class="sig-name descname"><span class="pre">IMPTORS</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-imptors" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: four classes, then V, phase, periodicity per term  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>kcal/mol, degree</p>
+<p>Fourier coefficients of an improper torsion. In the key file, negative atom
+numbers instead of classes set the values of one improper torsion.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-imptorsterm">
+<span class="sig-name descname"><span class="pre">IMPTORSTERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-imptorsterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>none, NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Switch of the improper torsion term. The CPU code also accepts the Tinker 8
+spelling <code class="docutils literal notranslate"><span class="pre">IMPTORTERM</span></code>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-imptorunit">
+<span class="sig-name descname"><span class="pre">IMPTORUNIT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-imptorunit" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Conversion factor of the improper torsion energy.</p>
+</dd></dl>
+
+</section>
+<section id="torsions">
+<h2>Torsions<a class="headerlink" href="#torsions" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<div class="math notranslate nohighlight" id="equation-torsion">
+<span class="eqno">(10)<a class="headerlink" href="#equation-torsion" title="Link to this equation">#</a></span>\[
+E_{\mathrm{tors}} = \kw{TORSIONUNIT} \sum_{\mathrm{dihedrals}}
+\sum_{n=1}^{6} V_n \left[1 + \cos(n\varphi - \delta_n)\right]
+\]</div>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-torsion">
+<span class="sig-name descname"><span class="pre">TORSION</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-torsion" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: four classes, then V, phase, periodicity per term  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>kcal/mol, degree</p>
+<p>Fourier coefficients <span class="math notranslate nohighlight">\(V_n\)</span>, <span class="math notranslate nohighlight">\(\delta_n\)</span> of a dihedral, up to <span class="math notranslate nohighlight">\(n = 6\)</span>.
+<code class="docutils literal notranslate"><span class="pre">TORSION4</span></code> and <code class="docutils literal notranslate"><span class="pre">TORSION5</span></code> give separate values in 4- and 5-membered rings.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-torsionterm">
+<span class="sig-name descname"><span class="pre">TORSIONTERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-torsionterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>none, NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Switch of the torsion term.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-torsionunit">
+<span class="sig-name descname"><span class="pre">TORSIONUNIT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-torsionunit" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Conversion factor of the torsion energy.</p>
+</dd></dl>
+
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>The pi-orbital torsion of a bond between two trivalent atoms acts on the
+angle <span class="math notranslate nohighlight">\(\varphi\)</span> between their p orbitals (the normals to the planes of each
+atom and its two other neighbours):
+<span class="math notranslate nohighlight">\(E = \kw{PITORSUNIT}\, V \left[1 + \cos(2\varphi - 180°)\right]\)</span>.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-pitors">
+<span class="sig-name descname"><span class="pre">PITORS</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-pitors" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: class, class, force constant  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>kcal/mol</p>
+<p>Barrier <span class="math notranslate nohighlight">\(V\)</span> of a pi-orbital torsion.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-pitorsterm">
+<span class="sig-name descname"><span class="pre">PITORSTERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-pitorsterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>none, NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Switch of the pi-orbital torsion term.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-pitorsunit">
+<span class="sig-name descname"><span class="pre">PITORSUNIT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-pitorsunit" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Conversion factor of the pi-orbital torsion energy.</p>
+</dd></dl>
+
+<section id="couplings-with-a-torsion">
+<h3>Couplings with a torsion<a class="headerlink" href="#couplings-with-a-torsion" title="Link to this heading">#</a></h3>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>The stretch-torsion term couples each of the three bonds <span class="math notranslate nohighlight">\(b\)</span> of a dihedral
+to the torsion, with the phases <span class="math notranslate nohighlight">\(\delta_n\)</span> of its <a class="reference internal" href="#kw-torsion" title="kw-torsion"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TORSION</span></code></a> parameters:</p>
+<div class="math notranslate nohighlight" id="equation-strtor">
+<span class="eqno">(11)<a class="headerlink" href="#equation-strtor" title="Link to this equation">#</a></span>\[
+E_{\mathrm{st}} = \kw{STRTORUNIT} \sum_{b=1}^{3} \Delta r_b
+\sum_{n=1}^{3} K_{bn} \left[1 + \cos(n\varphi - \delta_n)\right]
+\]</div>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-strtors">
+<span class="sig-name descname"><span class="pre">STRTORS</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-strtors" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: four classes, nine force constants  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>kcal/(mol Å)</p>
+<p><span class="math notranslate nohighlight">\(K_{bn}\)</span> of <a class="reference internal" href="#equation-strtor">Eq. (11)</a>: three per bond, for the first, central and last
+bonds.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-strtorterm">
+<span class="sig-name descname"><span class="pre">STRTORTERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-strtorterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>none, NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Switch of the stretch-torsion term.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-strtorunit">
+<span class="sig-name descname"><span class="pre">STRTORUNIT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-strtorunit" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Conversion factor of the stretch-torsion energy.</p>
+</dd></dl>
+
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>The angle-torsion term couples the two angles <span class="math notranslate nohighlight">\(a\)</span> of a dihedral to the
+torsion in the same way:</p>
+<div class="math notranslate nohighlight" id="equation-angtor">
+<span class="eqno">(12)<a class="headerlink" href="#equation-angtor" title="Link to this equation">#</a></span>\[
+E_{\mathrm{at}} = \kw{ANGTORUNIT} \sum_{a=1}^{2} \Delta\theta_a
+\sum_{n=1}^{3} K_{an} \left[1 + \cos(n\varphi - \delta_n)\right]
+\]</div>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-angtors">
+<span class="sig-name descname"><span class="pre">ANGTORS</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-angtors" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: four classes, six force constants  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>kcal/(mol rad)</p>
+<p><span class="math notranslate nohighlight">\(K_{an}\)</span> of <a class="reference internal" href="#equation-angtor">Eq. (12)</a>: three per angle.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-angtorterm">
+<span class="sig-name descname"><span class="pre">ANGTORTERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-angtorterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>none, NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Switch of the angle-torsion term. The GPU code does not read it: the term is
+on whenever <a class="reference internal" href="#kw-angtors" title="kw-angtors"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ANGTORS</span></code></a> parameters apply.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-angtorunit">
+<span class="sig-name descname"><span class="pre">ANGTORUNIT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-angtorunit" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>π/180</p>
+<p>Conversion factor of the angle-torsion energy.</p>
+</dd></dl>
+
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>The torsion-torsion term gives the energy of two consecutive dihedrals
+<span class="math notranslate nohighlight">\((\varphi, \psi)\)</span> on a 2D grid, interpolated by bicubic splines (the CMAP
+correction of protein backbones):
+<span class="math notranslate nohighlight">\(E = \kw{TORTORUNIT}\, f(\varphi, \psi)\)</span>.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tortors">
+<span class="sig-name descname"><span class="pre">TORTORS</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tortors" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter lines: five classes, grid sizes, then (φ, ψ, energy) per point  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>degree, kcal/mol</p>
+<p>Energy grid of a torsion-torsion term. The CPU code also reads the format
+of current Tinker 8 files, with up to three points per line, in any order;
+the GPU code needs one point per line, with <span class="math notranslate nohighlight">\(\varphi\)</span> changing fastest.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tortorterm">
+<span class="sig-name descname"><span class="pre">TORTORTERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tortorterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>none, NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Switch of the torsion-torsion term.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tortorunit">
+<span class="sig-name descname"><span class="pre">TORTORUNIT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tortorunit" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Conversion factor of the torsion-torsion energy.</p>
+</dd></dl>
+
+</section>
+</section>
+<section id="mmff94">
+<span id="id2"></span><h2>MMFF94<a class="headerlink" href="#mmff94" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>The Merck force field MMFF94 <span class="bibtex-citation" id="id3">[<a class="reference internal" href="#id8" title="Thomas A. Halgren. Merck molecular force field. I. Basis, form, scope, parameterization, and performance of MMFF94. Journal of Computational Chemistry, 17:490–519, 1996. doi:10.1002/(SICI)1096-987X(199604)17:5/6&lt;490::AID-JCC1&gt;3.0.CO;2-P.">Halgren, 1996</a>]</span> is distributed as
+<code class="docutils literal notranslate"><span class="pre">params/mmff94.prm</span></code>, whose <code class="docutils literal notranslate"><span class="pre">FORCEFIELD</span> <span class="pre">MMFF94</span></code> line switches on its own
+parameter assignment. Its parameters are given per MMFF atom type (the
+coordinates must use these types) in its own parameter lines (<code class="docutils literal notranslate"><span class="pre">MMFFBOND</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MMFFANGLE</span></code>, <code class="docutils literal notranslate"><span class="pre">MMFFSTRBND</span></code>, <code class="docutils literal notranslate"><span class="pre">MMFFOPBEND</span></code>, <code class="docutils literal notranslate"><span class="pre">MMFFTORSION</span></code>, <code class="docutils literal notranslate"><span class="pre">MMFFVDW</span></code>, <code class="docutils literal notranslate"><span class="pre">MMFFBCI</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MMFFPBCI</span></code>, …), not in the lines of the previous sections. The code then
+assigns:</p>
+<ul class="simple">
+<li><p>bonds, angles and stretch-bends by the MMFF bond and angle types (bonds
+between conjugated atoms, angles in 3- and 4-membered rings), through the
+equivalent types (<code class="docutils literal notranslate"><span class="pre">MMFFEQUIV</span></code>) when a parameter is missing, and by the
+empirical rules of MMFF (<code class="docutils literal notranslate"><span class="pre">MMFFBONDER</span></code>, <code class="docutils literal notranslate"><span class="pre">MMFFCOVRAD</span></code>, <code class="docutils literal notranslate"><span class="pre">MMFFDEFSTBN</span></code>) as a last
+resort; the angles of linear centres take the linear form of the angle
+term;</p></li>
+<li><p>torsions by the MMFF torsion types, with aromatic rings from <code class="docutils literal notranslate"><span class="pre">MMFFAROM</span></code>;</p></li>
+<li><p>the charges from the formal charges and the bond charge increments
+(<code class="docutils literal notranslate"><span class="pre">MMFFBCI</span></code>, <code class="docutils literal notranslate"><span class="pre">MMFFPBCI</span></code>);</p></li>
+<li><p>the van der Waals radii and depths by the <code class="docutils literal notranslate"><span class="pre">MMFF94</span></code> combining rules
+(<a class="reference internal" href="vdw.html#kw-radiusrule" title="kw-radiusrule"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">RADIUSRULE</span></code></a>).</p></li>
+</ul>
+<p>The functional forms are those of the sections above, with the units and
+anharmonic coefficients of <code class="docutils literal notranslate"><span class="pre">mmff94.prm</span></code>, the buffered 14-7 van der Waals
+term and buffered point charges (<a class="reference internal" href="electrostatics.html#kw-chg-buffer" title="kw-chg-buffer"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">CHG-BUFFER</span></code></a>). As every Tinker-HP run
+uses PME (<a class="reference internal" href="ewald.html#kw-ewald" title="kw-ewald"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">EWALD</span></code></a>), the electrostatics are an Ewald sum, which the
+original MMFF94 does not use.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Implementation</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">CPU: one parameter routine and one energy routine per term: <code class="docutils literal notranslate"><span class="pre">kbond.f90</span></code>
+and <code class="docutils literal notranslate"><span class="pre">ebond.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">kangle.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">eangle.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">kurey.f90</span></code> and
+<code class="docutils literal notranslate"><span class="pre">eurey.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">kstrbnd.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">estrbnd.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">kangang.f90</span></code> and
+<code class="docutils literal notranslate"><span class="pre">eangang.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">kopbend.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">eopbend.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">kopdist.f90</span></code> and
+<code class="docutils literal notranslate"><span class="pre">eopdist.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">kimprop.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">eimprop.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">kimptor.f90</span></code> and
+<code class="docutils literal notranslate"><span class="pre">eimptor.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">ktors.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">etors.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">kpitors.f90</span></code> and
+<code class="docutils literal notranslate"><span class="pre">epitors.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">kstrtor.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">estrtor.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">kangtor.f90</span></code> and
+<code class="docutils literal notranslate"><span class="pre">eangtor.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">ktortor.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">etortor.f90</span></code>; the units and anharmonic
+coefficients in <code class="docutils literal notranslate"><span class="pre">prmkey.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">initprm.f90</span></code>.</p></li>
+<li><p class="sd-card-text">GPU: the same parameter routines, the <code class="docutils literal notranslate"><span class="pre">e*1.gpu.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">e*3.gpu.f90</span></code>
+drivers and the kernels <code class="docutils literal notranslate"><span class="pre">ker_bond.inc.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">ker_angle.inc.f90</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ker_urey.inc.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">ker_strbnd.inc.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">ker_opbend.inc.f90</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ker_tors.inc.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">ker_strtor.inc.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">ker_angtor.inc.f90</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ker_tortor.inc.f90</span></code>; <code class="docutils literal notranslate"><span class="pre">eangang1.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">eopdist1.f90</span></code> on the host.</p></li>
+<li><p class="sd-card-text">MMFF94 (both codes): <code class="docutils literal notranslate"><span class="pre">kbondm</span></code>, <code class="docutils literal notranslate"><span class="pre">kanglem</span></code>, <code class="docutils literal notranslate"><span class="pre">kstrbndm</span></code>, <code class="docutils literal notranslate"><span class="pre">kopbendm</span></code>, <code class="docutils literal notranslate"><span class="pre">ktorsm</span></code>
+and <code class="docutils literal notranslate"><span class="pre">kchargem</span></code> in the parameter routines, the <code class="docutils literal notranslate"><span class="pre">MMFF*</span></code> lines in
+<code class="docutils literal notranslate"><span class="pre">readprm.f90</span></code>; <code class="docutils literal notranslate"><span class="pre">ANGLEPS</span></code> in <code class="docutils literal notranslate"><span class="pre">kangle.f90</span></code> (<code class="docutils literal notranslate"><span class="pre">initialize_angleps</span></code>).</p></li>
+</ul>
+</div>
+</details><p class="rubric">References</p>
+<div class="docutils container" id="id4">
+<div role="list" class="citation-list">
+<div class="citation" id="id8" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">Hal96</a><span class="fn-bracket">]</span></span>
+<p>Thomas A. Halgren. Merck molecular force field. I. Basis, form, scope, parameterization, and performance of MMFF94. <em>Journal of Computational Chemistry</em>, 17:490–519, 1996. <a class="reference external" href="https://doi.org/10.1002/(SICI)1096-987X(199604)17:5/6&lt;490::AID-JCC1&gt;3.0.CO;2-P">doi:10.1002/(SICI)1096-987X(199604)17:5/6&lt;490::AID-JCC1&gt;3.0.CO;2-P</a>.</p>
+</div>
+<div class="citation" id="id9" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">PS97</a><span class="fn-bracket">]</span></span>
+<p>Harry Partridge and David W. Schwenke. The determination of an accurate isotope dependent potential energy surface for water from extensive ab initio calculations and experimental data. <em>The Journal of Chemical Physics</em>, 106:4618–4639, 1997. <a class="reference external" href="https://doi.org/10.1063/1.473987">doi:10.1063/1.473987</a>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="notation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Notation and units</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="vdw.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Van der Waals</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bond-stretching">Bond stretching</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#morse-bonds">Morse bonds</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#flat-bottom-bonds">Flat-bottom bonds</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#angle-bending">Angle bending</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#urey-bradley">Urey-Bradley</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stretch-bend-and-angle-angle-couplings">Stretch-bend and angle-angle couplings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#out-of-plane-terms">Out-of-plane terms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#improper-terms">Improper terms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#torsions">Torsions</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#couplings-with-a-torsion">Couplings with a torsion</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mmff94">MMFF94</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/potential/bonded.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Sorbonne Université, Washington University in Saint Louis, University of Texas at Austin.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

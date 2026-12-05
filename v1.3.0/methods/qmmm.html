@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>QM/MM &#8212; Tinker-HP v1.3.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/tinkerhp.css?v=1b45be8c" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../_static/documentation_options.js?v=e49d06fc"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"tex": {"macros": {"kw": ["\\style{font-size:80%}{\\texttt{#1}}", 1]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'methods/qmmm';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Reference" href="../reference/index.html" />
+    <link rel="prev" title="Nuclear quantum effects (Quantum-HP)" href="quantum.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="v1.3.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Tinker-HP v1.3.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../potential/index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../potential/index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="integrators.html">Integrators and multiple time steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembles.html">Thermostats and barostats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constraints.html">Constraints and restraints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="free-energy.html">Alchemical free energies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sampling.html">Enhanced sampling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quantum.html">Nuclear quantum effects (Quantum-HP)</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">QM/MM</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Methods</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">QM/MM</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="qm-mm">
+<h1>QM/MM<a class="headerlink" href="#qm-mm" title="Link to this heading">#</a></h1>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge thpno">GPU</span> </span></p>
+<p>A region of the system, the QM region, can be described by quantum
+chemistry (Hartree-Fock or DFT) embedded in the force field of the rest: an
+active site, a reacting molecule in solvent, a metal ion, or a chromophore
+whose electronic structure depends on its environment. Tinker-HP moves all
+the atoms and computes the force field; the QM code computes the electrons
+of the QM region in the field of its surroundings. QM/MM runs through the
+<a class="reference internal" href="../getting-started/python.html"><span class="doc">Python interface</span></a> of Tinker-HP: a Python script sets up the
+<code class="docutils literal notranslate"><span class="pre">Simulation</span></code>, designates the QM atoms and attaches a QM engine, PySCF
+<span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id53" title="Qiming Sun, Xing Zhang, Samragni Banerjee, Peng Bao, Marc Barbry, Nick S. Blunt, and others. Recent developments in the PySCF program package. The Journal of Chemical Physics, 153:024109, 2020. doi:10.1063/5.0006074.">Sun <em>et al.</em>, 2020</a>]</span> by default; the integrators, the minimizer and every
+energy of Tinker-HP then include the QM and QM-MM terms.</p>
+<section id="requirements">
+<h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h2>
+<ul>
+<li><p>The CPU code built with <code class="docutils literal notranslate"><span class="pre">--enable-python</span></code> (<a class="reference internal" href="../getting-started/install.html"><span class="doc">Installation</span></a>),
+which gives the library <code class="docutils literal notranslate"><span class="pre">libtinkerhp.so</span></code> of the <code class="docutils literal notranslate"><span class="pre">tinkerhp</span></code> Python package.</p></li>
+<li><p>Python with NumPy, and PySCF 2.11 or later (tested with 2.14), the first
+version with <code class="docutils literal notranslate"><span class="pre">pyscf.qmmm.pbc</span></code>, which periodic boxes need. The extra
+<code class="docutils literal notranslate"><span class="pre">[qmmm]</span></code> of the package installs them
+(<a class="reference internal" href="../getting-started/python.html"><span class="doc">Python interface</span></a>):</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>~/venvs/qmmm
+<span class="nb">source</span><span class="w"> </span>~/venvs/qmmm/bin/activate
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">"python[qmmm]"</span><span class="w">          </span><span class="c1"># tinkerhp, numpy and pyscf</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p>Import PySCF before Tinker-HP in the scripts (as <code class="docutils literal notranslate"><span class="pre">tinkerhp.qmmm.pyscf_engine</span></code>
+does in the example below), so that the libraries of PySCF load first.</p>
+</section>
+<section id="a-first-run">
+<h2>A first run<a class="headerlink" href="#a-first-run" title="Link to this heading">#</a></h2>
+<p>The example <code class="docutils literal notranslate"><span class="pre">examples/qmmm/qmmm_water.py</span></code> treats the first water molecule of
+<code class="docutils literal notranslate"><span class="pre">watersmall.xyz</span></code> with PySCF and the 215 others with AMOEBA (<code class="docutils literal notranslate"><span class="pre">water03</span></code>), with
+polarizable embedding in the periodic box, in the NVT ensemble (velocity
+Verlet and the Bussi thermostat):</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>examples/qmmm
+python3<span class="w"> </span>qmmm_water.py<span class="w">                            </span><span class="c1"># 20 steps of 0.5 fs, HF/6-31G*, 300 K</span>
+python3<span class="w"> </span>qmmm_water.py<span class="w"> </span>--steps<span class="w"> </span><span class="m">100</span><span class="w"> </span>--xc<span class="w"> </span>b3lyp<span class="w">     </span><span class="c1"># DFT</span>
+python3<span class="w"> </span>qmmm_water.py<span class="w"> </span>--basis<span class="w"> </span><span class="m">6</span>-31g<span class="w"> </span>--rcut<span class="w"> </span><span class="m">5</span><span class="w">     </span><span class="c1"># smaller basis and near region</span>
+mpirun<span class="w"> </span>-np<span class="w"> </span><span class="m">4</span><span class="w"> </span>python3<span class="w"> </span>qmmm_water.py<span class="w">               </span><span class="c1"># MM part on 4 processes</span>
+</pre></div>
+</div>
+<p>It prints, every <code class="docutils literal notranslate"><span class="pre">--print</span></code> steps (1 by default), the step, the time (ps),
+the potential (QM + QM-MM + MM), kinetic and total energies (kcal/mol), the
+temperature and the geometry of the QM water (O-H lengths in Å, H-O-H angle
+in degrees). Every <code class="docutils literal notranslate"><span class="pre">--write</span></code> steps (5 by default) it appends a frame, with
+the box, to the extended XYZ file <code class="docutils literal notranslate"><span class="pre">qmmm_water_traj.xyz</span></code>, which VMD, OVITO or
+ASE read. Its core is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">tinkerhp.qmmm.pyscf_engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">PySCFEngine</span>   <span class="c1"># PySCF first</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tinkerhp</span><span class="w"> </span><span class="kn">import</span> <span class="n">Simulation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tinkerhp.qmmm</span><span class="w"> </span><span class="kn">import</span> <span class="n">QMMM</span>
+
+<span class="n">sim</span> <span class="o">=</span> <span class="n">Simulation</span><span class="p">(</span><span class="n">xyz</span><span class="o">=</span><span class="s2">"watersmall.xyz"</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="s2">"qmmm_water.key"</span><span class="p">,</span> <span class="n">prm</span><span class="o">=</span><span class="s2">"../params/water03.prm"</span><span class="p">)</span>
+<span class="n">sim</span><span class="o">.</span><span class="n">set_ensemble</span><span class="p">(</span><span class="s2">"NVT"</span><span class="p">);</span> <span class="n">sim</span><span class="o">.</span><span class="n">set_integrator</span><span class="p">(</span><span class="s2">"verlet"</span><span class="p">)</span>
+<span class="n">sim</span><span class="o">.</span><span class="n">set_temperature</span><span class="p">(</span><span class="mf">300.0</span><span class="p">);</span> <span class="n">sim</span><span class="o">.</span><span class="n">set_timestep</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">sim</span><span class="o">.</span><span class="n">set_qm_atoms</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>          <span class="c1"># before initialize(); atoms from 1</span>
+<span class="n">sim</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span>
+<span class="n">sim</span><span class="o">.</span><span class="n">set_polar_prediction</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>      <span class="c1"># see the settings below</span>
+
+<span class="n">qmmm</span> <span class="o">=</span> <span class="n">QMMM</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span> <span class="n">PySCFEngine</span><span class="p">(</span><span class="n">basis</span><span class="o">=</span><span class="s2">"6-31g*"</span><span class="p">),</span> <span class="n">rcut</span><span class="o">=</span><span class="mf">6.0</span><span class="p">)</span>
+<span class="n">qmmm</span><span class="o">.</span><span class="n">attach</span><span class="p">()</span>                        <span class="c1"># every energy now includes QM/MM</span>
+<span class="n">sim</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">set_qm_atoms</span></code> takes the QM atoms by their number in the <code class="docutils literal notranslate"><span class="pre">.xyz</span></code> file and
+must come before <code class="docutils literal notranslate"><span class="pre">initialize()</span></code>; <code class="docutils literal notranslate"><span class="pre">QMMM</span></code> connects the QM engine to the
+simulation, <code class="docutils literal notranslate"><span class="pre">rcut</span></code> being the radius (Å) of the MM sites the QM region sees
+exactly in a periodic box; <code class="docutils literal notranslate"><span class="pre">attach()</span></code> makes every later energy,
+minimization and dynamics step include the QM part.</p>
+</section>
+<section id="choosing-the-qm-region-and-the-settings">
+<h2>Choosing the QM region and the settings<a class="headerlink" href="#choosing-the-qm-region-and-the-settings" title="Link to this heading">#</a></h2>
+<p>Each step solves the QM problem from scratch, at a cost that grows steeply
+with the number of atoms and basis functions: keep the QM region as small as
+the chemistry allows. It should hold the atoms whose electrons do what a
+force field cannot describe (bonds that form or break, a metal centre, an
+unusual or excited molecule), and leave the solvent and the rest of a
+protein to the force field. Whole molecules are simplest; a region that cuts
+a molecule (a side chain) needs link atoms (<a class="reference internal" href="#qmmm-covalent"><span class="std std-ref">Covalent boundaries</span></a>).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Recommended</p></th>
+<th class="head"><p>Why</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Time step</p></td>
+<td><p>0.5 fs</p></td>
+<td><p>the QM hydrogens vibrate fast</p></td>
+</tr>
+<tr class="row-odd"><td><p>Integrator</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">verlet</span></code> or <code class="docutils literal notranslate"><span class="pre">baoab</span></code></p></td>
+<td><p>multiple time step integrators are not supported</p></td>
+</tr>
+<tr class="row-even"><td><p>Ensemble</p></td>
+<td><p>NVE, NVT, or NPT with the Monte Carlo barostat</p></td>
+<td><p>QM/MM computes no virial, which the other barostats need</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rcut</span></code></p></td>
+<td><p>6 Å or more, below half the box</p></td>
+<td><p>radius of the near sites, seen exactly</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../potential/polarization.html#kw-polar-eps" title="kw-polar-eps"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">POLAR-EPS</span></code></a> (AMOEBA)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-7</span></code></p></td>
+<td><p>the MM dipoles are solved again at each SCF iteration</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sim.set_polar_prediction(False)</span></code></p></td>
+<td><p>after <code class="docutils literal notranslate"><span class="pre">initialize()</span></code></p></td>
+<td><p>the dipoles of the previous step are a poor guess once the QM field changes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PySCFEngine</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xc=None</span></code> (Hartree-Fock) for tests, a functional (<code class="docutils literal notranslate"><span class="pre">&quot;b3lyp&quot;</span></code>, any PySCF name) for production; <code class="docutils literal notranslate"><span class="pre">6-31g</span></code> for tests, <code class="docutils literal notranslate"><span class="pre">6-31g*</span></code> (default) as a compromise</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Check the conservation of the total energy in an NVE run before production:
+it needs a tightly converged SCF (the default <code class="docutils literal notranslate"><span class="pre">conv_tol</span></code> 1e-10 of
+<code class="docutils literal notranslate"><span class="pre">PySCFEngine</span></code>) and, with AMOEBA, tightly converged dipoles.</p>
+</section>
+<section id="energy">
+<h2>Energy<a class="headerlink" href="#energy" title="Link to this heading">#</a></h2>
+<p>The partition is additive:</p>
+<div class="math notranslate nohighlight" id="equation-qmmm-energy">
+<span class="eqno">(62)<a class="headerlink" href="#equation-qmmm-energy" title="Link to this equation">#</a></span>\[
+E = E_{\mathrm{QM}}[\rho] + E^{\mathrm{elec}}_{\mathrm{QM-MM}}[\rho] + E_{\mathrm{MM}}
++ E^{\mathrm{vdW}}_{\mathrm{QM-MM}} + E^{\mathrm{bonded}}_{\mathrm{QM-MM}}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(E_{\mathrm{QM}}[\rho]\)</span> is the energy of the QM region (electrons of
+density <span class="math notranslate nohighlight">\(\rho\)</span> and nuclei), <span class="math notranslate nohighlight">\(E_{\mathrm{MM}}\)</span> the force field energy of the
+MM atoms among themselves, and the van der Waals and bonded QM-MM terms
+those of the force field. Tinker-HP removes the charges, multipoles and
+polarizabilities of the QM atoms and the interactions within the QM region.
+The QM code minimizes the whole energy over <span class="math notranslate nohighlight">\(\rho\)</span>, so that the electrons
+polarize in the field of the MM sites. The embedding follows from the force
+field; nothing selects it.</p>
+<p><strong>Electrostatic embedding</strong> (fixed charges, AMOEBA without polarization).
+Each MM site <span class="math notranslate nohighlight">\(j\)</span> at <span class="math notranslate nohighlight">\(\mathbf{R}_j\)</span> interacts with the potential
+<span class="math notranslate nohighlight">\(\phi_{\mathrm{QM}}\)</span> of the QM nuclei (charges <span class="math notranslate nohighlight">\(Z_A\)</span>) and electrons through
+its charge <span class="math notranslate nohighlight">\(q_j\)</span> and, with AMOEBA, its dipole <span class="math notranslate nohighlight">\(\boldsymbol{\mu}_j\)</span> and
+quadrupole <span class="math notranslate nohighlight">\(\boldsymbol{\Theta}_j\)</span>:</p>
+<div class="math notranslate nohighlight" id="equation-qmmm-elec">
+<span class="eqno">(63)<a class="headerlink" href="#equation-qmmm-elec" title="Link to this equation">#</a></span>\[
+E^{\mathrm{elec}}_{\mathrm{QM-MM}} = \sum_{j \in \mathrm{MM}} \Bigl[ q_j\, \phi_{\mathrm{QM}}(\mathbf{R}_j)
++ \boldsymbol{\mu}_j \cdot \nabla\phi_{\mathrm{QM}}(\mathbf{R}_j)
++ \tfrac13\, \boldsymbol{\Theta}_j : \nabla\nabla\phi_{\mathrm{QM}}(\mathbf{R}_j) \Bigr],
+\qquad
+\phi_{\mathrm{QM}}(\mathbf{R}) = \sum_{A \in \mathrm{QM}} \frac{Z_A}{|\mathbf{R} - \mathbf{R}_A|}
+- \int \frac{\rho(\mathbf{r})}{|\mathbf{R} - \mathbf{r}|}\, d\mathbf{r}
+\]</div>
+<p>written <span class="math notranslate nohighlight">\(\sum_j M_j \cdot V_{\mathrm{QM}}(\mathbf{R}_j)\)</span> below, with the
+moments <span class="math notranslate nohighlight">\(M = (q, \boldsymbol{\mu}, \boldsymbol{\Theta})\)</span> and
+<span class="math notranslate nohighlight">\(V = (\phi, \nabla\phi, \nabla\nabla\phi)\)</span>. The QM region sees the MM
+moments scaled so that the QM-MM electrostatics use the conversion factor of
+the force field (<a class="reference internal" href="../potential/electrostatics.html#kw-electric" title="kw-electric"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ELECTRIC</span></code></a>), like the MM-MM ones.</p>
+<p><strong>Polarizable embedding</strong> (AMOEBA with polarization). The induced dipoles
+of the MM sites (<a class="reference internal" href="../potential/polarization.html"><span class="doc">Polarization</span></a>) also respond to the
+field of the QM region, <span class="math notranslate nohighlight">\(\mathbf{E}^{\mathrm{QM}}_j = -\nabla\phi_{\mathrm{QM}}(\mathbf{R}_j)\)</span>:</p>
+<div class="math notranslate nohighlight" id="equation-qmmm-pol">
+<span class="eqno">(64)<a class="headerlink" href="#equation-qmmm-pol" title="Link to this equation">#</a></span>\[
+\boldsymbol{\mu}_j = \alpha_j \Bigl[ \mathbf{E}^{\mathrm{perm}}_j + \mathbf{E}^{\mathrm{QM}}_j[\rho]
++ \sum_{k \ne j} \mathbf{T}_{jk}\, \boldsymbol{\mu}_k \Bigr],
+\qquad
+E_{\mathrm{pol}} = -\tfrac12 \sum_{j \in \mathrm{MM}} \boldsymbol{\mu}^{(d)}_j \cdot
+\bigl( \mathbf{E}^{\mathrm{perm}}_j + \mathbf{E}^{\mathrm{QM}}_j[\rho] \bigr)
+\]</div>
+<p>and <span class="math notranslate nohighlight">\(E_{\mathrm{pol}}\)</span> is added to <a class="reference internal" href="#equation-qmmm-energy">Eq. (62)</a>. The density and the
+dipoles are solved together, the dipoles at each SCF iteration; the QM
+Hamiltonian contains the potential of the dipoles
+<span class="math notranslate nohighlight">\((\boldsymbol{\mu}^{(d)} + \boldsymbol{\mu}^{(p)})/2\)</span>. The energy is
+variational in the density and the dipoles, so the gradient needs no
+response terms.</p>
+</section>
+<section id="periodic-systems">
+<h2>Periodic systems<a class="headerlink" href="#periodic-systems" title="Link to this heading">#</a></h2>
+<p>Without Ewald summation (<a class="reference internal" href="../potential/ewald.html#kw-ewald-alpha" title="kw-ewald-alpha"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">EWALD-ALPHA</span></code></a> 0 and <a class="reference internal" href="../potential/polarization.html#kw-pewald-alpha" title="kw-pewald-alpha"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">PEWALD-ALPHA</span></code></a> 0, in a
+large box), the QM region sees every MM site directly. With periodic
+boundaries, each MM site gets a weight <span class="math notranslate nohighlight">\(w_j\)</span> from its distance to the centre
+<span class="math notranslate nohighlight">\(\mathbf{R}_c\)</span> of the QM region (the mean position of its atoms):</p>
+<div class="math notranslate nohighlight" id="equation-qmmm-switch">
+<span class="eqno">(65)<a class="headerlink" href="#equation-qmmm-switch" title="Link to this equation">#</a></span>\[\begin{split}
+w_j = s(|\mathbf{R}_j - \mathbf{R}_c|), \qquad
+s(r) = \begin{cases}
+1 &amp; r \le r_{\mathrm{cut}} - \delta \\
+1 - x^3 (10 - 15x + 6x^2), \quad x = (r - r_{\mathrm{cut}} + \delta)/\delta
+&amp; r_{\mathrm{cut}} - \delta &lt; r &lt; r_{\mathrm{cut}} \\
+0 &amp; r \ge r_{\mathrm{cut}}
+\end{cases}
+\end{split}\]</div>
+<p>with <span class="math notranslate nohighlight">\(\delta\)</span> the width <code class="docutils literal notranslate"><span class="pre">switch</span></code> of the switching shell (1 Å by default, 0
+for a sharp cutoff). With <code class="docutils literal notranslate"><span class="pre">cutoff=&quot;atoms&quot;</span></code>, the distance is taken to every
+QM atom: <span class="math notranslate nohighlight">\(w_j = 1 - \prod_A \bigl(1 - s(|\mathbf{R}_j - \mathbf{R}_A|)\bigr)\)</span>.
+The sites with <span class="math notranslate nohighlight">\(w_j &gt; 0\)</span> are <strong>near sites</strong>, seen directly at their minimum
+image; the rest of each site, the other sites and the periodic images of the
+QM region act through Ewald sums on atomic multipoles
+<span class="math notranslate nohighlight">\(M_A = (q_A, \boldsymbol{\mu}_A, \boldsymbol{\Theta}_A)\)</span> of the QM region
+(charge including the nucleus, dipole and quadrupole at each nucleus, which
+depend on <span class="math notranslate nohighlight">\(\rho\)</span> and are updated at each SCF iteration):</p>
+<div class="math notranslate nohighlight" id="equation-qmmm-far">
+<span class="eqno">(66)<a class="headerlink" href="#equation-qmmm-far" title="Link to this equation">#</a></span>\[
+E^{\mathrm{elec}}_{\mathrm{QM-MM}} = \sum_j w_j\, M_j \cdot V_{\mathrm{QM}}(\mathbf{R}_j)
++ \sum_{A \in \mathrm{QM}} V^{\mathrm{far}}_A \cdot M_A[\rho]
++ \tfrac12\, M[\rho] \cdot H \cdot M[\rho]
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(V^{\mathrm{far}}_A\)</span> is the potential (and its first and second
+derivatives) at QM atom <span class="math notranslate nohighlight">\(A\)</span> of all the MM sites and their images, computed
+by the PME of Tinker-HP, minus the part <span class="math notranslate nohighlight">\(w_j\)</span> counted directly, and <span class="math notranslate nohighlight">\(H\)</span> the
+interaction of the QM multipoles with their periodic images. Each MM site is
+thus counted once, and a site that crosses <code class="docutils literal notranslate"><span class="pre">rcut</span></code> changes neither the energy
+nor the forces abruptly. With polarizable embedding, the field of the QM
+region at the MM sites is split in the same way: <span class="math notranslate nohighlight">\(w_j\)</span> times the exact
+field, plus the PME field of the QM multipoles.</p>
+<p>A larger <code class="docutils literal notranslate"><span class="pre">rcut</span></code> treats more of the coupling exactly, at a higher cost; it
+must stay below half the box (with <code class="docutils literal notranslate"><span class="pre">cutoff=&quot;atoms&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">rcut</span></code> plus the extent
+of the QM region). Periodic QM/MM requires an orthorhombic box and a
+neutral, closed-shell QM region.</p>
+</section>
+<section id="covalent-boundaries">
+<span id="qmmm-covalent"></span><h2>Covalent boundaries<a class="headerlink" href="#covalent-boundaries" title="Link to this heading">#</a></h2>
+<p>By default the QM region must be made of whole molecules. With
+<code class="docutils literal notranslate"><span class="pre">sim.set_qm_atoms(atoms,</span> <span class="pre">covalent=True)</span></code> (an argument of <code class="docutils literal notranslate"><span class="pre">set_qm_atoms</span></code>, not
+of <code class="docutils literal notranslate"><span class="pre">QMMM</span></code>), bonds may cross its boundary: each bond Q1-M1 from a QM atom
+to an MM atom gets a <strong>link atom</strong>, a hydrogen placed on the bond,</p>
+<div class="math notranslate nohighlight" id="equation-qmmm-link">
+<span class="eqno">(67)<a class="headerlink" href="#equation-qmmm-link" title="Link to this equation">#</a></span>\[
+\mathbf{r}_L = \mathbf{r}_{Q1} + g\,(\mathbf{r}_{M1} - \mathbf{r}_{Q1}),
+\qquad g = \frac{d(\mathrm{Q1{-}H})}{r_0(\mathrm{Q1{-}M1})}
+\]</div>
+<p>with <span class="math notranslate nohighlight">\(d\)</span> a standard X-H length and <span class="math notranslate nohighlight">\(r_0\)</span> the equilibrium length of the
+force field. The QM engine sees the link atoms as QM atoms; their forces go
+to Q1 and M1. The QM region does not see M1: its charge is spread over its MM
+neighbours M2, its dipole and quadrupole are dropped and its induced dipole
+is not coupled to the QM region (the MM-MM interactions keep the force field
+values). In periodic runs, M1 and M2 must be near sites outside the
+switching shell.</p>
+</section>
+<section id="options">
+<h2>Options<a class="headerlink" href="#options" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">QMMM(sim,</span> <span class="pre">engine,</span> <span class="pre">...)</span></code>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rcut</span></code></p></td>
+<td><p>radius of the near sites (Å), required for periodic runs</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">switch</span></code></p></td>
+<td><p>width <span class="math notranslate nohighlight">\(\delta\)</span> of the switching shell inside <code class="docutils literal notranslate"><span class="pre">rcut</span></code> (Å, default 1.0; 0 is a sharp cutoff)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cutoff</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">&quot;atoms&quot;</span></code>: where <code class="docutils literal notranslate"><span class="pre">rcut</span></code> is measured from</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">far</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;tinker&quot;</span></code> (default, PME) or <code class="docutils literal notranslate"><span class="pre">&quot;numpy&quot;</span></code> (exact Ewald sums, slow reference)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">links</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{(q1,</span> <span class="pre">m1):</span> <span class="pre">dict(g=...,</span> <span class="pre">element=...)}</span></code> to override link atoms</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">attach()</span></code> makes the energies, gradients, <code class="docutils literal notranslate"><span class="pre">minimize()</span></code> and <code class="docutils literal notranslate"><span class="pre">step()</span></code> of
+Tinker-HP include QM/MM; <code class="docutils literal notranslate"><span class="pre">detach()</span></code> goes back to the force field alone;
+<code class="docutils literal notranslate"><span class="pre">energy()</span></code> and <code class="docutils literal notranslate"><span class="pre">energy_and_gradient()</span></code> evaluate the QM/MM energy (kcal/mol)
+and gradient (kcal/mol/Å) directly.</p>
+<p><code class="docutils literal notranslate"><span class="pre">PySCFEngine</span></code>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">basis</span></code></p></td>
+<td><p>basis set (default <code class="docutils literal notranslate"><span class="pre">6-31g*</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xc</span></code></p></td>
+<td><p>exchange-correlation functional, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for Hartree-Fock; a suffix such as <code class="docutils literal notranslate"><span class="pre">-d3bj</span></code> adds the dispersion correction</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">charge</span></code>, <code class="docutils literal notranslate"><span class="pre">spin</span></code></p></td>
+<td><p>charge and spin of the QM region (periodic runs need a neutral, closed-shell QM region)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ecp</span></code></p></td>
+<td><p>effective core potentials</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">disp</span></code></p></td>
+<td><p>empirical dispersion (<code class="docutils literal notranslate"><span class="pre">d3bj</span></code>, <code class="docutils literal notranslate"><span class="pre">d3zero</span></code>, <code class="docutils literal notranslate"><span class="pre">d3bjatm</span></code>, <code class="docutils literal notranslate"><span class="pre">d4</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">density_fit</span></code></p></td>
+<td><p>density fitting, <code class="docutils literal notranslate"><span class="pre">True</span></code> or the name of an auxiliary basis</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">conv_tol</span></code></p></td>
+<td><p>SCF convergence (default 1e-10)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Gpu4PySCFEngine</span></code> (<code class="docutils literal notranslate"><span class="pre">tinkerhp.qmmm.gpu4pyscf_engine</span></code>) takes the same options,
+plus <code class="docutils literal notranslate"><span class="pre">device</span></code> (the CUDA device, the current one by default) and
+<code class="docutils literal notranslate"><span class="pre">memory_pool</span></code> (keep the GPU memory in the CuPy pool, <code class="docutils literal notranslate"><span class="pre">True</span></code> by default),
+and runs the SCF and its gradient on a GPU with gpu4pyscf. Other QM codes
+can be plugged in through a subclass of <code class="docutils literal notranslate"><span class="pre">QMEngine</span></code>
+(<code class="docutils literal notranslate"><span class="pre">tinkerhp.qmmm.engine</span></code>), which works in atomic units.</p>
+</section>
+<section id="parallel-runs">
+<h2>Parallel runs<a class="headerlink" href="#parallel-runs" title="Link to this heading">#</a></h2>
+<p>The script runs on every MPI process (<code class="docutils literal notranslate"><span class="pre">mpirun</span> <span class="pre">-np</span> <span class="pre">4</span> <span class="pre">python3</span> <span class="pre">script.py</span></code>): the
+QM engine runs on process 0 and its results are broadcast, while all the
+processes share the MM part. The waiting processes spin on their cores, so
+with several processes <code class="docutils literal notranslate"><span class="pre">PySCFEngine</span></code> gives PySCF the cores divided by the
+number of processes, unless <code class="docutils literal notranslate"><span class="pre">OMP_NUM_THREADS</span></code> is set, in which case PySCF
+keeps it. The QM part usually dominates: more processes help for a large MM
+system, and for a small one a single process with all the threads is often
+as fast.</p>
+</section>
+<section id="free-energies">
+<h2>Free energies<a class="headerlink" href="#free-energies" title="Link to this heading">#</a></h2>
+<p>The alchemical methods (<a class="reference internal" href="free-energy.html"><span class="doc">Alchemical free energies</span></a>) work with QM/MM when the mutated
+atoms (<a class="reference internal" href="free-energy.html#kw-ligand" title="kw-ligand"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">LIGAND</span></code></a>, <a class="reference internal" href="free-energy.html#kw-lambdadyn" title="kw-lambdadyn"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">LAMBDADYN</span></code></a>) are MM atoms: a QM active site while a
+ligand or an ion appears in the force field. The coupling is set with
+<code class="docutils literal notranslate"><span class="pre">sim.set_lambda_components(vdw_lambda,</span> <span class="pre">elec_lambda,</span> <span class="pre">1.0)</span></code>, and the
+derivative <code class="docutils literal notranslate"><span class="pre">sim.get_lambda_derivatives()</span></code> (used by lambda dynamics and
+Colvars) includes the QM-MM part. A mutated atom bonded to the QM region
+(whose charge the link atoms redistribute) stops the derivative. At an
+electrostatic <span class="math notranslate nohighlight">\(\lambda\)</span> of exactly 0, the MM part of the derivative is 0:
+use a small value such as 0.05 instead.</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="#restrictions" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">set_qm_atoms</span></code> uses atom group 1 to switch off the interactions within the
+QM region: the key file cannot define groups (<a class="reference internal" href="../potential/groups.html"><span class="doc">Groups of atoms</span></a>).</p></li>
+<li><p>The force field terms that the QM/MM coupling does not handle are refused:
+charge penetration (HIPPO), charge transfer and charge flux
+(<a class="reference internal" href="../potential/amoebaplus.html"><span class="doc">AMOEBA+ terms</span></a>), and polarization solvers other than
+<a class="reference internal" href="../potential/polarization.html#kw-polar-alg" title="kw-polar-alg"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">POLAR-ALG</span></code></a> 1 and 2 (no TCG, divide and conquer or short range
+polarization).</p></li>
+<li><p>Multiple time step integrators are refused. Of the barostats, only the
+Monte Carlo one is accepted: its moves need energies only, and it rejects
+without evaluation the trial boxes too small for <code class="docutils literal notranslate"><span class="pre">rcut</span></code>. The others need a
+virial, which QM/MM does not compute, and stop the run at the first
+energy.</p></li>
+<li><p>QM/MM is available in the CPU code only.</p></li>
+</ul>
+<p>The run stops with a message on these errors:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Message</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ImportError</span></code> for <code class="docutils literal notranslate"><span class="pre">pyscf.qmmm.pbc</span></code></p></td>
+<td><p>PySCF 2.11 or later</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">no</span> <span class="pre">QM</span> <span class="pre">region:</span> <span class="pre">call</span> <span class="pre">sim.set_qm_atoms()</span> <span class="pre">before</span> <span class="pre">sim.initialize()</span></code></p></td>
+<td><p>call <code class="docutils literal notranslate"><span class="pre">set_qm_atoms</span></code> first</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">the</span> <span class="pre">QM</span> <span class="pre">region</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">made</span> <span class="pre">of</span> <span class="pre">whole</span> <span class="pre">molecules,</span> <span class="pre">it</span> <span class="pre">cuts</span> <span class="pre">the</span> <span class="pre">bond</span> <span class="pre">...</span></code></p></td>
+<td><p>add the missing atoms, or <code class="docutils literal notranslate"><span class="pre">set_qm_atoms(atoms,</span> <span class="pre">covalent=True)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">QM/MM</span> <span class="pre">uses</span> <span class="pre">the</span> <span class="pre">atom</span> <span class="pre">groups:</span> <span class="pre">remove</span> <span class="pre">the</span> <span class="pre">GROUP</span> <span class="pre">keywords</span></code></p></td>
+<td><p>remove the <a class="reference internal" href="../potential/groups.html#kw-group" title="kw-group"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">GROUP</span></code></a> lines</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">polarizable</span> <span class="pre">QM/MM</span> <span class="pre">needs</span> <span class="pre">polar-alg</span> <span class="pre">1</span> <span class="pre">or</span> <span class="pre">2</span> <span class="pre">...</span></code></p></td>
+<td><p><a class="reference internal" href="../potential/polarization.html#kw-polar-alg" title="kw-polar-alg"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">POLAR-ALG</span></code></a> 1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">QM/MM</span> <span class="pre">only</span> <span class="pre">supports</span> <span class="pre">point</span> <span class="pre">charges</span> <span class="pre">and</span> <span class="pre">point</span> <span class="pre">multipoles</span> <span class="pre">...</span></code></p></td>
+<td><p>a fixed charge force field or AMOEBA</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">QM/MM</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">support</span> <span class="pre">the</span> <span class="pre">RESPA</span> <span class="pre">integrator</span> <span class="pre">yet</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">verlet</span></code> or <code class="docutils literal notranslate"><span class="pre">baoab</span></code> with a 0.5 fs step</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">periodic</span> <span class="pre">QM/MM</span> <span class="pre">needs</span> <span class="pre">the</span> <span class="pre">radius</span> <span class="pre">rcut</span> <span class="pre">(A)</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">near</span> <span class="pre">MM</span> <span class="pre">sites</span></code></p></td>
+<td><p>pass <code class="docutils literal notranslate"><span class="pre">rcut</span></code> to <code class="docutils literal notranslate"><span class="pre">QMMM</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rcut</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">smaller</span> <span class="pre">than</span> <span class="pre">half</span> <span class="pre">the</span> <span class="pre">box</span></code></p></td>
+<td><p>a smaller <code class="docutils literal notranslate"><span class="pre">rcut</span></code> or a larger box</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">the</span> <span class="pre">QM</span> <span class="pre">region</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">fit</span> <span class="pre">within</span> <span class="pre">rcut</span> <span class="pre">of</span> <span class="pre">its</span> <span class="pre">centre</span></code></p></td>
+<td><p>a larger <code class="docutils literal notranslate"><span class="pre">rcut</span></code>, or <code class="docutils literal notranslate"><span class="pre">cutoff=&quot;atoms&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">periodic</span> <span class="pre">QM/MM</span> <span class="pre">needs</span> <span class="pre">a</span> <span class="pre">neutral</span> <span class="pre">QM</span> <span class="pre">region</span></code></p></td>
+<td><p>a neutral QM region (include the counter-ion)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">periodic</span> <span class="pre">QM/MM</span> <span class="pre">needs</span> <span class="pre">a</span> <span class="pre">closed</span> <span class="pre">shell</span> <span class="pre">QM</span> <span class="pre">region</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">spin=0</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">QM/MM</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">compute</span> <span class="pre">its</span> <span class="pre">virial:</span> <span class="pre">only</span> <span class="pre">the</span> <span class="pre">MONTECARLO</span> <span class="pre">barostat</span></code></p></td>
+<td><p>the Monte Carlo barostat, or NVT</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PySCF</span> <span class="pre">SCF</span> <span class="pre">did</span> <span class="pre">not</span> <span class="pre">converge</span></code></p></td>
+<td><p>check the charge and spin of the QM region and the geometry</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">periodic</span> <span class="pre">QM/MM</span> <span class="pre">needs</span> <span class="pre">an</span> <span class="pre">orthorhombic</span> <span class="pre">box</span></code></p></td>
+<td><p>a rectangular box</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">the</span> <span class="pre">boundary</span> <span class="pre">atoms</span> <span class="pre">(M1</span> <span class="pre">and</span> <span class="pre">their</span> <span class="pre">neighbours)</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">near</span> <span class="pre">sites</span> <span class="pre">...</span></code></p></td>
+<td><p>a larger <code class="docutils literal notranslate"><span class="pre">rcut</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>very slow under <code class="docutils literal notranslate"><span class="pre">mpirun</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OMP_NUM_THREADS</span></code> set to the cores divided by the processes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Implementation</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">Python: <code class="docutils literal notranslate"><span class="pre">tinkerhp/qmmm/driver.py</span></code> (<code class="docutils literal notranslate"><span class="pre">QMMM</span></code>, near/far split, switch, link
+atoms), <code class="docutils literal notranslate"><span class="pre">engine.py</span></code> (<code class="docutils literal notranslate"><span class="pre">QMEngine</span></code> interface, atomic units, <code class="docutils literal notranslate"><span class="pre">share_cores</span></code>),
+<code class="docutils literal notranslate"><span class="pre">ewald.py</span></code> (far field reference and image matrix), <code class="docutils literal notranslate"><span class="pre">pyscf_engine.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">gpu4pyscf_engine.py</span></code>; the example <code class="docutils literal notranslate"><span class="pre">examples/qmmm/qmmm_water.py</span></code>.</p></li>
+<li><p class="sd-card-text">CPU library: <code class="docutils literal notranslate"><span class="pre">thp_set_qm_atoms</span></code>, <code class="docutils literal notranslate"><span class="pre">thp_qmmm_check_terms</span></code> and the QM/MM hook
+of the C interface (<code class="docutils literal notranslate"><span class="pre">c_api.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">c_api_setup.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">qmmm_far.f90</span></code>).</p></li>
+</ul>
+</div>
+</details><p class="rubric">References</p>
+<div class="docutils container" id="id2">
+<div role="list" class="citation-list">
+<div class="citation" id="id53" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">SZB+20</a><span class="fn-bracket">]</span></span>
+<p>Qiming Sun, Xing Zhang, Samragni Banerjee, Peng Bao, Marc Barbry, Nick S. Blunt, and others. Recent developments in the PySCF program package. <em>The Journal of Chemical Physics</em>, 153:024109, 2020. <a class="reference external" href="https://doi.org/10.1063/5.0006074">doi:10.1063/5.0006074</a>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="quantum.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Nuclear quantum effects (Quantum-HP)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../reference/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Reference</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#requirements">Requirements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-first-run">A first run</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-qm-region-and-the-settings">Choosing the QM region and the settings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#energy">Energy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#periodic-systems">Periodic systems</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#covalent-boundaries">Covalent boundaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#options">Options</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parallel-runs">Parallel runs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#free-energies">Free energies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#restrictions">Restrictions</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/methods/qmmm.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Sorbonne Université, Washington University in Saint Louis, University of Texas at Austin.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

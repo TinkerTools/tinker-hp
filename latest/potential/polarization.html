@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Polarization &#8212; Tinker-HP v1.3.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/tinkerhp.css?v=1b45be8c" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../_static/documentation_options.js?v=e49d06fc"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"tex": {"macros": {"kw": ["\\style{font-size:80%}{\\texttt{#1}}", 1]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'potential/polarization';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="AMOEBA+ terms" href="amoebaplus.html" />
+    <link rel="prev" title="Ewald summation" href="ewald.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="v1.3.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Tinker-HP v1.3.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../methods/index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../methods/index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="notation.html">Notation and units</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bonded.html">Bonded terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vdw.html">Van der Waals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="electrostatics.html">Fixed charges and permanent multipoles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ewald.html">Ewald summation</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Polarization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="amoebaplus.html">AMOEBA+ terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hippo.html">Repulsion and dispersion (HIPPO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deephp.html">Machine learning potentials (Deep-HP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="groups.html">Groups of atoms</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Potential energy</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Polarization</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="polarization">
+<h1>Polarization<a class="headerlink" href="#polarization" title="Link to this heading">#</a></h1>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>Polarizable force fields such as AMOEBA put an isotropic polarizability
+<span class="math notranslate nohighlight">\(\alpha_i\)</span> on each atom. The electric field induces on it a dipole
+<span class="math notranslate nohighlight">\(\boldsymbol{\mu}^{\mathrm{ind}}_i\)</span>, which in turn polarizes the other atoms:
+the induced dipoles are the solution of a linear system, solved iteratively
+at every step.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polarizeterm">
+<span class="sig-name descname"><span class="pre">POLARIZETERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polarizeterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>none, NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Without a value, turns the polarization term on. <code class="docutils literal notranslate"><span class="pre">NONE</span></code> turns it off, <code class="docutils literal notranslate"><span class="pre">ONLY</span></code>
+turns off every other term.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polarization">
+<span class="sig-name descname"><span class="pre">POLARIZATION</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polarization" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>MUTUAL  ·  <strong>Default: </strong>MUTUAL</p>
+<p>Polarization model. Only mutual polarization is implemented; any other value
+(for instance <code class="docutils literal notranslate"><span class="pre">DIRECT</span></code>) stops the run.</p>
+</dd></dl>
+
+<section id="induced-dipoles">
+<h2>Induced dipoles<a class="headerlink" href="#induced-dipoles" title="Link to this heading">#</a></h2>
+<p>The induced dipoles satisfy</p>
+<div class="math notranslate nohighlight" id="equation-polar-induce">
+<span class="eqno">(28)<a class="headerlink" href="#equation-polar-induce" title="Link to this equation">#</a></span>\[
+\boldsymbol{\mu}^{\mathrm{ind}}_i = \alpha_i \Bigl(\mathbf{E}^{\mathrm{perm}}_i
++ \sum_{j \ne i} u_{ij}\, \mathbf{T}_{ij}\, \boldsymbol{\mu}^{\mathrm{ind}}_j\Bigr)
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{E}^{\mathrm{perm}}_i\)</span> is the field of the permanent multipoles
+at atom <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(\mathbf{T}_{ij}\)</span> the damped dipole field tensor</p>
+<div class="math notranslate nohighlight" id="equation-polar-tensor">
+<span class="eqno">(29)<a class="headerlink" href="#equation-polar-tensor" title="Link to this equation">#</a></span>\[
+\mathbf{T}_{ij}\, \boldsymbol{\mu} = \frac{3\lambda_5\,
+(\boldsymbol{\mu} \cdot \hat{\mathbf{r}}_{ij})\, \hat{\mathbf{r}}_{ij}
+- \lambda_3\, \boldsymbol{\mu}}{r_{ij}^3}
+\]</div>
+<p>Written for all atoms at once, <a class="reference internal" href="#equation-polar-induce">Eq. (28)</a> is the linear system
+<span class="math notranslate nohighlight">\((\boldsymbol{\alpha}^{-1} - \mathbf{T})\,\boldsymbol{\mu}^{\mathrm{ind}}
+= \mathbf{E}^{\mathrm{perm}}\)</span>, of dimension <span class="math notranslate nohighlight">\(3N\)</span>, solved by the methods of
+<a class="reference internal" href="#polar-solvers"><span class="std std-ref">Solvers</span></a>.</p>
+<p>The polarization energy is</p>
+<div class="math notranslate nohighlight" id="equation-polar-energy">
+<span class="eqno">(30)<a class="headerlink" href="#equation-polar-energy" title="Link to this equation">#</a></span>\[
+E_{\mathrm{pol}} = -\frac{f}{2} \sum_i
+\boldsymbol{\mu}^{\mathrm{ind}(d)}_i \cdot \mathbf{E}^{\mathrm{perm}(p)}_i
+\]</div>
+<p>for converged dipoles. Two sets of dipoles are solved,
+<span class="math notranslate nohighlight">\(\boldsymbol{\mu}^{(d)}\)</span> and <span class="math notranslate nohighlight">\(\boldsymbol{\mu}^{(p)}\)</span>, which differ by the
+scaling of the permanent field of bonded neighbours (<a class="reference internal" href="#polar-scaling"><span class="std std-ref">Polarization groups and scaling</span></a>).
+For converged dipoles the energy equals
+<span class="math notranslate nohighlight">\(-\frac{f}{2}\, \mathbf{E}^{(d)} \cdot \mathbf{A}^{-1} \mathbf{E}^{(p)}\)</span>, with
+<span class="math notranslate nohighlight">\(\mathbf{A} = \boldsymbol{\alpha}^{-1} - \mathbf{T}\)</span>, so that its gradient
+involves both sets of dipoles but none of their derivatives.</p>
+<p>All the fields and the mutual interactions are computed by Ewald summation
+(<a class="reference internal" href="ewald.html"><span class="doc">Ewald summation</span></a>), the induced dipoles entering the sums as point dipoles.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-pewald-alpha">
+<span class="sig-name descname"><span class="pre">PEWALD-ALPHA</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-pewald-alpha" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>from EWALD-CUTOFF  ·  <strong>Units: </strong>Å⁻¹</p>
+<p>Ewald coefficient of the polarization. By default it is the value that
+<a class="reference internal" href="ewald.html#kw-ewald-cutoff" title="kw-ewald-cutoff"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">EWALD-CUTOFF</span></code></a> gives the permanent multipoles, not changed by
+<a class="reference internal" href="ewald.html#kw-ewald-alpha" title="kw-ewald-alpha"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">EWALD-ALPHA</span></code></a>; in a cell whose smallest edge <span class="math notranslate nohighlight">\(L\)</span> is below 6 Å it is
+increased to <span class="math notranslate nohighlight">\(\alpha + (1 - \alpha)(6 - L)/2\)</span>, and the PME grid to at least
+64 points.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-ppme-order">
+<span class="sig-name descname"><span class="pre">PPME-ORDER</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-ppme-order" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>5</p>
+<p>B-spline order of the polarization PME. A single order is used for all the
+PME terms (see <a class="reference internal" href="ewald.html#kw-pme-order" title="kw-pme-order"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">PME-ORDER</span></code></a>).</p>
+</dd></dl>
+
+</section>
+<section id="parameters-and-thole-damping">
+<h2>Parameters and Thole damping<a class="headerlink" href="#parameters-and-thole-damping" title="Link to this heading">#</a></h2>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polarize">
+<span class="sig-name descname"><span class="pre">POLARIZE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polarize" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: atom type, polarizability, Thole value, group atom types  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>Å³</p>
+<p>Polarizability <span class="math notranslate nohighlight">\(\alpha_i\)</span> and Thole value <span class="math notranslate nohighlight">\(a_i\)</span> of an atom type, followed by
+the atom types that belong to the same polarization group when bonded to it
+(<a class="reference internal" href="#polar-scaling"><span class="std std-ref">Polarization groups and scaling</span></a>).</p>
+</dd></dl>
+
+<p>The interactions between dipoles at short range are damped, following
+Thole <span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id21" title="B. Th. Thole. Molecular polarizabilities calculated with a modified dipole interaction. Chemical Physics, 59:341–350, 1981. doi:10.1016/0301-0104(81)85176-2.">Thole, 1981</a>]</span>, as if each dipole were spread over a smeared
+charge distribution. With</p>
+<div class="math notranslate nohighlight" id="equation-polar-thole-v">
+<span class="eqno">(31)<a class="headerlink" href="#equation-polar-thole-v" title="Link to this equation">#</a></span>\[
+v = a_{ij} \left(\frac{r_{ij}}{(\alpha_i \alpha_j)^{1/6}}\right)^{3}
+\]</div>
+<p>the damping factors of <a class="reference internal" href="#equation-polar-tensor">Eq. (29)</a> are</p>
+<div class="math notranslate nohighlight" id="equation-polar-thole">
+<span class="eqno">(32)<a class="headerlink" href="#equation-polar-thole" title="Link to this equation">#</a></span>\[
+\lambda_3 = 1 - e^{-v}, \qquad
+\lambda_5 = 1 - (1 + v)\, e^{-v}, \qquad
+\lambda_7 = 1 - \left(1 + v + \tfrac35 v^2\right) e^{-v}
+\]</div>
+<p>(<span class="math notranslate nohighlight">\(\lambda_7\)</span> damps the quadrupole field). The pair Thole value is
+<span class="math notranslate nohighlight">\(a_{ij} = \min(a_i, a_j)\)</span>, or <span class="math notranslate nohighlight">\(\max(a_i, a_j)\)</span> when the minimum is zero,
+unless a <a class="reference internal" href="#kw-polpair" title="kw-polpair"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">POLPAIR</span></code></a> line gives it. The same factors damp the permanent
+field <span class="math notranslate nohighlight">\(\mathbf{E}^{\mathrm{perm}}\)</span> and the mutual interactions.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The GPU code has no <a class="reference internal" href="#kw-polpair" title="kw-polpair"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">POLPAIR</span></code></a>. In most of its kernels (permanent field, mutual
+interactions, energy), the GPU code takes <span class="math notranslate nohighlight">\(a_{ij} = \min(a_i, a_j)\)</span> even
+when it is zero, so that a pair with one zero Thole value is not damped.</p>
+</div>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polpair">
+<span class="sig-name descname"><span class="pre">POLPAIR</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polpair" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: atom type, atom type, Thole value  ·  <strong>Default: </strong>none</p>
+<p>Thole value <span class="math notranslate nohighlight">\(a_{ij}\)</span> of a pair of atom types, replacing the combination rule.</p>
+</dd></dl>
+
+<div class="thpciting tip admonition">
+<p class="admonition-title">Citing</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id2">[<a class="reference internal" href="#id17" title="Pengyu Ren and Jay W. Ponder. Polarizable atomic multipole water model for molecular mechanics simulation. The Journal of Physical Chemistry B, 107:5933–5947, 2003. doi:10.1021/jp027815+.">Ren and Ponder, 2003</a>, <a class="reference internal" href="#id21" title="B. Th. Thole. Molecular polarizabilities calculated with a modified dipole interaction. Chemical Physics, 59:341–350, 1981. doi:10.1016/0301-0104(81)85176-2.">Thole, 1981</a>]</span>.</p>
+</div>
+</section>
+<section id="polarization-groups-and-scaling">
+<span id="polar-scaling"></span><h2>Polarization groups and scaling<a class="headerlink" href="#polarization-groups-and-scaling" title="Link to this heading">#</a></h2>
+<p>Atoms are gathered into polarization groups: an atom and its bonded
+neighbours whose types are listed on its <a class="reference internal" href="#kw-polarize" title="kw-polarize"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">POLARIZE</span></code></a> line belong to the
+same group (for instance a peptide unit or a water molecule). Groups are
+then related like atoms: 1-1 (same group), 1-2 (groups bonded to each
+other), and so on. Three sets of scale factors use this information:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(d\)</span> scales the permanent field of <span class="math notranslate nohighlight">\(\boldsymbol{\mu}^{(d)}\)</span>, by group
+relation: the dipoles do not feel the permanent multipoles of their own
+group;</p></li>
+<li><p><span class="math notranslate nohighlight">\(p\)</span> scales the permanent field of <span class="math notranslate nohighlight">\(\boldsymbol{\mu}^{(p)}\)</span> and of the
+energy <a class="reference internal" href="#equation-polar-energy">Eq. (30)</a>, by bonds, with separate values for the bonded
+pairs within one group;</p></li>
+<li><p><span class="math notranslate nohighlight">\(u_{ij}\)</span> in <a class="reference internal" href="#equation-polar-induce">Eq. (28)</a> scales the mutual interactions, by group
+relation.</p></li>
+</ul>
+<p>A value above 1 is read as its inverse.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-direct-11-scale">
+<span class="sig-name descname"><span class="pre">DIRECT-11-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-direct-11-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0</p>
+<p>Scale factor <span class="math notranslate nohighlight">\(d\)</span> of the permanent field between atoms of the same group.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-direct-12-scale">
+<span class="sig-name descname"><span class="pre">DIRECT-12-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-direct-12-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Scale factor <span class="math notranslate nohighlight">\(d\)</span> between atoms of 1-2 groups.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-direct-13-scale">
+<span class="sig-name descname"><span class="pre">DIRECT-13-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-direct-13-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Scale factor <span class="math notranslate nohighlight">\(d\)</span> between atoms of 1-3 groups.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-direct-14-scale">
+<span class="sig-name descname"><span class="pre">DIRECT-14-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-direct-14-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Scale factor <span class="math notranslate nohighlight">\(d\)</span> between atoms of 1-4 groups.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polar-12-scale">
+<span class="sig-name descname"><span class="pre">POLAR-12-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polar-12-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0</p>
+<p>Scale factor <span class="math notranslate nohighlight">\(p\)</span> of 1-2 pairs (bonded atoms) in different groups.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polar-13-scale">
+<span class="sig-name descname"><span class="pre">POLAR-13-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polar-13-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0</p>
+<p>Scale factor <span class="math notranslate nohighlight">\(p\)</span> of 1-3 pairs in different groups.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polar-14-scale">
+<span class="sig-name descname"><span class="pre">POLAR-14-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polar-14-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Scale factor <span class="math notranslate nohighlight">\(p\)</span> of 1-4 pairs in different groups.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polar-15-scale">
+<span class="sig-name descname"><span class="pre">POLAR-15-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polar-15-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Scale factor <span class="math notranslate nohighlight">\(p\)</span> of 1-5 pairs in different groups.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polar-12-intra">
+<span class="sig-name descname"><span class="pre">POLAR-12-INTRA</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polar-12-intra" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0</p>
+<p>Scale factor <span class="math notranslate nohighlight">\(p\)</span> of 1-2 pairs within one group.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polar-13-intra">
+<span class="sig-name descname"><span class="pre">POLAR-13-INTRA</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polar-13-intra" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0</p>
+<p>Scale factor <span class="math notranslate nohighlight">\(p\)</span> of 1-3 pairs within one group.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polar-14-intra">
+<span class="sig-name descname"><span class="pre">POLAR-14-INTRA</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polar-14-intra" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.5</p>
+<p>Scale factor <span class="math notranslate nohighlight">\(p\)</span> of 1-4 pairs within one group. When its scaling
+workspace is too large, the GPU code switches to a routine that multiplies
+the factor of <a class="reference internal" href="#kw-polar-14-scale" title="kw-polar-14-scale"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">POLAR-14-SCALE</span></code></a> by this one for these pairs instead of
+replacing it, and stops if <a class="reference internal" href="#kw-polar-12-intra" title="kw-polar-12-intra"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">POLAR-12-INTRA</span></code></a>, <a class="reference internal" href="#kw-polar-13-intra" title="kw-polar-13-intra"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">POLAR-13-INTRA</span></code></a> or
+<a class="reference internal" href="#kw-polar-15-intra" title="kw-polar-15-intra"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">POLAR-15-INTRA</span></code></a> differ from the matching <code class="docutils literal notranslate"><span class="pre">-SCALE</span></code> value, or with
+charge penetration; the defaults give the same result.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polar-15-intra">
+<span class="sig-name descname"><span class="pre">POLAR-15-INTRA</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polar-15-intra" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Scale factor <span class="math notranslate nohighlight">\(p\)</span> of 1-5 pairs within one group.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-mutual-11-scale">
+<span class="sig-name descname"><span class="pre">MUTUAL-11-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-mutual-11-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Scale factor <span class="math notranslate nohighlight">\(u_{ij}\)</span> of the mutual interactions within one group.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-mutual-12-scale">
+<span class="sig-name descname"><span class="pre">MUTUAL-12-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-mutual-12-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Scale factor <span class="math notranslate nohighlight">\(u_{ij}\)</span> between 1-2 groups.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-mutual-13-scale">
+<span class="sig-name descname"><span class="pre">MUTUAL-13-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-mutual-13-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Scale factor <span class="math notranslate nohighlight">\(u_{ij}\)</span> between 1-3 groups.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-mutual-14-scale">
+<span class="sig-name descname"><span class="pre">MUTUAL-14-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-mutual-14-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Scale factor <span class="math notranslate nohighlight">\(u_{ij}\)</span> between 1-4 groups.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-d-equals-p">
+<span class="sig-name descname"><span class="pre">D-EQUALS-P</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-d-equals-p" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Uses the <span class="math notranslate nohighlight">\(p\)</span> scaling for both fields, so that the two sets of dipoles are
+equal. The CPU code then solves a single set; the GPU code still solves two.</p>
+</dd></dl>
+
+</section>
+<section id="solvers">
+<span id="polar-solvers"></span><h2>Solvers<a class="headerlink" href="#solvers" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="#equation-polar-induce">Eq. (28)</a> is solved iteratively at each step, starting from a guess
+(the predictor below in molecular dynamics). The cost of the polarization
+is the number of iterations times the cost of a matrix-vector product, which
+is a PME computation.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polar-alg">
+<span class="sig-name descname"><span class="pre">POLAR-ALG</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polar-alg" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>1, 2, 3 or 5  ·  <strong>Default: </strong>1</p>
+<p>Solver of the induced dipoles: 1 preconditioned conjugate gradient, 2
+Jacobi/DIIS, 3 truncated conjugate gradient, 5 divide and conquer
+Jacobi/DIIS. The GPU code stops on 2 and 3, and on 5 in the cases given
+below.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polar-eps">
+<span class="sig-name descname"><span class="pre">POLAR-EPS</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polar-eps" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1e-5</p>
+<p>Convergence threshold of the iterative solvers (see below). In NVE
+molecular dynamics, the GPU code sets it to <span class="math notranslate nohighlight">\(10^{-6}\)</span> by default.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polar-iter">
+<span class="sig-name descname"><span class="pre">POLAR-ITER</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polar-iter" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>500</p>
+<p>Maximum number of iterations of the solver.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polar-guess">
+<span class="sig-name descname"><span class="pre">POLAR-GUESS</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polar-guess" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>0</p>
+<p>Initial dipoles when the predictor is not used: 0 for
+<span class="math notranslate nohighlight">\(\alpha_i \mathbf{E}^{\mathrm{perm}}_i\)</span>, any other value for the dipoles of
+the previous step.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polar-prt">
+<span class="sig-name descname"><span class="pre">POLAR-PRT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polar-prt" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>0</p>
+<p>Output of the solver: 1 prints the convergence summary, 2 adds every
+iteration and timings, 3 prints the induced dipoles
+<span class="math notranslate nohighlight">\(\boldsymbol{\mu}^{(d)}\)</span>, 4 also the dipoles <span class="math notranslate nohighlight">\(\boldsymbol{\mu}^{(p)}\)</span>. The CPU code also
+accepts the Tinker 8 spelling <code class="docutils literal notranslate"><span class="pre">POLAR-PRINT</span></code>.</p>
+</dd></dl>
+
+<section id="preconditioned-conjugate-gradient">
+<h3>Preconditioned conjugate gradient<a class="headerlink" href="#preconditioned-conjugate-gradient" title="Link to this heading">#</a></h3>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>The default solver <span class="bibtex-citation" id="id3">[<a class="reference internal" href="#id22" title="Filippo Lipparini, Louis Lagardère, Benjamin Stamm, Eric Cancès, Michael Schnieders, Pengyu Ren, Yvon Maday, and Jean-Philip Piquemal. Scalable evaluation of polarization energy and associated forces in polarizable molecular dynamics: I. toward massively parallel direct space computations. Journal of Chemical Theory and Computation, 10:1638–1651, 2014. doi:10.1021/ct401096t.">Lipparini <em>et al.</em>, 2014</a>]</span>. It stops when the preconditioned
+residual <span class="math notranslate nohighlight">\(\mathbf{r}\)</span> satisfies
+<span class="math notranslate nohighlight">\(\sqrt{\mathbf{r} \cdot \mathbf{P}\mathbf{r} / 3N} &lt; \)</span> <a class="reference internal" href="#kw-polar-eps" title="kw-polar-eps"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">POLAR-EPS</span></code></a>. The
+CPU preconditioner is sparse,
+<span class="math notranslate nohighlight">\(\mathbf{P} = c\,\boldsymbol{\alpha} + \boldsymbol{\alpha}\,
+\mathbf{T}_{\mathrm{near}}\, \boldsymbol{\alpha}\)</span>, the first-order expansion
+of the inverse of the polarization matrix (for <span class="math notranslate nohighlight">\(c = 1\)</span>), with
+<span class="math notranslate nohighlight">\(\mathbf{T}_{\mathrm{near}}\)</span> restricted to the pairs within
+<a class="reference internal" href="#kw-usolve-cutoff" title="kw-usolve-cutoff"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">USOLVE-CUTOFF</span></code></a> and <span class="math notranslate nohighlight">\(c\)</span> = <a class="reference internal" href="#kw-usolve-accel" title="kw-usolve-accel"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">USOLVE-ACCEL</span></code></a>. If it is not positive
+definite, or the solve does not converge within <a class="reference internal" href="#kw-polar-iter" title="kw-polar-iter"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">POLAR-ITER</span></code></a>, the solve
+starts again with the diagonal preconditioner
+<span class="math notranslate nohighlight">\(\mathbf{P} = \boldsymbol{\alpha}\)</span>, kept for the rest of the run. The GPU
+code always uses the diagonal preconditioner.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-usolve-cutoff">
+<span class="sig-name descname"><span class="pre">USOLVE-CUTOFF</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-usolve-cutoff" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>4.5  ·  <strong>Units: </strong>Å</p>
+<p>Cutoff of the sparse preconditioner.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-usolve-diagonal">
+<span class="sig-name descname"><span class="pre">USOLVE-DIAGONAL</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-usolve-diagonal" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Uses the diagonal preconditioner (equivalent to <code class="docutils literal notranslate"><span class="pre">USOLVE-CUTOFF</span> <span class="pre">0</span></code>).</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-usolve-accel">
+<span class="sig-name descname"><span class="pre">USOLVE-ACCEL</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-usolve-accel" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Factor <span class="math notranslate nohighlight">\(c\)</span> of the polarizabilities on the diagonal of the sparse
+preconditioner (2 in Tinker 8).</p>
+</dd></dl>
+
+</section>
+<section id="jacobi-diis">
+<h3>Jacobi/DIIS<a class="headerlink" href="#jacobi-diis" title="Link to this heading">#</a></h3>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge thpno">GPU</span> </span></p>
+<p>Jacobi iterations accelerated by direct inversion in the iterative subspace
+(DIIS) <span class="bibtex-citation" id="id4">[<a class="reference internal" href="#id22" title="Filippo Lipparini, Louis Lagardère, Benjamin Stamm, Eric Cancès, Michael Schnieders, Pengyu Ren, Yvon Maday, and Jean-Philip Piquemal. Scalable evaluation of polarization energy and associated forces in polarizable molecular dynamics: I. toward massively parallel direct space computations. Journal of Chemical Theory and Computation, 10:1638–1651, 2014. doi:10.1021/ct401096t.">Lipparini <em>et al.</em>, 2014</a>]</span>. It stops when the root mean square change of
+the dipoles between two iterations is below <a class="reference internal" href="#kw-polar-eps" title="kw-polar-eps"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">POLAR-EPS</span></code></a>. The GPU code
+stops when this solver is requested.</p>
+</section>
+<section id="divide-and-conquer-jacobi-diis">
+<h3>Divide and conquer Jacobi/DIIS<a class="headerlink" href="#divide-and-conquer-jacobi-diis" title="Link to this heading">#</a></h3>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge thppartial">GPU (partial)</span> </span></p>
+<p>The atoms are split into blocks whose internal interactions are solved
+exactly, and the Jacobi/DIIS iterations run over the blocks. The GPU code
+builds the blocks on a grid only (not by k-means), and stops when this
+solver is requested with <a class="reference internal" href="../getting-started/running.html#kw-pme-procs" title="kw-pme-procs"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">PME-PROCS</span></code></a> or a RESPA1 integrator (<code class="docutils literal notranslate"><span class="pre">RESPA1</span></code>,
+<code class="docutils literal notranslate"><span class="pre">BAOABRESPA1</span></code>).</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-cluster-alg">
+<span class="sig-name descname"><span class="pre">CLUSTER-ALG</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thppartial"><span class="pre">GPU</span> <span class="pre">(partial)</span></span> </span><a class="headerlink" href="#kw-cluster-alg" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>1 or 2  ·  <strong>Default: </strong>2</p>
+<p>Algorithm that builds the blocks: 1 k-means clustering (CPU only; the GPU
+code stops with it), 2 blocks of a spatial grid.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-block-size">
+<span class="sig-name descname"><span class="pre">BLOCK-SIZE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thppartial"><span class="pre">GPU</span> <span class="pre">(partial)</span></span> </span><a class="headerlink" href="#kw-block-size" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>60</p>
+<p>Number of atoms per block.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-no-com-diis">
+<span class="sig-name descname"><span class="pre">NO-COM-DIIS</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thppartial"><span class="pre">GPU</span> <span class="pre">(partial)</span></span> </span><a class="headerlink" href="#kw-no-com-diis" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>0 or 1  ·  <strong>Default: </strong>0</p>
+<p>With 1, each process builds its own DIIS extrapolation instead of a global
+one.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-precompute">
+<span class="sig-name descname"><span class="pre">PRECOMPUTE</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-precompute" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>0 or 1  ·  <strong>Default: </strong>0</p>
+<p>With 1, stores the dipole interaction tensors of the pairs once per solve
+and reuses them in the iterations instead of recomputing them. The CPU code
+reads the keyword but has no such variant, and prints a notice. The GPU code
+does not support it and stops with <a class="reference internal" href="#kw-polar-alg" title="kw-polar-alg"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">POLAR-ALG</span></code></a> 5.</p>
+</dd></dl>
+
+</section>
+<section id="truncated-conjugate-gradient">
+<h3>Truncated conjugate gradient<a class="headerlink" href="#truncated-conjugate-gradient" title="Link to this heading">#</a></h3>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge thpno">GPU</span> </span></p>
+<p>The truncated conjugate gradient (TCG) does a fixed number of conjugate
+gradient steps (1 or 2) instead of iterating to convergence. The energy and
+its gradient are those of the truncated expansion, computed analytically, so
+they are exactly consistent and the dynamics does not drift, at a fixed and
+lower cost <span class="bibtex-citation" id="id5">[<a class="reference internal" href="#id23" title="Félix Aviat, Antoine Levitt, Benjamin Stamm, Yvon Maday, Pengyu Ren, Jay W. Ponder, Louis Lagardère, and Jean-Philip Piquemal. Truncated conjugate gradient: an optimal strategy for the analytical evaluation of the many-body polarization energy and forces in molecular simulations. Journal of Chemical Theory and Computation, 13:180–190, 2017. doi:10.1021/acs.jctc.6b00981.">Aviat <em>et al.</em>, 2017</a>]</span>. No polarization virial is computed: with
+a barostat, TCG imposes the Monte Carlo barostat, and the printed pressure
+misses the polarization part. TCG stops with charge penetration. The GPU
+code does not implement TCG and stops when it is requested.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tcgorder">
+<span class="sig-name descname"><span class="pre">TCGORDER</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tcgorder" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>1 or 2  ·  <strong>Default: </strong>2</p>
+<p>Number of conjugate gradient steps.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tcgprec">
+<span class="sig-name descname"><span class="pre">TCGPREC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tcgprec" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>0 or 1  ·  <strong>Default: </strong>1</p>
+<p>Uses the diagonal preconditioner.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tcgguess">
+<span class="sig-name descname"><span class="pre">TCGGUESS</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tcgguess" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>0 or 1  ·  <strong>Default: </strong>0</p>
+<p>Starts from <span class="math notranslate nohighlight">\(\alpha_i \mathbf{E}^{\mathrm{perm}}_i\)</span> instead of zero.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tcg-guess">
+<span class="sig-name descname"><span class="pre">TCG-GUESS</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tcg-guess" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Tinker 8 spelling of <code class="docutils literal notranslate"><span class="pre">TCGGUESS</span> <span class="pre">1</span></code>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tcg-noguess">
+<span class="sig-name descname"><span class="pre">TCG-NOGUESS</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tcg-noguess" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Tinker 8 spelling of <code class="docutils literal notranslate"><span class="pre">TCGGUESS</span> <span class="pre">0</span></code> (the default).</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tcgpeek">
+<span class="sig-name descname"><span class="pre">TCGPEEK</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tcgpeek" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>0 or 1  ·  <strong>Default: </strong>1</p>
+<p>Adds a final Jacobi “peek” step scaled by <a class="reference internal" href="#kw-tcgomega" title="kw-tcgomega"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TCGOMEGA</span></code></a>. It has no effect,
+and is skipped, with <a class="reference internal" href="#kw-tcgprec" title="kw-tcgprec"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TCGPREC</span></code></a> and without <a class="reference internal" href="#kw-tcgguess" title="kw-tcgguess"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TCGGUESS</span></code></a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tcgomega">
+<span class="sig-name descname"><span class="pre">TCGOMEGA</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tcgomega" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Scaling of the peek step.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tcgomegafit">
+<span class="sig-name descname"><span class="pre">TCGOMEGAFIT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tcgomegafit" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>With the peek step, fits <a class="reference internal" href="#kw-tcgomega" title="kw-tcgomega"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TCGOMEGA</span></code></a> every <a class="reference internal" href="#kw-tcgomegafitfreq" title="kw-tcgomegafitfreq"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TCGOMEGAFITFREQ</span></code></a> steps so
+that the TCG energy matches that of the conjugate gradient converged to
+<span class="math notranslate nohighlight">\(10^{-10}\)</span>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tcgomegafitfreq">
+<span class="sig-name descname"><span class="pre">TCGOMEGAFITFREQ</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tcgomegafitfreq" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>1000</p>
+<p>Number of steps between two fits of <a class="reference internal" href="#kw-tcgomegafit" title="kw-tcgomegafit"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TCGOMEGAFIT</span></code></a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tcg-peek">
+<span class="sig-name descname"><span class="pre">TCG-PEEK</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tcg-peek" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>none</p>
+<p>Tinker 8 spelling: turns the peek step on (<code class="docutils literal notranslate"><span class="pre">TCGPEEK</span> <span class="pre">1</span></code>) and sets
+<a class="reference internal" href="#kw-tcgomega" title="kw-tcgomega"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TCGOMEGA</span></code></a> to the value given.</p>
+</dd></dl>
+
+<p>With the RESPA1 integrators, the short-range induced dipoles solved with
+TCG (<a class="reference internal" href="../methods/integrators.html#kw-polar-algshort" title="kw-polar-algshort"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">POLAR-ALGSHORT</span></code></a> 3) have their own settings. <a class="reference internal" href="#kw-tcgorder" title="kw-tcgorder"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TCGORDER</span></code></a>,
+<a class="reference internal" href="#kw-tcgprec" title="kw-tcgprec"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TCGPREC</span></code></a>, <a class="reference internal" href="#kw-tcgguess" title="kw-tcgguess"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TCGGUESS</span></code></a>, <a class="reference internal" href="#kw-tcgpeek" title="kw-tcgpeek"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TCGPEEK</span></code></a> and <a class="reference internal" href="#kw-tcgomega" title="kw-tcgomega"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TCGOMEGA</span></code></a> also set
+their short-range counterpart, so a <code class="docutils literal notranslate"><span class="pre">*SHORT</span></code> keyword must come after the
+corresponding long-range one in the key file. The Tinker 8 spellings set
+both.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tcgordershort">
+<span class="sig-name descname"><span class="pre">TCGORDERSHORT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tcgordershort" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>1 or 2  ·  <strong>Default: </strong>1, or TCGORDER</p>
+<p>Number of conjugate gradient steps of the short-range solve.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tcgprecshort">
+<span class="sig-name descname"><span class="pre">TCGPRECSHORT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tcgprecshort" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>0 or 1  ·  <strong>Default: </strong>1, or TCGPREC</p>
+<p>Diagonal preconditioner of the short-range solve.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tcgguessshort">
+<span class="sig-name descname"><span class="pre">TCGGUESSSHORT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tcgguessshort" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>0 or 1  ·  <strong>Default: </strong>0, or TCGGUESS</p>
+<p>Starting guess <span class="math notranslate nohighlight">\(\alpha_i \mathbf{E}^{\mathrm{perm}}_i\)</span> of the short-range
+solve.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tcgpeekshort">
+<span class="sig-name descname"><span class="pre">TCGPEEKSHORT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tcgpeekshort" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>0 or 1  ·  <strong>Default: </strong>0, or TCGPEEK</p>
+<p>Peek step of the short-range solve; skipped, like <a class="reference internal" href="#kw-tcgpeek" title="kw-tcgpeek"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TCGPEEK</span></code></a>, with
+<a class="reference internal" href="#kw-tcgprecshort" title="kw-tcgprecshort"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TCGPRECSHORT</span></code></a> and without <a class="reference internal" href="#kw-tcgguessshort" title="kw-tcgguessshort"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TCGGUESSSHORT</span></code></a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tcgomegashort">
+<span class="sig-name descname"><span class="pre">TCGOMEGASHORT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tcgomegashort" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0, or TCGOMEGA</p>
+<p>Scaling of the short-range peek step.</p>
+</dd></dl>
+
+</section>
+</section>
+<section id="predictor">
+<h2>Predictor<a class="headerlink" href="#predictor" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>In molecular dynamics, the initial dipoles of the solver are extrapolated
+from those of the previous steps, which reduces the number of iterations.
+The default is the always stable predictor-corrector (ASPC) of Kolafa
+<span class="bibtex-citation" id="id6">[<a class="reference internal" href="#id24" title="Jiří Kolafa. Time-reversible always stable predictor-corrector method for molecular dynamics of polarizable molecules. Journal of Computational Chemistry, 25:335–342, 2004. doi:10.1002/jcc.10385.">Kolafa, 2004</a>]</span>.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polar-predict">
+<span class="sig-name descname"><span class="pre">POLAR-PREDICT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polar-predict" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>ASPC, GEAR, LSQR, SVLS or NONE  ·  <strong>Default: </strong>ASPC</p>
+<p>Predictor of the induced dipoles in molecular dynamics: ASPC, Gear
+extrapolation, least squares fit (LSQR) of the previous dipoles, or none.
+Without a value, the CPU code uses ASPC and the GPU code LSQR. The GPU code
+also has <code class="docutils literal notranslate"><span class="pre">SVLS</span></code> (<span class="thpbadges"><span class="thpbadge thpno">CPU</span> <span class="thpbadge">GPU</span> </span>). Both codes select LSQR for
+any value they do not recognise (<code class="docutils literal notranslate"><span class="pre">SVLS</span></code> included on the CPU).</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polar-predict-dim">
+<span class="sig-name descname"><span class="pre">POLAR-PREDICT-DIM</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polar-predict-dim" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>6</p>
+<p>Number of previous sets of dipoles kept by the LSQR and SVLS predictors: 6
+by default (5 with SVLS), 2 with the RESPA1 integrators, at most 32. The GPU
+ASPC coefficients go up to 7 sets only. The CPU code always keeps 7.</p>
+</dd></dl>
+
+<div class="thpciting tip admonition">
+<p class="admonition-title">Citing</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id7">[<a class="reference internal" href="#id24" title="Jiří Kolafa. Time-reversible always stable predictor-corrector method for molecular dynamics of polarizable molecules. Journal of Computational Chemistry, 25:335–342, 2004. doi:10.1002/jcc.10385.">Kolafa, 2004</a>]</span>.</p>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Implementation</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">CPU: <code class="docutils literal notranslate"><span class="pre">kpolar.f90</span></code> (parameters, groups, Thole pair values), <code class="docutils literal notranslate"><span class="pre">damping.f90</span></code>
+(Thole factors), <code class="docutils literal notranslate"><span class="pre">polfield.f90</span></code> (permanent field), <code class="docutils literal notranslate"><span class="pre">induce.f90</span></code> (solvers,
+preconditioners, predictor), <code class="docutils literal notranslate"><span class="pre">epolar.f90</span></code> (energy and gradient), the TCG
+in <code class="docutils literal notranslate"><span class="pre">epolar1tcg*.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">tcgstuff.f90</span></code>, the divide and conquer blocks in
+<code class="docutils literal notranslate"><span class="pre">cluster.f90</span></code>; <code class="docutils literal notranslate"><span class="pre">prmkey.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">initprm.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">mdinit.f90</span></code> (keywords and
+defaults).</p></li>
+<li><p class="sd-card-text">GPU: <code class="docutils literal notranslate"><span class="pre">kpolar.f90</span></code> (with the refusals of the solvers), <code class="docutils literal notranslate"><span class="pre">newinduce_pme2.gpu.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">dcinduce_pme2.gpu.f90</span></code> (solvers), <code class="docutils literal notranslate"><span class="pre">epolar1.gpu.f90</span></code>
+and <code class="docutils literal notranslate"><span class="pre">epolar3.gpu.f90</span></code> (energy and gradient), with CUDA kernels.</p></li>
+<li><p class="sd-card-text">The predictor is turned on by default only in molecular dynamics
+(<code class="docutils literal notranslate"><span class="pre">mdinit.f90</span></code>).</p></li>
+</ul>
+</div>
+</details><p class="rubric">References</p>
+<div class="docutils container" id="id8">
+<div role="list" class="citation-list">
+<div class="citation" id="id23" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">ALS+17</a><span class="fn-bracket">]</span></span>
+<p>Félix Aviat, Antoine Levitt, Benjamin Stamm, Yvon Maday, Pengyu Ren, Jay W. Ponder, Louis Lagardère, and Jean-Philip Piquemal. Truncated conjugate gradient: an optimal strategy for the analytical evaluation of the many-body polarization energy and forces in molecular simulations. <em>Journal of Chemical Theory and Computation</em>, 13:180–190, 2017. <a class="reference external" href="https://doi.org/10.1021/acs.jctc.6b00981">doi:10.1021/acs.jctc.6b00981</a>.</p>
+</div>
+<div class="citation" id="id24" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Kol04<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id6">1</a>,<a role="doc-backlink" href="#id7">2</a>)</span>
+<p>Jiří Kolafa. Time-reversible always stable predictor-corrector method for molecular dynamics of polarizable molecules. <em>Journal of Computational Chemistry</em>, 25:335–342, 2004. <a class="reference external" href="https://doi.org/10.1002/jcc.10385">doi:10.1002/jcc.10385</a>.</p>
+</div>
+<div class="citation" id="id22" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>LLS+14<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id4">2</a>)</span>
+<p>Filippo Lipparini, Louis Lagardère, Benjamin Stamm, Eric Cancès, Michael Schnieders, Pengyu Ren, Yvon Maday, and Jean-Philip Piquemal. Scalable evaluation of polarization energy and associated forces in polarizable molecular dynamics: I. toward massively parallel direct space computations. <em>Journal of Chemical Theory and Computation</em>, 10:1638–1651, 2014. <a class="reference external" href="https://doi.org/10.1021/ct401096t">doi:10.1021/ct401096t</a>.</p>
+</div>
+<div class="citation" id="id17" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">RP03</a><span class="fn-bracket">]</span></span>
+<p>Pengyu Ren and Jay W. Ponder. Polarizable atomic multipole water model for molecular mechanics simulation. <em>The Journal of Physical Chemistry B</em>, 107:5933–5947, 2003. <a class="reference external" href="https://doi.org/10.1021/jp027815+">doi:10.1021/jp027815+</a>.</p>
+</div>
+<div class="citation" id="id21" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Tho81<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id2">2</a>)</span>
+<p>B. Th. Thole. Molecular polarizabilities calculated with a modified dipole interaction. <em>Chemical Physics</em>, 59:341–350, 1981. <a class="reference external" href="https://doi.org/10.1016/0301-0104(81)85176-2">doi:10.1016/0301-0104(81)85176-2</a>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="ewald.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Ewald summation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="amoebaplus.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">AMOEBA+ terms</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#induced-dipoles">Induced dipoles</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parameters-and-thole-damping">Parameters and Thole damping</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polarization-groups-and-scaling">Polarization groups and scaling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solvers">Solvers</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#preconditioned-conjugate-gradient">Preconditioned conjugate gradient</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jacobi-diis">Jacobi/DIIS</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#divide-and-conquer-jacobi-diis">Divide and conquer Jacobi/DIIS</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#truncated-conjugate-gradient">Truncated conjugate gradient</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#predictor">Predictor</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/potential/polarization.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Sorbonne Université, Washington University in Saint Louis, University of Texas at Austin.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

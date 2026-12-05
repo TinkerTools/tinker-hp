@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Nuclear quantum effects (Quantum-HP) &#8212; Tinker-HP v1.3.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/tinkerhp.css?v=1b45be8c" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../_static/documentation_options.js?v=e49d06fc"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"tex": {"macros": {"kw": ["\\style{font-size:80%}{\\texttt{#1}}", 1]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'methods/quantum';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="QM/MM" href="qmmm.html" />
+    <link rel="prev" title="Enhanced sampling" href="sampling.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="v1.3.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Tinker-HP v1.3.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../potential/index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../potential/index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="integrators.html">Integrators and multiple time steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembles.html">Thermostats and barostats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constraints.html">Constraints and restraints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="free-energy.html">Alchemical free energies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sampling.html">Enhanced sampling</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Nuclear quantum effects (Quantum-HP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qmmm.html">QM/MM</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Methods</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Nuclear quantum effects (Quantum-HP)</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="nuclear-quantum-effects-quantum-hp">
+<h1>Nuclear quantum effects (Quantum-HP)<a class="headerlink" href="#nuclear-quantum-effects-quantum-hp" title="Link to this heading">#</a></h1>
+<p>Light nuclei, hydrogen above all, have quantum effects at room temperature
+(zero-point energy, tunnelling) that change structures and thermodynamics.
+Quantum-HP <span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id51" title="Thomas Plé, Nastasia Mauger, Olivier Adjoua, Théo Jaffrelot Inizan, Louis Lagardère, Simon Huppert, and Jean-Philip Piquemal. Routine molecular dynamics simulations including nuclear quantum effects: from force fields to machine learning potentials. Journal of Chemical Theory and Computation, 19:1432–1445, 2023. doi:10.1021/acs.jctc.2c01233.">Plé <em>et al.</em>, 2023</a>]</span> includes them with two methods: path integral
+molecular dynamics, exact for static properties but costing one force
+evaluation per bead, and the adaptive quantum thermal bath, approximate but
+at the cost of classical molecular dynamics. Both work with every force field
+of the code, including polarizable ones and Deep-HP. For AMOEBA water, the
+parameter files <code class="docutils literal notranslate"><span class="pre">qwater22-PI.prm</span></code> (path integrals) and <code class="docutils literal notranslate"><span class="pre">qwater22-QTB.prm</span></code>
+(QTB) of the <code class="docutils literal notranslate"><span class="pre">params</span></code> directory are meant for simulations with nuclear
+quantum effects.</p>
+<section id="path-integral-molecular-dynamics">
+<h2>Path integral molecular dynamics<a class="headerlink" href="#path-integral-molecular-dynamics" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>The quantum Boltzmann distribution of the nuclei is that of a classical ring
+polymer: each atom is replaced by <span class="math notranslate nohighlight">\(P\)</span> beads, consecutive beads being linked
+by harmonic springs <span class="bibtex-citation" id="id2">[<a class="reference internal" href="#id52" title="Scott Habershon, David E. Manolopoulos, Thomas E. Markland, and Thomas F. Miller. Ring-polymer molecular dynamics: quantum effects in chemical dynamics from classical trajectories in an extended phase space. Annual Review of Physical Chemistry, 64:387–413, 2013. doi:10.1146/annurev-physchem-040412-110122.">Habershon <em>et al.</em>, 2013</a>]</span>:</p>
+<div class="math notranslate nohighlight" id="equation-pimd-h">
+<span class="eqno">(59)<a class="headerlink" href="#equation-pimd-h" title="Link to this equation">#</a></span>\[
+H_P = \sum_{k=1}^{P} \left[\sum_i \frac{\mathbf{p}_{i,k}^2}{2 m_i}
++ \sum_i \frac12 m_i \omega_P^2
+\left(\mathbf{r}_{i,k} - \mathbf{r}_{i,k+1}\right)^2
++ V(\mathbf{r}_{1,k}, \dots, \mathbf{r}_{N,k})\right],
+\qquad \omega_P = \frac{P\, k_B T}{\hbar}
+\]</div>
+<p>with <span class="math notranslate nohighlight">\(\mathbf{r}_{i,P+1} = \mathbf{r}_{i,1}\)</span>, sampled at the temperature
+<span class="math notranslate nohighlight">\(P\,T\)</span> (equivalently, <span class="math notranslate nohighlight">\(H_P/P\)</span> sampled at <span class="math notranslate nohighlight">\(T\)</span>). The <code class="docutils literal notranslate"><span class="pre">pimd</span></code> program samples it,
+with the command line of <code class="docutils literal notranslate"><span class="pre">dynamic</span></code> (<a class="reference internal" href="../getting-started/programs.html"><span class="doc">Programs</span></a>), the
+<code class="docutils literal notranslate"><span class="pre">BAOAB</span></code> or <code class="docutils literal notranslate"><span class="pre">BAOABRESPA</span></code> integrator and, in NPT, the Langevin barostat;
+RATTLE constraints are refused, and so are inactive atoms. The
+results converge with the number of beads, to be checked for each system:
+about 32 beads are typical for hydrogen at 300 K, more at lower temperature.
+The printed temperature is computed from the quantum kinetic energy
+(centroid virial estimator), much higher than the target temperature, which
+is that of the centroid.</p>
+<p>The internal modes of the ring polymer are thermostatted as in thermostatted
+RPMD <span class="bibtex-citation" id="id3">[<a class="reference internal" href="#id55" title="Mariana Rossi, Michele Ceriotti, and David E. Manolopoulos. How to remove the spurious resonances from ring polymer molecular dynamics. The Journal of Chemical Physics, 140:234116, 2014. doi:10.1063/1.4883861.">Rossi <em>et al.</em>, 2014</a>]</span>: the friction of the mode of frequency
+<span class="math notranslate nohighlight">\(\omega_k\)</span> is <span class="math notranslate nohighlight">\(\max(\gamma, \lambda\,\omega_k)\)</span>, with <span class="math notranslate nohighlight">\(\gamma\)</span> the
+<a class="reference internal" href="ensembles.html#kw-friction" title="kw-friction"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">FRICTION</span></code></a> of the centroid and <span class="math notranslate nohighlight">\(\lambda\)</span> = <a class="reference internal" href="#kw-lambda_trpmd" title="kw-lambda_trpmd"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">LAMBDA_TRPMD</span></code></a>. Ring polymer contraction <span class="bibtex-citation" id="id4">[<a class="reference internal" href="#id56" title="Thomas E. Markland and David E. Manolopoulos. An efficient ring polymer contraction scheme for imaginary time path integral simulations. The Journal of Chemical Physics, 129:024105, 2008. doi:10.1063/1.2953308.">Markland and Manolopoulos, 2008</a>]</span>
+computes the expensive forces on fewer beads (<a class="reference internal" href="#kw-nbeads_ctr" title="kw-nbeads_ctr"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">NBEADS_CTR</span></code></a>), and the
+long-range forces can be computed on the centroid only
+(<a class="reference internal" href="#kw-centroid_longrange" title="kw-centroid_longrange"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">CENTROID_LONGRANGE</span></code></a>).</p>
+<p>By default, the trajectory of each bead is written to its own file
+(<code class="docutils literal notranslate"><span class="pre">system_beads*.arc</span></code>); each can be analysed like a classical trajectory, and
+the observables averaged over the beads.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-nbeads">
+<span class="sig-name descname"><span class="pre">NBEADS</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-nbeads" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>1 (classical)</p>
+<p>Number of beads <span class="math notranslate nohighlight">\(P\)</span>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-nbeads_ctr">
+<span class="sig-name descname"><span class="pre">NBEADS_CTR</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-nbeads_ctr" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>0 (no contraction)</p>
+<p>Number of beads of the contracted ring polymer on which the forces are
+computed.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-centroid_longrange">
+<span class="sig-name descname"><span class="pre">CENTROID_LONGRANGE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-centroid_longrange" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Computes the long-range forces on the centroid only.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-polar_centroid">
+<span class="sig-name descname"><span class="pre">POLAR_CENTROID</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-polar_centroid" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>With <a class="reference internal" href="#kw-centroid_longrange" title="kw-centroid_longrange"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">CENTROID_LONGRANGE</span></code></a>, computes the whole polarization on the
+centroid; otherwise the long-range polarization is computed on the centroid
+and the short-range one on the beads (or contracted beads).</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-lambda_trpmd">
+<span class="sig-name descname"><span class="pre">LAMBDA_TRPMD</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-lambda_trpmd" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Friction of the internal modes, in units of the optimal TRPMD value: 1 is
+optimally thermostatted RPMD, 0 is standard RPMD. It is twice the <span class="math notranslate nohighlight">\(\lambda\)</span>
+of <span class="bibtex-citation" id="id5">Rossi <em>et al.</em> [<a class="reference internal" href="#id55" title="Mariana Rossi, Michele Ceriotti, and David E. Manolopoulos. How to remove the spurious resonances from ring polymer molecular dynamics. The Journal of Chemical Physics, 140:234116, 2014. doi:10.1063/1.4883861.">2014</a>]</span> (1 corresponds to their 0.5). With the QTB thermostats
+the friction of the internal modes is <span class="math notranslate nohighlight">\(\sqrt{\gamma^2 + (\lambda\,\omega_k)^2}\)</span>
+and the default 0.2.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-cay_corr">
+<span class="sig-name descname"><span class="pre">CAY_CORR</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-cay_corr" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Cayley modification of the free ring polymer propagation (BCOCB), which
+allows larger time steps with many beads.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-add_buffer_pi">
+<span class="sig-name descname"><span class="pre">ADD_BUFFER_PI</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-add_buffer_pi" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Enlarges the neighbour list buffer by the spread of the ring polymers, which
+can exceed the default buffer at low temperature.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-pi_start_isobaric">
+<span class="sig-name descname"><span class="pre">PI_START_ISOBARIC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-pi_start_isobaric" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>-1 (from the start)  ·  <strong>Units: </strong>ps</p>
+<p>Time at which the barostat starts, to equilibrate the ring polymer in NVT
+first, so that the pressure estimator is unbiased.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-save_beads">
+<span class="sig-name descname"><span class="pre">SAVE_BEADS</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-save_beads" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>ALL, RANDOM or ONE  ·  <strong>Default: </strong>ALL</p>
+<p>Trajectories written: every bead, one random bead per frame, or the first
+bead.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-pitimer">
+<span class="sig-name descname"><span class="pre">PITIMER</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-pitimer" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Prints the timings of the path integral steps.</p>
+</dd></dl>
+
+<div class="thpciting tip admonition">
+<p class="admonition-title">Citing</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id6">[<a class="reference internal" href="#id52" title="Scott Habershon, David E. Manolopoulos, Thomas E. Markland, and Thomas F. Miller. Ring-polymer molecular dynamics: quantum effects in chemical dynamics from classical trajectories in an extended phase space. Annual Review of Physical Chemistry, 64:387–413, 2013. doi:10.1146/annurev-physchem-040412-110122.">Habershon <em>et al.</em>, 2013</a>, <a class="reference internal" href="#id51" title="Thomas Plé, Nastasia Mauger, Olivier Adjoua, Théo Jaffrelot Inizan, Louis Lagardère, Simon Huppert, and Jean-Philip Piquemal. Routine molecular dynamics simulations including nuclear quantum effects: from force fields to machine learning potentials. Journal of Chemical Theory and Computation, 19:1432–1445, 2023. doi:10.1021/acs.jctc.2c01233.">Plé <em>et al.</em>, 2023</a>]</span>.</p>
+</div>
+</section>
+<section id="quantum-thermal-bath">
+<h2>Quantum thermal bath<a class="headerlink" href="#quantum-thermal-bath" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>The quantum thermal bath (QTB) <span class="bibtex-citation" id="id7">[<a class="reference internal" href="#id54" title="Hichem Dammak, Yann Chalopin, Marine Laroche, Marc Hayoun, and Jean-Jacques Greffet. Quantum thermal bath for molecular dynamics simulation. Physical Review Letters, 103:190601, 2009. doi:10.1103/PhysRevLett.103.190601.">Dammak <em>et al.</em>, 2009</a>]</span> is a Langevin dynamics
+whose random force is coloured so that each vibrational mode of frequency
+<span class="math notranslate nohighlight">\(\omega\)</span> receives the energy of a quantum harmonic oscillator,</p>
+<div class="math notranslate nohighlight" id="equation-qtb-theta">
+<span class="eqno">(60)<a class="headerlink" href="#equation-qtb-theta" title="Link to this equation">#</a></span>\[
+\theta(\omega, T) = \hbar\omega\left[\frac12
++ \frac{1}{e^{\hbar\omega/k_B T} - 1}\right]
+\]</div>
+<p>instead of <span class="math notranslate nohighlight">\(k_B T\)</span>. In anharmonic systems, energy leaks from the high
+frequency modes (rich in zero-point energy) to the low frequency ones. The
+adaptive QTB (adQTB) <span class="bibtex-citation" id="id8">[<a class="reference internal" href="#id53" title="Etienne Mangaud, Simon Huppert, Thomas Plé, Philippe Depondt, Sara Bonella, and Fabio Finocchi. The fluctuation-dissipation theorem as a diagnosis and cure for zero-point energy leakage in quantum thermal bath simulations. Journal of Chemical Theory and Computation, 15:2863–2880, 2019. doi:10.1021/acs.jctc.8b01164.">Mangaud <em>et al.</em>, 2019</a>]</span> corrects this leakage: it
+measures, for each atom type and frequency, the deviation from the
+fluctuation-dissipation theorem</p>
+<div class="math notranslate nohighlight" id="equation-adqtb-fdt">
+<span class="eqno">(61)<a class="headerlink" href="#equation-adqtb-fdt" title="Link to this equation">#</a></span>\[
+\Delta_{\mathrm{FDT}}(\omega) = \mathrm{Re}\, C_{vR}(\omega)
+- m\, \gamma(\omega)\, C_{vv}(\omega)
+\]</div>
+<p>between the velocity-random force and velocity-velocity correlation spectra,
+and adapts the frequency-dependent friction <span class="math notranslate nohighlight">\(\gamma(\omega)\)</span> until it
+vanishes.</p>
+<p>QTB and adQTB are thermostats (<a class="reference internal" href="ensembles.html#kw-thermostat" title="kw-thermostat"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">THERMOSTAT</span></code></a> <code class="docutils literal notranslate"><span class="pre">QTB</span></code> or <code class="docutils literal notranslate"><span class="pre">ADQTB</span></code>) of the
+<code class="docutils literal notranslate"><span class="pre">dynamic</span></code> program with the <code class="docutils literal notranslate"><span class="pre">BAOAB</span></code>, <code class="docutils literal notranslate"><span class="pre">BAOABRESPA</span></code> and <code class="docutils literal notranslate"><span class="pre">BAOABRESPA1</span></code>
+integrators; with RATTLE, <a class="reference internal" href="free-energy.html#kw-replicas" title="kw-replicas"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">REPLICAS</span></code></a> or a barostat other than
+<code class="docutils literal notranslate"><span class="pre">LANGEVIN</span></code> the run stops. The spectra are computed over trajectory segments
+of length <a class="reference internal" href="#kw-tseg" title="kw-tseg"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TSEG</span></code></a>. The friction, set by <a class="reference internal" href="ensembles.html#kw-friction" title="kw-friction"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">FRICTION</span></code></a>, should be 10 to 20
+ps⁻¹ (the default, 1 ps⁻¹, is meant for classical dynamics).</p>
+<p>Output files: <code class="docutils literal notranslate"><span class="pre">QTB_spectra_*.out</span></code> (for each atom type: <span class="math notranslate nohighlight">\(m C_{vv}\)</span>,
+<span class="math notranslate nohighlight">\(C_{vR}/\gamma\)</span>, <span class="math notranslate nohighlight">\(\Delta_{\mathrm{FDT}}\)</span> and <span class="math notranslate nohighlight">\(\gamma\)</span> against the frequency),
+<code class="docutils literal notranslate"><span class="pre">gamma_restart.out</span></code> (the adapted frictions, read again when an adQTB run
+restarts; the run stops if the file does not hold the frequencies up to
+<a class="reference internal" href="#kw-omegacut" title="kw-omegacut"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">OMEGACUT</span></code></a> of every atom type), <code class="docutils literal notranslate"><span class="pre">corr_pot.dat</span></code> and
+<code class="docutils literal notranslate"><span class="pre">corr_fact_qtb_restart.out</span></code> (potential and kinetic energy corrections, the
+first one rebuilt when <a class="reference internal" href="#kw-tseg" title="kw-tseg"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TSEG</span></code></a>, <a class="reference internal" href="ensembles.html#kw-friction" title="kw-friction"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">FRICTION</span></code></a>, <a class="reference internal" href="#kw-omegacut" title="kw-omegacut"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">OMEGACUT</span></code></a>, the
+temperature or <a class="reference internal" href="#kw-nbeads" title="kw-nbeads"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">NBEADS</span></code></a> change).</p>
+<p>With the <code class="docutils literal notranslate"><span class="pre">pimd</span></code> program, the same thermostats give path integrals with a
+quantum thermal bath (PI-QTB and adaptive PI-QTB), which converge with fewer
+beads than the plain path integrals: the coloured noise acts on each normal
+mode of the ring polymer, and the spectra are written for each mode
+(<code class="docutils literal notranslate"><span class="pre">QTB_spectra_*_modeNNN.out</span></code>). The kinetic energy correction is then not
+used (<a class="reference internal" href="#kw-corr_fact_qtb" title="kw-corr_fact_qtb"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">CORR_FACT_QTB</span></code></a> is 1).</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-omegacut">
+<span class="sig-name descname"><span class="pre">OMEGACUT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-omegacut" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>15000  ·  <strong>Units: </strong>cm⁻¹</p>
+<p>Cutoff frequency of the spectra, beyond which the QTB noise is zero. With
+QTB it must be below the Nyquist frequency <span class="math notranslate nohighlight">\(\pi/\Delta t\)</span> of the innermost
+time step; the run stops otherwise.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tseg">
+<span class="sig-name descname"><span class="pre">TSEG</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tseg" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0  ·  <strong>Units: </strong>ps</p>
+<p>Length of the trajectory segments over which the noise is generated and the
+spectra are computed.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-skipseg">
+<span class="sig-name descname"><span class="pre">SKIPSEG</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-skipseg" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>3</p>
+<p>Number of segments before the adaptation starts.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-startsavespec">
+<span class="sig-name descname"><span class="pre">STARTSAVESPEC</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-startsavespec" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>25</p>
+<p>Segment from which the spectra are averaged, after equilibration.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-adqtb_optimizer">
+<span class="sig-name descname"><span class="pre">ADQTB_OPTIMIZER</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-adqtb_optimizer" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>SIMPLE or RATIO  ·  <strong>Default: </strong>SIMPLE</p>
+<p>Adaptation method of <span class="math notranslate nohighlight">\(\gamma(\omega)\)</span>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-a_gamma">
+<span class="sig-name descname"><span class="pre">A_GAMMA</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-a_gamma" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.5</p>
+<p>Adaptation speed of the <code class="docutils literal notranslate"><span class="pre">SIMPLE</span></code> method.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-adqtb_tau_avg">
+<span class="sig-name descname"><span class="pre">ADQTB_TAU_AVG</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-adqtb_tau_avg" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>10 TSEG  ·  <strong>Units: </strong>ps</p>
+<p>Averaging time of the spectra in the <code class="docutils literal notranslate"><span class="pre">RATIO</span></code> method, which sets
+<span class="math notranslate nohighlight">\(\gamma = \langle C_{vR}\rangle / \langle m\, C_{vv}\rangle\)</span>; before it,
+<span class="math notranslate nohighlight">\(\gamma\)</span> is mixed with its initial value.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-adqtb_tau_adapt">
+<span class="sig-name descname"><span class="pre">ADQTB_TAU_ADAPT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-adqtb_tau_adapt" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>-1 (off)  ·  <strong>Units: </strong>ps</p>
+<p>Averaging time: of <span class="math notranslate nohighlight">\(\Delta_{\mathrm{FDT}}\)</span> for <code class="docutils literal notranslate"><span class="pre">SIMPLE</span></code> (an adaptation with
+momentum), of <span class="math notranslate nohighlight">\(\gamma\)</span> for <code class="docutils literal notranslate"><span class="pre">RATIO</span></code> (smoother but slower).</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-adqtb_smooth">
+<span class="sig-name descname"><span class="pre">ADQTB_SMOOTH</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-adqtb_smooth" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>-1 (off)  ·  <strong>Units: </strong>cm⁻¹</p>
+<p>Width of an exponential window that smooths the spectra in frequency.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-adqtb_modifier">
+<span class="sig-name descname"><span class="pre">ADQTB_MODIFIER</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-adqtb_modifier" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>atom type, method, parameter, smoothing  ·  <strong>Default: </strong>none</p>
+<p>Adaptation settings of one atom type (a negative value keeps the global
+one). Types with few atoms, such as a solute in water, have noisier spectra
+and need a slower adaptation than the solvent.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-corr_fact_qtb">
+<span class="sig-name descname"><span class="pre">CORR_FACT_QTB</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-corr_fact_qtb" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>estimated during the run</p>
+<p>Kinetic energy correction factor.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-no_corr_pot">
+<span class="sig-name descname"><span class="pre">NO_CORR_POT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-no_corr_pot" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Disables the potential energy correction.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-register_spectra">
+<span class="sig-name descname"><span class="pre">REGISTER_SPECTRA</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-register_spectra" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off (on with adQTB, and with QTB when the kinetic energy correction is estimated)</p>
+<p>Writes the spectra of the leakage diagnostic.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-gamma_history">
+<span class="sig-name descname"><span class="pre">GAMMA_HISTORY</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-gamma_history" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>With adQTB, appends <span class="math notranslate nohighlight">\(\gamma(\omega)\)</span> to <code class="docutils literal notranslate"><span class="pre">gamma_history.out</span></code> at each
+adaptation (large files for long runs).</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-qtb_verbose">
+<span class="sig-name descname"><span class="pre">QTB_VERBOSE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-qtb_verbose" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Reports each refresh of the noise and adaptation of <span class="math notranslate nohighlight">\(\gamma\)</span>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-noqtb">
+<span class="sig-name descname"><span class="pre">NOQTB</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-noqtb" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>White noise in the QTB machinery, that is classical dynamics (for tests).</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-qtb_batch_size">
+<span class="sig-name descname"><span class="pre">QTB_BATCH_SIZE</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-qtb_batch_size" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>all local atoms</p>
+<p>Number of atoms whose coloured noise is generated at once on the GPU;
+smaller batches need less memory.</p>
+</dd></dl>
+
+<div class="thpciting tip admonition">
+<p class="admonition-title">Citing</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id9">[<a class="reference internal" href="#id53" title="Etienne Mangaud, Simon Huppert, Thomas Plé, Philippe Depondt, Sara Bonella, and Fabio Finocchi. The fluctuation-dissipation theorem as a diagnosis and cure for zero-point energy leakage in quantum thermal bath simulations. Journal of Chemical Theory and Computation, 15:2863–2880, 2019. doi:10.1021/acs.jctc.8b01164.">Mangaud <em>et al.</em>, 2019</a>, <a class="reference internal" href="#id51" title="Thomas Plé, Nastasia Mauger, Olivier Adjoua, Théo Jaffrelot Inizan, Louis Lagardère, Simon Huppert, and Jean-Philip Piquemal. Routine molecular dynamics simulations including nuclear quantum effects: from force fields to machine learning potentials. Journal of Chemical Theory and Computation, 19:1432–1445, 2023. doi:10.1021/acs.jctc.2c01233.">Plé <em>et al.</em>, 2023</a>]</span>.</p>
+</div>
+</section>
+<section id="infrared-spectra">
+<h2>Infrared spectra<a class="headerlink" href="#infrared-spectra" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>The infrared spectrum is computed during the dynamics from the total dipole
+moment (of the charges or multipoles, and the induced dipoles), over segments
+of <a class="reference internal" href="#kw-tseg" title="kw-tseg"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TSEG</span></code></a> up to <a class="reference internal" href="#kw-omegacut" title="kw-omegacut"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">OMEGACUT</span></code></a>, and averaged from segment
+<a class="reference internal" href="#kw-startsavespec" title="kw-startsavespec"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">STARTSAVESPEC</span></code></a> on. <code class="docutils literal notranslate"><span class="pre">IR_spectra.out</span></code> holds the frequency (cm⁻¹), the
+spectrum, and with <a class="reference internal" href="#kw-ir_deconvolution" title="kw-ir_deconvolution"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">IR_DECONVOLUTION</span></code></a> the deconvoluted spectrum and its
+reconvolution (otherwise copies of the spectrum).</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-ir_spectra">
+<span class="sig-name descname"><span class="pre">IR_SPECTRA</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-ir_spectra" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Computes the infrared spectrum during the dynamics.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-ir_linear_dipole">
+<span class="sig-name descname"><span class="pre">IR_LINEAR_DIPOLE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-ir_linear_dipole" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Uses the dipole of the atomic charges only, without the permanent atomic
+dipoles and the induced dipoles.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-ir_deconvolution">
+<span class="sig-name descname"><span class="pre">IR_DECONVOLUTION</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-ir_deconvolution" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Removes the broadening due to the Langevin friction by deconvolution
+<span class="bibtex-citation" id="id10">[<a class="reference internal" href="#id48" title="Mariana Rossi, Venkat Kapil, and Michele Ceriotti. Fine tuning classical and quantum molecular dynamics using a generalized Langevin equation. The Journal of Chemical Physics, 148:102301, 2018. doi:10.1063/1.4990536.">Rossi <em>et al.</em>, 2018</a>]</span>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-niter_deconv">
+<span class="sig-name descname"><span class="pre">NITER_DECONV</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-niter_deconv" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>20</p>
+<p>Number of iterations of the deconvolution.</p>
+</dd></dl>
+
+</section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h2>
+<p>The directory <code class="docutils literal notranslate"><span class="pre">examples/quantum</span></code> holds a box of water with the fixed charge q-SPC/Fw model, run in
+<code class="docutils literal notranslate"><span class="pre">liquid_water/RPMD</span></code>, <code class="docutils literal notranslate"><span class="pre">liquid_water/QTB</span></code> and <code class="docutils literal notranslate"><span class="pre">liquid_water/adQTB</span></code>, and a
+benzene molecule in AMOEBA water, in <code class="docutils literal notranslate"><span class="pre">solvated_benzene/RPMD</span></code> and
+<code class="docutils literal notranslate"><span class="pre">solvated_benzene/adQTB</span></code> (see their <code class="docutils literal notranslate"><span class="pre">README</span></code>). The water runs use
+<code class="docutils literal notranslate"><span class="pre">BAOABRESPA</span></code> with a 0.5 fs inner step and a friction of 20 ps⁻¹, in NVT at
+300 K:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>examples/quantum/liquid_water/RPMD<span class="w">   </span><span class="c1"># 32 beads (NBEADS in watersmall.key)</span>
+mpirun<span class="w"> </span>-np<span class="w"> </span><span class="m">1</span><span class="w"> </span>/path/to/pimd<span class="w"> </span>watersmall<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">300</span>
+<span class="nb">cd</span><span class="w"> </span>../QTB<span class="w">                            </span><span class="c1"># then ../adQTB, same command</span>
+mpirun<span class="w"> </span>-np<span class="w"> </span><span class="m">1</span><span class="w"> </span>/path/to/dynamic<span class="w"> </span>watersmall<span class="w"> </span><span class="m">100000</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">300</span>
+</pre></div>
+</div>
+<ul>
+<li><p><strong>RPMD.</strong> The printed temperature, from the quantum kinetic energy, is
+about 900 to 1000 K; the centroid temperature is 300 K. The convergence is
+checked by changing <a class="reference internal" href="#kw-nbeads" title="kw-nbeads"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">NBEADS</span></code></a> (1 bead is classical dynamics). The script
+<code class="docutils literal notranslate"><span class="pre">liquid_water/compute_rdf.py</span></code> (Python 3 and NumPy) computes the O-O, O-H
+and H-H radial distribution functions of the beads’ trajectories into
+<code class="docutils literal notranslate"><span class="pre">gr.dat</span></code>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>watersmall_beads*.arc<span class="w"> </span>&gt;<span class="w"> </span>watersmall.arc
+python3<span class="w"> </span>../compute_rdf.py<span class="w"> </span>watersmall.arc
+</pre></div>
+</div>
+<p>to compare with <code class="docutils literal notranslate"><span class="pre">gr_32beads.ref</span></code> and the classical <code class="docutils literal notranslate"><span class="pre">gr_classical.ref</span></code>.</p>
+</li>
+<li><p><strong>QTB.</strong> Much faster, with a kinetic energy close to that of the path
+integrals and a slightly too high potential energy. Its radial
+distribution functions (<code class="docutils literal notranslate"><span class="pre">gr_QTB.ref</span></code>) have broader peaks than with the
+path integrals: the signature of zero-point energy leakage. The leakage is
+read in <code class="docutils literal notranslate"><span class="pre">QTB_spectra_*.out</span></code>: columns 2 and 3 are the velocity-velocity
+and velocity-random force spectra, and column 4 their difference
+<span class="math notranslate nohighlight">\(\Delta_{\mathrm{FDT}}\)</span>, which shows at which frequencies energy is
+missing or in excess. For water, a dip near 3600 cm⁻¹ shows the
+zero-point energy of the O-H stretch leaking to lower frequencies.</p></li>
+<li><p><strong>adQTB.</strong> With <a class="reference internal" href="#kw-qtb_verbose" title="kw-qtb_verbose"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">QTB_VERBOSE</span></code></a>, the run prints
+<code class="docutils literal notranslate"><span class="pre">Adapting</span> <span class="pre">gammar</span> <span class="pre">for</span> <span class="pre">adQTB</span></code> at each adaptation. <code class="docutils literal notranslate"><span class="pre">gamma_restart.out</span></code> holds
+the frictions of each atom type against the frequency: starting from
+20 ps⁻¹, they decrease at low frequency and increase at high frequency.
+Once they fluctuate around fixed values, <span class="math notranslate nohighlight">\(\Delta_{\mathrm{FDT}}\)</span> (column 4
+of <code class="docutils literal notranslate"><span class="pre">QTB_spectra_*.out</span></code>) is close to 0, and the radial distribution
+functions (<code class="docutils literal notranslate"><span class="pre">gr_adQTB.ref</span></code>) are close to those of the path integrals. The
+reference spectra and frictions are in the <code class="docutils literal notranslate"><span class="pre">.ref</span></code> files of the directory.</p></li>
+<li><p><strong>Solvated benzene.</strong> <code class="docutils literal notranslate"><span class="pre">benzenebox.key</span></code> uses the <code class="docutils literal notranslate"><span class="pre">RATIO</span></code> method, with
+averaging times set by <a class="reference internal" href="#kw-adqtb_modifier" title="kw-adqtb_modifier"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ADQTB_MODIFIER</span></code></a> for the water oxygen (type 36,
+10 ps) and hydrogen (type 37, 2 ps); the benzene types, with few atoms and
+noisier spectra, keep the default (10 <a class="reference internal" href="#kw-tseg" title="kw-tseg"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">TSEG</span></code></a>, 5 ps). The key file also
+holds the <code class="docutils literal notranslate"><span class="pre">SIMPLE</span></code> settings, commented out.</p></li>
+</ul>
+</section>
+<section id="free-energies-with-path-integrals">
+<h2>Free energies with path integrals<a class="headerlink" href="#free-energies-with-path-integrals" title="Link to this heading">#</a></h2>
+<p>The GPU program <code class="docutils literal notranslate"><span class="pre">pibar</span></code> computes free energy differences between two states
+simulated with path integrals, with the potential energy averaged over the
+beads, in the two stages of <code class="docutils literal notranslate"><span class="pre">bar</span></code>. With a contracted ring polymer it also
+writes the energies of the contracted beads (<code class="docutils literal notranslate"><span class="pre">.bar.ctr</span></code>), which the second
+stage can use instead.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Implementation</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">CPU: <code class="docutils literal notranslate"><span class="pre">pimd.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">MOD_beads.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">MOD_utilbaoabpi.f90</span></code> (path integral
+integration, contraction, centroid forces), <code class="docutils literal notranslate"><span class="pre">MOD_qtb.f90</span></code> (QTB and adQTB),
+<code class="docutils literal notranslate"><span class="pre">MOD_spectra.f90</span></code> (segments, spectra and infrared spectra).</p></li>
+<li><p class="sd-card-text">GPU: the same modules, with <code class="docutils literal notranslate"><span class="pre">QTB_BATCH_SIZE</span></code> and the <code class="docutils literal notranslate"><span class="pre">pibar</span></code> and
+<code class="docutils literal notranslate"><span class="pre">analyze_beads</span></code> programs.</p></li>
+</ul>
+</div>
+</details><p class="rubric">References</p>
+<div class="docutils container" id="id11">
+<div role="list" class="citation-list">
+<div class="citation" id="id54" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">DCL+09</a><span class="fn-bracket">]</span></span>
+<p>Hichem Dammak, Yann Chalopin, Marine Laroche, Marc Hayoun, and Jean-Jacques Greffet. Quantum thermal bath for molecular dynamics simulation. <em>Physical Review Letters</em>, 103:190601, 2009. <a class="reference external" href="https://doi.org/10.1103/PhysRevLett.103.190601">doi:10.1103/PhysRevLett.103.190601</a>.</p>
+</div>
+<div class="citation" id="id52" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>HMMM13<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id6">2</a>)</span>
+<p>Scott Habershon, David E. Manolopoulos, Thomas E. Markland, and Thomas F. Miller. Ring-polymer molecular dynamics: quantum effects in chemical dynamics from classical trajectories in an extended phase space. <em>Annual Review of Physical Chemistry</em>, 64:387–413, 2013. <a class="reference external" href="https://doi.org/10.1146/annurev-physchem-040412-110122">doi:10.1146/annurev-physchem-040412-110122</a>.</p>
+</div>
+<div class="citation" id="id53" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>MHP+19<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id8">1</a>,<a role="doc-backlink" href="#id9">2</a>)</span>
+<p>Etienne Mangaud, Simon Huppert, Thomas Plé, Philippe Depondt, Sara Bonella, and Fabio Finocchi. The fluctuation-dissipation theorem as a diagnosis and cure for zero-point energy leakage in quantum thermal bath simulations. <em>Journal of Chemical Theory and Computation</em>, 15:2863–2880, 2019. <a class="reference external" href="https://doi.org/10.1021/acs.jctc.8b01164">doi:10.1021/acs.jctc.8b01164</a>.</p>
+</div>
+<div class="citation" id="id56" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">MM08</a><span class="fn-bracket">]</span></span>
+<p>Thomas E. Markland and David E. Manolopoulos. An efficient ring polymer contraction scheme for imaginary time path integral simulations. <em>The Journal of Chemical Physics</em>, 129:024105, 2008. <a class="reference external" href="https://doi.org/10.1063/1.2953308">doi:10.1063/1.2953308</a>.</p>
+</div>
+<div class="citation" id="id51" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>PMA+23<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id6">2</a>,<a role="doc-backlink" href="#id9">3</a>)</span>
+<p>Thomas Plé, Nastasia Mauger, Olivier Adjoua, Théo Jaffrelot Inizan, Louis Lagardère, Simon Huppert, and Jean-Philip Piquemal. Routine molecular dynamics simulations including nuclear quantum effects: from force fields to machine learning potentials. <em>Journal of Chemical Theory and Computation</em>, 19:1432–1445, 2023. <a class="reference external" href="https://doi.org/10.1021/acs.jctc.2c01233">doi:10.1021/acs.jctc.2c01233</a>.</p>
+</div>
+<div class="citation" id="id55" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>RCM14<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id5">2</a>)</span>
+<p>Mariana Rossi, Michele Ceriotti, and David E. Manolopoulos. How to remove the spurious resonances from ring polymer molecular dynamics. <em>The Journal of Chemical Physics</em>, 140:234116, 2014. <a class="reference external" href="https://doi.org/10.1063/1.4883861">doi:10.1063/1.4883861</a>.</p>
+</div>
+<div class="citation" id="id48" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id10">RKC18</a><span class="fn-bracket">]</span></span>
+<p>Mariana Rossi, Venkat Kapil, and Michele Ceriotti. Fine tuning classical and quantum molecular dynamics using a generalized Langevin equation. <em>The Journal of Chemical Physics</em>, 148:102301, 2018. <a class="reference external" href="https://doi.org/10.1063/1.4990536">doi:10.1063/1.4990536</a>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="sampling.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Enhanced sampling</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="qmmm.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">QM/MM</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#path-integral-molecular-dynamics">Path integral molecular dynamics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quantum-thermal-bath">Quantum thermal bath</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#infrared-spectra">Infrared spectra</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#free-energies-with-path-integrals">Free energies with path integrals</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/methods/quantum.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Sorbonne Université, Washington University in Saint Louis, University of Texas at Austin.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Python interface &#8212; Tinker-HP v1.3.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/tinkerhp.css?v=1b45be8c" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../_static/documentation_options.js?v=e49d06fc"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"tex": {"macros": {"kw": ["\\style{font-size:80%}{\\texttt{#1}}", 1]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'getting-started/python';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Potential energy" href="../potential/index.html" />
+    <link rel="prev" title="Programs" href="programs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="v1.3.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Tinker-HP v1.3.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../potential/index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../methods/index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../potential/index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../methods/index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="files.html">Input and output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running.html">Running</a></li>
+<li class="toctree-l1"><a class="reference internal" href="programs.html">Programs</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Python interface</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Getting started</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Python interface</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="python-interface">
+<h1>Python interface<a class="headerlink" href="#python-interface" title="Link to this heading">#</a></h1>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge thppartial">GPU (partial)</span> </span></p>
+<p>The <code class="docutils literal notranslate"><span class="pre">tinkerhp</span></code> Python package runs Tinker-HP from a Python script, through
+the C interface of its library: setting up a system, computing energies and
+forces, running molecular dynamics or minimizations, and reading or changing
+positions, velocities, the box and the alchemical state between steps. It is
+the way to couple Tinker-HP with other codes (QM/MM, ASE, custom
+integrators, analysis on the fly).</p>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h2>
+<p>The package lives in <code class="docutils literal notranslate"><span class="pre">python/</span></code>. It needs the shared library of Tinker-HP,
+built with <code class="docutils literal notranslate"><span class="pre">--enable-python</span></code> (<a class="reference internal" href="install.html"><span class="doc">Installation</span></a>), which produces
+<code class="docutils literal notranslate"><span class="pre">cpu/lib/libtinkerhp.so</span></code>. Install the package in the Python environment that
+will run Tinker-HP, in editable mode, from the top of the repository:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="o">(</span><span class="nb">cd</span><span class="w"> </span>cpu<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./configure<span class="w"> </span>--enable-python<span class="w"> </span><span class="o">[</span>options<span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="o">)</span>
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>python<span class="w">            </span><span class="c1"># numpy only</span>
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">"python[ase]"</span><span class="w">     </span><span class="c1"># with the ASE calculator</span>
+</pre></div>
+</div>
+<p>The extra <code class="docutils literal notranslate"><span class="pre">[qmmm]</span></code> adds PySCF (<a class="reference internal" href="../methods/qmmm.html"><span class="doc">QM/MM</span></a>). The editable install
+leaves the package in the tree, so it still finds <code class="docutils literal notranslate"><span class="pre">cpu/lib/libtinkerhp.so</span></code>;
+a plain <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> copies it elsewhere, and the library must then be given
+by <code class="docutils literal notranslate"><span class="pre">$TINKERHP_CPU_LIB</span></code> or <code class="docutils literal notranslate"><span class="pre">lib_path</span></code>. Adding <code class="docutils literal notranslate"><span class="pre">python</span></code> to <code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code>
+works too.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Simulation</span></code> looks for the library in its <code class="docutils literal notranslate"><span class="pre">lib_path</span></code> argument, then in
+<code class="docutils literal notranslate"><span class="pre">$TINKERHP_CPU_LIB</span></code> (<code class="docutils literal notranslate"><span class="pre">$TINKERHP_GPU_LIB</span></code> for the GPU), then, for the CPU,
+<code class="docutils literal notranslate"><span class="pre">$TINKERHP_LIB</span></code> and <code class="docutils literal notranslate"><span class="pre">cpu/lib/libtinkerhp.so</span></code>. With
+<code class="docutils literal notranslate"><span class="pre">platform=&quot;gpu&quot;</span></code>, the same calls run the GPU library
+<code class="docutils literal notranslate"><span class="pre">libtinkerhp_gpu.so</span></code>, built by the GPU code with <code class="docutils literal notranslate"><span class="pre">TINKERHP_LINK_MODE=SHARED</span></code>
+(presets <code class="docutils literal notranslate"><span class="pre">gpu-all-double-shared</span></code> and <code class="docutils literal notranslate"><span class="pre">gpu-all-fpa-shared</span></code>, which create
+<code class="docutils literal notranslate"><span class="pre">build/&lt;preset&gt;/lib/libtinkerhp_gpu.so</span></code>). This library is not in the CPU
+tree, so give its path with
+<code class="docutils literal notranslate"><span class="pre">TINKERHP_GPU_LIB=/path/to/gpu/build/&lt;preset&gt;/lib/libtinkerhp_gpu.so</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">lib_path</span></code>).</p>
+<p>The GPU library provides the whole interface except
+<code class="docutils literal notranslate"><span class="pre">energy_terms()</span></code>, <code class="docutils literal notranslate"><span class="pre">compute_fresh_energy()</span></code>, <code class="docutils literal notranslate"><span class="pre">broadcast()</span></code>, the views of the
+arrays of the library (the properties <code class="docutils literal notranslate"><span class="pre">positions</span></code>, <code class="docutils literal notranslate"><span class="pre">velocities</span></code>,
+<code class="docutils literal notranslate"><span class="pre">accelerations</span></code>, <code class="docutils literal notranslate"><span class="pre">masses</span></code>, <code class="docutils literal notranslate"><span class="pre">atomic_numbers</span></code>, <code class="docutils literal notranslate"><span class="pre">group_list</span></code>, and <code class="docutils literal notranslate"><span class="pre">get_state()</span></code>,
+which returns them) and all of QM/MM, which raise
+<code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code> there. The copies <code class="docutils literal notranslate"><span class="pre">get_positions()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">get_velocities()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_forces()</span></code> and <code class="docutils literal notranslate"><span class="pre">get_masses()</span></code> are available on both;
+the accelerations cannot be read on the GPU; <code class="docutils literal notranslate"><span class="pre">plumed_stop_step</span></code> is always 0. The alchemical
+changes, groups, splitting operators, <code class="docutils literal notranslate"><span class="pre">minimize()</span></code> and replicas are
+available on both. The GPU library runs one MPI
+process per replica (a single process without replicas), in
+<code class="docutils literal notranslate"><span class="pre">MPI_COMM_WORLD</span></code>. With Deep-HP, configure by hand with
+<code class="docutils literal notranslate"><span class="pre">-DTINKERHP_ENABLE_NN=ON</span> <span class="pre">-DTINKERHP_LINK_MODE=SHARED</span></code>, and run the script
+with the Python of the <code class="docutils literal notranslate"><span class="pre">deep-hp</span></code> environment.</p>
+</section>
+<section id="a-first-script">
+<h2>A first script<a class="headerlink" href="#a-first-script" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">tinkerhp</span><span class="w"> </span><span class="kn">import</span> <span class="n">Simulation</span>
+
+<span class="k">with</span> <span class="n">Simulation</span><span class="p">(</span><span class="n">xyz</span><span class="o">=</span><span class="s2">"water.xyz"</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="s2">"water.key"</span><span class="p">,</span> <span class="n">prm</span><span class="o">=</span><span class="s2">"amoebabio18.prm"</span><span class="p">,</span>
+                <span class="n">keywords</span><span class="o">=</span><span class="p">{</span><span class="s2">"vdw-cutoff"</span><span class="p">:</span> <span class="mf">9.0</span><span class="p">,</span> <span class="s2">"polar-eps"</span><span class="p">:</span> <span class="mf">1e-6</span><span class="p">})</span> <span class="k">as</span> <span class="n">sim</span><span class="p">:</span>
+    <span class="n">sim</span><span class="o">.</span><span class="n">set_ensemble</span><span class="p">(</span><span class="s2">"NVT"</span><span class="p">)</span>
+    <span class="n">sim</span><span class="o">.</span><span class="n">set_temperature</span><span class="p">(</span><span class="mf">300.0</span><span class="p">)</span>
+    <span class="n">sim</span><span class="o">.</span><span class="n">set_integrator</span><span class="p">(</span><span class="s2">"BAOABRESPA"</span><span class="p">)</span>
+    <span class="n">sim</span><span class="o">.</span><span class="n">set_timestep</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span>            <span class="c1"># fs</span>
+    <span class="n">sim</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">sim</span><span class="o">.</span><span class="n">compute_energy</span><span class="p">())</span>      <span class="c1"># kcal/mol</span>
+    <span class="n">sim</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>                   <span class="c1"># the MD loop runs in the library</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">keywords</span></code> adds key file lines (a dict, a list of lines or a string), read
+after those of the key file so that they take precedence. The script runs in
+parallel with <code class="docutils literal notranslate"><span class="pre">mpirun</span> <span class="pre">-np</span> <span class="pre">N</span> <span class="pre">python</span> <span class="pre">script.py</span></code>: every process runs it, and
+Tinker-HP distributes the atoms among them as in the native programs. There
+is one <code class="docutils literal notranslate"><span class="pre">Simulation</span></code> per process (the state of Tinker-HP is global); the
+<code class="docutils literal notranslate"><span class="pre">with</span></code> block calls <code class="docutils literal notranslate"><span class="pre">finalize()</span></code> at its end.</p>
+</section>
+<section id="life-cycle">
+<h2>Life cycle<a class="headerlink" href="#life-cycle" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Create</strong> <code class="docutils literal notranslate"><span class="pre">Simulation(xyz,</span> <span class="pre">key,</span> <span class="pre">prm,</span> <span class="pre">...)</span></code>: reads the files and the
+keywords.</p></li>
+<li><p><strong>Configure</strong>, before <code class="docutils literal notranslate"><span class="pre">initialize()</span></code>: <code class="docutils literal notranslate"><span class="pre">set_ensemble()</span></code> (<code class="docutils literal notranslate"><span class="pre">NVE</span></code>, <code class="docutils literal notranslate"><span class="pre">NVT</span></code>,
+<code class="docutils literal notranslate"><span class="pre">NPT</span></code>), <code class="docutils literal notranslate"><span class="pre">set_integrator()</span></code>, <code class="docutils literal notranslate"><span class="pre">set_thermostat()</span></code>, <code class="docutils literal notranslate"><span class="pre">set_barostat()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">set_temperature()</span></code>, <code class="docutils literal notranslate"><span class="pre">set_pressure()</span></code>, <code class="docutils literal notranslate"><span class="pre">set_timestep()</span></code> (outer, and the
+RESPA inner steps), <code class="docutils literal notranslate"><span class="pre">set_cutoff()</span></code>, <code class="docutils literal notranslate"><span class="pre">set_ewald_grid()</span></code>, <code class="docutils literal notranslate"><span class="pre">set_box()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">set_io_type()</span></code> (<code class="docutils literal notranslate"><span class="pre">DCD</span></code>, <code class="docutils literal notranslate"><span class="pre">ARCHIVE</span></code> or <code class="docutils literal notranslate"><span class="pre">NONE</span></code>), <code class="docutils literal notranslate"><span class="pre">set_output_frequency()</span></code>.
+These settings take precedence over the key file.</p></li>
+<li><p><strong>Initialize</strong> with <code class="docutils literal notranslate"><span class="pre">initialize()</span></code>: box, force field, domain
+decomposition, neighbour lists, integrator and velocities (or the restart
+file).</p></li>
+<li><p><strong>Run</strong>: energies, forces, dynamics, minimization, changes of state.</p></li>
+<li><p><strong>Finalize</strong> with <code class="docutils literal notranslate"><span class="pre">finalize()</span></code>, which leaves MPI to the caller.</p></li>
+</ol>
+</section>
+<section id="energies-and-forces">
+<h2>Energies and forces<a class="headerlink" href="#energies-and-forces" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">compute_energy()</span></code>: potential energy (kcal/mol);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">compute_gradient()</span></code>: energy, and the forces then given by <code class="docutils literal notranslate"><span class="pre">get_forces()</span></code>
+and the virial by <code class="docutils literal notranslate"><span class="pre">get_virial()</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">compute_energy_and_gradient()</span></code>: energy and gradient (N, 3) in kcal/mol/Å,
+valid for any positions, on every process;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">energy_terms()</span></code>: the non-bonded terms of the last evaluation (CPU
+only);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">minimize(grdmin,</span> <span class="pre">maxiter)</span></code>: L-BFGS minimization of the positions.</p></li>
+</ul>
+</section>
+<section id="positions-velocities-and-the-box">
+<h2>Positions, velocities and the box<a class="headerlink" href="#positions-velocities-and-the-box" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">get_positions()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_velocities()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_forces()</span></code> and <code class="docutils literal notranslate"><span class="pre">get_masses()</span></code>
+return new arrays of all the atoms (Å, Å/ps, kcal/mol/Å, amu) on every
+process (<code class="docutils literal notranslate"><span class="pre">root=0</span></code> for process 0 only). <code class="docutils literal notranslate"><span class="pre">set_positions()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">set_velocities()</span></code> take (N, 3) arrays; after <code class="docutils literal notranslate"><span class="pre">initialize()</span></code> the atoms may
+move by any distance: they are given again to the processes of their
+domains, and the neighbour lists are rebuilt.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pos</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">get_positions</span><span class="p">()</span>
+<span class="n">sim</span><span class="o">.</span><span class="n">set_positions</span><span class="p">(</span><span class="n">pos</span> <span class="o">+</span> <span class="mf">0.01</span><span class="p">)</span>
+<span class="n">e</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">compute_gradient</span><span class="p">()</span>
+<span class="n">f</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">get_forces</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>With constraints (<a class="reference internal" href="../methods/constraints.html"><span class="doc">Constraints and restraints</span></a>), <code class="docutils literal notranslate"><span class="pre">set_positions()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">set_velocities()</span></code> project what they get onto them (unless
+<code class="docutils literal notranslate"><span class="pre">constrain=False</span></code>), <code class="docutils literal notranslate"><span class="pre">get_constraints()</span></code> lists them and <code class="docutils literal notranslate"><span class="pre">n_dof</span></code> gives the
+degrees of freedom of the temperature. <code class="docutils literal notranslate"><span class="pre">get_box()</span></code> and <code class="docutils literal notranslate"><span class="pre">set_box()</span></code> read and
+change the box (after <code class="docutils literal notranslate"><span class="pre">initialize()</span></code>, its lengths only).</p>
+<p>On the CPU, the properties <code class="docutils literal notranslate"><span class="pre">positions</span></code> (a dictionary of the <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">z</span></code>
+arrays), <code class="docutils literal notranslate"><span class="pre">velocities</span></code>, <code class="docutils literal notranslate"><span class="pre">accelerations</span></code> (Å/ps²), <code class="docutils literal notranslate"><span class="pre">masses</span></code>, <code class="docutils literal notranslate"><span class="pre">atomic_numbers</span></code>
+and <code class="docutils literal notranslate"><span class="pre">group_list</span></code> are views of the arrays of the library, without copy: they
+can be read and written in place, but with several processes each process
+keeps only its own atoms up to date there. <code class="docutils literal notranslate"><span class="pre">get_state()</span></code> returns the
+potential energy and these views (positions, velocities and accelerations by
+default, and the groups with <code class="docutils literal notranslate"><span class="pre">get_groups=True</span></code>). The accelerations are
+available only this way.</p>
+</section>
+<section id="dynamics">
+<h2>Dynamics<a class="headerlink" href="#dynamics" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">step(n)</span></code> runs <code class="docutils literal notranslate"><span class="pre">n</span></code> steps of the chosen integrator. The single steps are also
+available (<code class="docutils literal notranslate"><span class="pre">step_verlet()</span></code>, <code class="docutils literal notranslate"><span class="pre">step_baoab()</span></code>, <code class="docutils literal notranslate"><span class="pre">step_respa()</span></code>, …), and
+<code class="docutils literal notranslate"><span class="pre">step_custom_baoab()</span></code> builds a BAOAB step from the splitting operators, for
+custom integrators. <code class="docutils literal notranslate"><span class="pre">save_state()</span></code> writes the current frame;
+<code class="docutils literal notranslate"><span class="pre">temperature()</span></code> and <code class="docutils literal notranslate"><span class="pre">potential_energy</span></code> give the state of the last step.</p>
+</section>
+<section id="alchemical-changes">
+<h2>Alchemical changes<a class="headerlink" href="#alchemical-changes" title="Link to this heading">#</a></h2>
+<p>The alchemical state of <a class="reference internal" href="../methods/free-energy.html"><span class="doc">Alchemical free energies</span></a> can be driven from
+Python: <code class="docutils literal notranslate"><span class="pre">set_ligand_atoms()</span></code>, <code class="docutils literal notranslate"><span class="pre">set_lambda()</span></code> (the global <span class="math notranslate nohighlight">\(\lambda\)</span> and the
+path <a class="reference internal" href="../methods/free-energy.html#equation-alch-path">Eq. (55)</a>), <code class="docutils literal notranslate"><span class="pre">set_lambda_components()</span></code> (<span class="math notranslate nohighlight">\(\lambda_{\mathrm{vdw}}\)</span>,
+<span class="math notranslate nohighlight">\(\lambda_{\mathrm{ele}}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{\mathrm{tors}}\)</span>), <code class="docutils literal notranslate"><span class="pre">set_lambda_bounds()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">set_softcore_parameters()</span></code> and <code class="docutils literal notranslate"><span class="pre">set_vdw_annihilate()</span></code>. With the keyword
+<a class="reference internal" href="../methods/free-energy.html#kw-lambdadyn" title="kw-lambdadyn"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">LAMBDADYN</span></code></a>, every gradient also gives the derivatives of the energy
+with respect to the lambdas, <code class="docutils literal notranslate"><span class="pre">get_lambda_derivatives()</span></code>, for thermodynamic
+integration or lambda dynamics driven from Python.</p>
+</section>
+<section id="groups-replicas-and-mpi">
+<h2>Groups, replicas and MPI<a class="headerlink" href="#groups-replicas-and-mpi" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Groups</strong> (<a class="reference internal" href="../potential/groups.html"><span class="doc">Groups of atoms</span></a>): <code class="docutils literal notranslate"><span class="pre">set_atom_group()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">set_group_list()</span></code>, <code class="docutils literal notranslate"><span class="pre">set_group_weight()</span></code>, then <code class="docutils literal notranslate"><span class="pre">update_clusters()</span></code>.</p></li>
+<li><p><strong>Replicas</strong> <span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge thppartial">GPU (partial)</span> </span>: <code class="docutils literal notranslate"><span class="pre">Simulation(...,</span> <span class="pre">replicas=n)</span></code>
+splits the processes into <code class="docutils literal notranslate"><span class="pre">n</span></code> replicas of consecutive ranks, each running
+its own system (its own files and settings, e.g. the temperatures of a
+replica exchange); <code class="docutils literal notranslate"><span class="pre">sim.replica</span></code> is the index of the replica of the
+process. All the replicas create, initialize and finalize together, and,
+with PLUMED or Colvars, call the force evaluations in the same sequence.
+The output files of replica <code class="docutils literal notranslate"><span class="pre">i</span></code> are named <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_repsNNN</span></code>. On the GPU,
+each replica is one process, and the index of the replica is known after
+<code class="docutils literal notranslate"><span class="pre">initialize()</span></code>, which reads the system there.</p></li>
+<li><p><strong>MPI</strong>: <code class="docutils literal notranslate"><span class="pre">Simulation(...,</span> <span class="pre">comm=comm)</span></code> runs Tinker-HP in a given
+communicator (mpi4py, or a Fortran handle) instead of <code class="docutils literal notranslate"><span class="pre">MPI_COMM_WORLD</span></code>
+(CPU only: the GPU library accepts only <code class="docutils literal notranslate"><span class="pre">MPI_COMM_WORLD</span></code> or a copy of it).</p></li>
+</ul>
+</section>
+<section id="ase">
+<h2>ASE<a class="headerlink" href="#ase" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">tinkerhp.ase_calculator.TinkerHPCalculator(xyz,</span> <span class="pre">key,</span> <span class="pre">prm,</span> <span class="pre">...)</span></code> is an ASE
+calculator, so that ASE optimizers and dynamics can use Tinker-HP energies
+and forces; <code class="docutils literal notranslate"><span class="pre">read_tinker_xyz()</span></code> reads a Tinker coordinate file into ASE
+<code class="docutils literal notranslate"><span class="pre">Atoms</span></code>.</p>
+</section>
+<section id="errors">
+<h2>Errors<a class="headerlink" href="#errors" title="Link to this heading">#</a></h2>
+<p>Refused operations raise <code class="docutils literal notranslate"><span class="pre">tinkerhp.TinkerHPError</span></code> (a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>) with the
+reason given by Tinker-HP: an unknown name, a bad value, a call in the wrong
+phase (an evaluation before <code class="docutils literal notranslate"><span class="pre">initialize()</span></code>, the integrator after it), or an
+incompatible combination detected by <code class="docutils literal notranslate"><span class="pre">initialize()</span></code>. Missing files raise
+<code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code>. Errors deeper in Tinker-HP (an inconsistent key file)
+still end the process.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Implementation</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">Python: <code class="docutils literal notranslate"><span class="pre">tinkerhp/simulation.py</span></code> (<code class="docutils literal notranslate"><span class="pre">Simulation</span></code>), <code class="docutils literal notranslate"><span class="pre">tinkerhp/_capi.py</span></code>
+(ctypes binding, platform selection), <code class="docutils literal notranslate"><span class="pre">tinkerhp/ase_calculator.py</span></code>.</p></li>
+<li><p class="sd-card-text">C interface: <code class="docutils literal notranslate"><span class="pre">include/tinkerhp.h</span></code> (core functions every platform provides,
+then optional extensions), implemented in <code class="docutils literal notranslate"><span class="pre">c_api.f90</span></code> and
+<code class="docutils literal notranslate"><span class="pre">c_api_setup.f90</span></code> (CPU), <code class="docutils literal notranslate"><span class="pre">MOD_c_api.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">sm_c_api.f90</span></code> (GPU).</p></li>
+</ul>
+</div>
+</details></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="programs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Programs</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../potential/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Potential energy</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installation">Installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-first-script">A first script</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#life-cycle">Life cycle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#energies-and-forces">Energies and forces</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#positions-velocities-and-the-box">Positions, velocities and the box</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamics">Dynamics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alchemical-changes">Alchemical changes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#groups-replicas-and-mpi">Groups, replicas and MPI</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ase">ASE</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#errors">Errors</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/getting-started/python.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Sorbonne Université, Washington University in Saint Louis, University of Texas at Austin.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

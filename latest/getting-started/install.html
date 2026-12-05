@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Installation &#8212; Tinker-HP v1.3.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/tinkerhp.css?v=1b45be8c" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../_static/documentation_options.js?v=e49d06fc"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'getting-started/install';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Input and output files" href="files.html" />
+    <link rel="prev" title="Getting started" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="v1.3.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Tinker-HP v1.3.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../potential/index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../methods/index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../potential/index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../methods/index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="files.html">Input and output files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running.html">Running</a></li>
+<li class="toctree-l1"><a class="reference internal" href="programs.html">Programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python interface</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Getting started</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Installation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="installation">
+<h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h1>
+<p>Tinker-HP is distributed as source code. The repository holds the CPU code
+in <code class="docutils literal notranslate"><span class="pre">cpu/</span></code> and the GPU code in <code class="docutils literal notranslate"><span class="pre">gpu/</span></code>, each with its own build system; both
+produce the same programs (<a class="reference internal" href="programs.html"><span class="doc">Programs</span></a>), which read the same input files.
+They share the force field parameter files (<code class="docutils literal notranslate"><span class="pre">params/</span></code>), the bundled PLUMED,
+Colvars and Tcl (<code class="docutils literal notranslate"><span class="pre">external/</span></code>), the Python interface (<code class="docutils literal notranslate"><span class="pre">python/</span></code>) and the
+examples (<code class="docutils literal notranslate"><span class="pre">examples/</span></code>).</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+CPU</label><div class="sd-tab-content docutils">
+<p><strong>Requirements</strong></p>
+<ul class="simple">
+<li><p>A Fortran compiler (Intel <code class="docutils literal notranslate"><span class="pre">ifort</span></code>/<code class="docutils literal notranslate"><span class="pre">ifx</span></code>, <code class="docutils literal notranslate"><span class="pre">gfortran</span></code>, or NVIDIA
+<code class="docutils literal notranslate"><span class="pre">nvfortran</span></code>) and an MPI library implementing MPI 3, whose Fortran wrapper
+(<code class="docutils literal notranslate"><span class="pre">mpiifort</span></code>, <code class="docutils literal notranslate"><span class="pre">mpif90</span></code>) is in the <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p></li>
+<li><p>BLAS: Intel MKL (with <code class="docutils literal notranslate"><span class="pre">$MKLROOT</span></code> set) or LAPACK (<code class="docutils literal notranslate"><span class="pre">$LAPACK</span></code>).</p></li>
+<li><p>An FFT library for the bundled 2DECOMP&amp;FFT: MKL, FFTW3 (<code class="docutils literal notranslate"><span class="pre">$FFTW</span></code>), or the
+generic FFT.</p></li>
+<li><p>Python (2 or 3), needed by the build itself: <code class="docutils literal notranslate"><span class="pre">configure</span></code> stops without
+<code class="docutils literal notranslate"><span class="pre">python</span></code>, <code class="docutils literal notranslate"><span class="pre">python2</span></code> or <code class="docutils literal notranslate"><span class="pre">python3</span></code>.</p></li>
+<li><p>Optional: a C++17 compiler for Colvars; Python 3 with numpy for the
+Python interface.</p></li>
+</ul>
+<p><strong>Build</strong></p>
+<p>From <code class="docutils literal notranslate"><span class="pre">cpu/</span></code>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>./configure<span class="w"> </span><span class="o">[</span>options<span class="o">]</span>
+make<span class="w"> </span>-j<span class="w"> </span><span class="m">8</span>
+make<span class="w"> </span>install<span class="w">          </span><span class="c1"># optional, into --prefix</span>
+</pre></div>
+</div>
+<p>After a change to <code class="docutils literal notranslate"><span class="pre">configure.ac</span></code> or a <code class="docutils literal notranslate"><span class="pre">Makefile.am</span></code>, regenerate the build
+files with <code class="docutils literal notranslate"><span class="pre">autoreconf</span> <span class="pre">-fi</span></code> (GNU autotools) first.</p>
+<p>The programs are built in <code class="docutils literal notranslate"><span class="pre">cpu/source</span></code>, with the extension <code class="docutils literal notranslate"><span class="pre">.prod</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">.debug</span></code> in a debug build) preceded by the enabled interfaces, for instance
+<code class="docutils literal notranslate"><span class="pre">dynamic.prod</span></code> or <code class="docutils literal notranslate"><span class="pre">dynamic_colvars_tcl.prod</span></code>. Tcl is linked statically;
+programs built with PLUMED find its library through a path into the build
+tree, which must stay in place after <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">install</span></code>.</p>
+<p><strong>Options of <code class="docutils literal notranslate"><span class="pre">configure</span></code></strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--prefix=&lt;dir&gt;</span></code></p></td>
+<td><p>installation directory</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--enable-fft-mkl</span></code>, <code class="docutils literal notranslate"><span class="pre">--enable-fft-fftw3</span></code>, <code class="docutils literal notranslate"><span class="pre">--enable-fft-fftw3_f03</span></code>, <code class="docutils literal notranslate"><span class="pre">--enable-fft-generic</span></code></p></td>
+<td><p>FFT interface of 2DECOMP&amp;FFT</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--with-fftlib=&lt;mkl,</span> <span class="pre">fftw3</span> <span class="pre">or</span> <span class="pre">path&gt;</span></code></p></td>
+<td><p>FFT library</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--with-blaslib=&lt;mkl,</span> <span class="pre">lapack</span> <span class="pre">or</span> <span class="pre">path&gt;</span></code></p></td>
+<td><p>BLAS library</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--enable-skylake</span></code>, <code class="docutils literal notranslate"><span class="pre">--enable-knl</span></code></p></td>
+<td><p>AVX-512 optimization for Skylake or Xeon Phi processors</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--enable-plumed</span></code></p></td>
+<td><p>PLUMED interface (builds the bundled PLUMED)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--enable-libtorch</span></code></p></td>
+<td><p>PyTorch module of PLUMED (implies <code class="docutils literal notranslate"><span class="pre">--enable-plumed</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--enable-colvars</span></code></p></td>
+<td><p>Colvars interface (builds the bundled Colvars and Tcl)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--enable-tcl</span></code></p></td>
+<td><p>Tcl library alone</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--enable-python</span></code></p></td>
+<td><p>position independent code and the library <code class="docutils literal notranslate"><span class="pre">cpu/lib/libtinkerhp.so</span></code> of the Python interface</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--enable-debug</span></code></p></td>
+<td><p>bounds checking, <code class="docutils literal notranslate"><span class="pre">implicit</span> <span class="pre">none</span></code>, warnings, no optimization</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Without these options, <code class="docutils literal notranslate"><span class="pre">configure</span></code> uses the generic FFT of 2DECOMP&amp;FFT and
+MKL for BLAS (<code class="docutils literal notranslate"><span class="pre">$MKLROOT</span></code> must then be set).</p>
+<p>For example, with MKL for both FFT and BLAS:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>./configure<span class="w"> </span>--enable-fft-mkl<span class="w"> </span>--with-fftlib<span class="o">=</span>mkl<span class="w"> </span>--with-blaslib<span class="o">=</span>mkl<span class="w"> </span>--enable-colvars
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+GPU</label><div class="sd-tab-content docutils">
+<p><strong>Requirements</strong></p>
+<ul class="simple">
+<li><p>Linux with an NVIDIA GPU and its driver (WSL2 works); the GPU code is built
+with CMake only for the GPU.</p></li>
+<li><p>The NVIDIA HPC SDK: <code class="docutils literal notranslate"><span class="pre">nvfortran</span></code>, <code class="docutils literal notranslate"><span class="pre">nvc++</span></code> and <code class="docutils literal notranslate"><span class="pre">nvcc</span></code> of the same toolchain,
+whose CUDA versions must match exactly (configure stops otherwise).
+Versions 22.9 to 24.5 are refused; 21.3 to 21.9 get a workaround flag
+automatically.</p></li>
+<li><p>A CUDA-aware MPI built with the HPC SDK, reached through its wrappers
+(<code class="docutils literal notranslate"><span class="pre">mpif90</span></code>, <code class="docutils literal notranslate"><span class="pre">mpicxx</span></code>, <code class="docutils literal notranslate"><span class="pre">mpicc</span></code>).</p></li>
+<li><p>CMake 3.31 or later, Ninja, and BLAS/LAPACK (for instance OpenBLAS).</p></li>
+<li><p>For Deep-HP: <code class="docutils literal notranslate"><span class="pre">uv</span></code>, which sets up the Python environment of <code class="docutils literal notranslate"><span class="pre">gpu/deep-hp/</span></code>
+(Python 3.12, JAX, FeNNol, CuPy, CFFI) for CUDA 12: Deep-HP needs an HPC
+SDK with CUDA 12 (<a class="reference internal" href="../potential/deephp.html"><span class="doc">Machine learning potentials (Deep-HP)</span></a>).</p></li>
+</ul>
+<p><strong>Build</strong></p>
+<p>The builds are described by CMake presets, named</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>gpu[-all]-{double|fpa}[-colvars|-nn|-plumed][-make]
+gpu-all-{double|fpa}-shared
+</pre></div>
+</div>
+<p>with <code class="docutils literal notranslate"><span class="pre">double</span></code> or <code class="docutils literal notranslate"><span class="pre">fpa</span></code>
+(mixed precision with fixed point accumulation), <code class="docutils literal notranslate"><span class="pre">-all</span></code> for every compute
+capability instead of the local GPU’s, one optional interface, and <code class="docutils literal notranslate"><span class="pre">-make</span></code>
+for Makefiles instead of Ninja; the <code class="docutils literal notranslate"><span class="pre">-shared</span></code> presets build the shared
+library of the Python interface (<a class="reference internal" href="python.html"><span class="doc">Python interface</span></a>). From <code class="docutils literal notranslate"><span class="pre">gpu/</span></code>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--preset<span class="w"> </span>gpu-fpa
+cmake<span class="w"> </span>--build<span class="w"> </span>--preset<span class="w"> </span>gpu-fpa
+</pre></div>
+</div>
+<p>The programs are written to <code class="docutils literal notranslate"><span class="pre">build/&lt;preset&gt;/bin</span></code>, named
+<code class="docutils literal notranslate"><span class="pre">&lt;program&gt;[_nn][_plm][_clv]&lt;suffix&gt;</span></code> with the suffix <code class="docutils literal notranslate"><span class="pre">.gpu</span></code> (double
+precision), <code class="docutils literal notranslate"><span class="pre">.fpa</span></code> (mixed with fixed point) or <code class="docutils literal notranslate"><span class="pre">.mixed</span></code> (mixed without
+fixed point), for instance <code class="docutils literal notranslate"><span class="pre">dynamic.fpa</span></code> or <code class="docutils literal notranslate"><span class="pre">dynamic_clv.gpu</span></code>.</p>
+<p><strong>Install</strong> (optional: the programs run from the build directory)</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--install<span class="w"> </span>build/gpu-fpa
+</pre></div>
+</div>
+<p>copies the programs to <code class="docutils literal notranslate"><span class="pre">bin/</span></code> under the install prefix and the libraries
+to its <code class="docutils literal notranslate"><span class="pre">lib/</span></code> (<code class="docutils literal notranslate"><span class="pre">lib64</span></code> on some systems). The prefix is <code class="docutils literal notranslate"><span class="pre">gpu/</span></code> unless another one is given, with <code class="docutils literal notranslate"><span class="pre">--prefix</span> <span class="pre">&lt;dir&gt;</span></code> at install time
+or <code class="docutils literal notranslate"><span class="pre">-DCMAKE_INSTALL_PREFIX=&lt;dir&gt;</span></code> at configuration; <code class="docutils literal notranslate"><span class="pre">TINKERHP_INSTALL_BINDIR</span></code>
+changes the directory of the programs. The shared presets also install the
+C header <code class="docutils literal notranslate"><span class="pre">include/tinkerhp.h</span></code>. With Deep-HP, the plugin is installed next to
+the libraries, but the Python environment and the models are not: the
+installed programs keep using the environment recorded at configuration.
+Programs built with the shared presets or with Deep-HP find their libraries
+in the library directory of their prefix, so give each of these builds its
+own prefix.</p>
+<p><strong>Main options</strong> (cache variables, for a configuration by hand)</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Values</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TINKERHP_PRECISION</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DOUBLE</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">MIXED</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TINKERHP_ENABLE_FPA</span></code></p></td>
+<td><p>fixed point accumulation in mixed precision (default <code class="docutils literal notranslate"><span class="pre">ON</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TINKERHP_GPU_ARCHITECTURES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">native</span></code> (default), <code class="docutils literal notranslate"><span class="pre">all</span></code>, or a list such as <code class="docutils literal notranslate"><span class="pre">&quot;70;80&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TINKERHP_LINK_MODE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">STATIC</span></code> or <code class="docutils literal notranslate"><span class="pre">SHARED</span></code> (the shared library of the Python interface)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TINKERHP_ENABLE_PLUMED</span></code>, <code class="docutils literal notranslate"><span class="pre">TINKERHP_ENABLE_COLVARS</span></code>, <code class="docutils literal notranslate"><span class="pre">TINKERHP_ENABLE_NN</span></code></p></td>
+<td><p>interfaces (bundled PLUMED and Colvars, Deep-HP)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TINKERHP_ENABLE_ORTHO_BOX_ONLY</span></code></p></td>
+<td><p>orthogonal boxes only (default <code class="docutils literal notranslate"><span class="pre">OFF</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TINKERHP_BINARY_SUFFIX</span></code>, <code class="docutils literal notranslate"><span class="pre">TINKERHP_INSTALL_BINDIR</span></code></p></td>
+<td><p>program names and install directory</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The FFTs use the generic backend of the bundled 2DECOMP&amp;FFT. The bundled
+PLUMED of <code class="docutils literal notranslate"><span class="pre">external/</span></code> is configured and built in a copy inside the build
+directory. Each build writes a summary of its configuration in
+<code class="docutils literal notranslate"><span class="pre">tinkerhp-build-report.txt</span></code>.</p>
+</div>
+</div>
+<p>The force field parameter files are in <code class="docutils literal notranslate"><span class="pre">params/</span></code>, and example systems for
+a first run in <code class="docutils literal notranslate"><span class="pre">examples/</span></code>: <code class="docutils literal notranslate"><span class="pre">examples/README.md</span></code> lists them, with what each
+shows, the codes it runs on and the reference output to compare with.</p>
+<section id="precision-of-the-gpu-code">
+<h2>Precision of the GPU code<a class="headerlink" href="#precision-of-the-gpu-code" title="Link to this heading">#</a></h2>
+<p>The GPU code is built in double or mixed precision:</p>
+<ul class="simple">
+<li><p><strong>double</strong>: everything in double precision, like the CPU code;</p></li>
+<li><p><strong>mixed</strong>: pairwise interactions in single precision, accumulations of
+energies, forces and virial and the integration in double precision, or,
+with fixed point accumulation (<code class="docutils literal notranslate"><span class="pre">fpa</span></code>, the default), in fixed point, which
+makes the sums deterministic and fast on GPUs without fast double
+precision.</p></li>
+</ul>
+<p>Mixed precision with fixed point is the usual choice for production on
+GPUs. Single point energies then differ slightly from those of the CPU code,
+which matters when comparing them.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Getting started</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="files.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Input and output files</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#precision-of-the-gpu-code">Precision of the GPU code</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/getting-started/install.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Sorbonne Université, Washington University in Saint Louis, University of Texas at Austin.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

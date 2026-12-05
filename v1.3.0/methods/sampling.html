@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Enhanced sampling &#8212; Tinker-HP v1.3.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/tinkerhp.css?v=1b45be8c" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../_static/documentation_options.js?v=e49d06fc"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"tex": {"macros": {"kw": ["\\style{font-size:80%}{\\texttt{#1}}", 1]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'methods/sampling';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Nuclear quantum effects (Quantum-HP)" href="quantum.html" />
+    <link rel="prev" title="Alchemical free energies" href="free-energy.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="v1.3.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Tinker-HP v1.3.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../potential/index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../potential/index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="integrators.html">Integrators and multiple time steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensembles.html">Thermostats and barostats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constraints.html">Constraints and restraints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="free-energy.html">Alchemical free energies</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Enhanced sampling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quantum.html">Nuclear quantum effects (Quantum-HP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qmmm.html">QM/MM</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Methods</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Enhanced sampling</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="enhanced-sampling">
+<h1>Enhanced sampling<a class="headerlink" href="#enhanced-sampling" title="Link to this heading">#</a></h1>
+<p>Tinker-HP couples to the two main libraries of collective variables and
+biases, Colvars and PLUMED, and has its own steered molecular dynamics and
+(on GPUs) accelerated molecular dynamics. With the multiple time step
+integrators, Colvars, PLUMED and the steered MD bias act at the outer time
+step.</p>
+<section id="colvars">
+<h2>Colvars<a class="headerlink" href="#colvars" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>Colvars <span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id49" title="Giacomo Fiorin, Michael L. Klein, and Jérôme Hénin. Using collective variables to drive molecular dynamics simulations. Molecular Physics, 111:3345–3362, 2013. doi:10.1080/00268976.2013.813594.">Fiorin <em>et al.</em>, 2013</a>]</span> defines collective variables and applies biases
+to them (umbrella sampling, metadynamics, ABF, OPES, …). It is used when the
+program is built with Colvars (<code class="docutils literal notranslate"><span class="pre">--enable-colvars</span></code> on the CPU,
+<code class="docutils literal notranslate"><span class="pre">TINKERHP_ENABLE_COLVARS</span></code> on the GPU) and a Colvars input file with the same name as
+the coordinates is present (<code class="docutils literal notranslate"><span class="pre">system.colvars</span></code> next to <code class="docutils literal notranslate"><span class="pre">system.xyz</span></code>). Its input
+is described in the
+<a class="reference external" href="https://colvars.github.io/master/html-tinkerhp/">Colvars reference manual for Tinker-HP</a>
+(also as a <a class="reference external" href="https://colvars.github.io/master/colvars-refman-tinkerhp.pdf">PDF</a>),
+which covers the variables, biases and options available with Tinker-HP. The alchemical
+coupling of <a class="reference internal" href="free-energy.html"><span class="doc">Alchemical free energies</span></a> is the Colvars variable <code class="docutils literal notranslate"><span class="pre">alchLambda</span></code>.</p>
+<p>Colvars cannot be combined with the Monte Carlo barostat, whose trial
+energy does not include the bias: the run stops.</p>
+<p>Colvars writes its state to <code class="docutils literal notranslate"><span class="pre">system.colvars.state</span></code> (<code class="docutils literal notranslate"><span class="pre">system_repsNNN</span></code> with
+<a class="reference internal" href="free-energy.html#kw-replicas" title="kw-replicas"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">REPLICAS</span></code></a>), and a run restarts from that file when it is present. Colvars
+is evaluated once on the starting coordinates before the first step, without
+applying its forces, so the restarted run continues the values and step count
+of the state file, with <code class="docutils literal notranslate"><span class="pre">dynamic</span></code> and <code class="docutils literal notranslate"><span class="pre">pimd</span></code> alike.</p>
+<p>Atom groups spanning several molecules are kept whole across the periodic
+boundaries as described in <a class="reference internal" href="../getting-started/files.html#wrapping"><span class="std std-ref">Periodic wrapping</span></a>.</p>
+<div class="thpciting tip admonition">
+<p class="admonition-title">Citing</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id2">[<a class="reference internal" href="#id49" title="Giacomo Fiorin, Michael L. Klein, and Jérôme Hénin. Using collective variables to drive molecular dynamics simulations. Molecular Physics, 111:3345–3362, 2013. doi:10.1080/00268976.2013.813594.">Fiorin <em>et al.</em>, 2013</a>]</span>.</p>
+</div>
+</section>
+<section id="plumed">
+<h2>PLUMED<a class="headerlink" href="#plumed" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>PLUMED <span class="bibtex-citation" id="id3">[<a class="reference internal" href="#id61" title="Gareth A. Tribello, Massimiliano Bonomi, Davide Branduardi, Carlo Camilloni, and Giovanni Bussi. PLUMED 2: new feathers for an old bird. Computer Physics Communications, 185:604–613, 2014. doi:10.1016/j.cpc.2013.09.018.">Tribello <em>et al.</em>, 2014</a>]</span> is used when the program is built with it
+(<code class="docutils literal notranslate"><span class="pre">--enable-plumed</span></code>, <code class="docutils literal notranslate"><span class="pre">TINKERHP_ENABLE_PLUMED</span></code>) and the key file has a <a class="reference internal" href="#kw-plumed" title="kw-plumed"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">PLUMED</span></code></a>
+line. Tinker-HP gives PLUMED its units (kJ/mol, nm, ps) and its MPI
+communicator. With <a class="reference internal" href="free-energy.html#kw-replicas" title="kw-replicas"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">REPLICAS</span></code></a>, the replicas are PLUMED’s multiple walkers
+(<code class="docutils literal notranslate"><span class="pre">&#64;replicas:</span></code>), and the log of replica <span class="math notranslate nohighlight">\(i\)</span> is <code class="docutils literal notranslate"><span class="pre">log.i</span></code>. PLUMED cannot be used
+with path integrals (<code class="docutils literal notranslate"><span class="pre">pimd</span></code>), nor with the Monte Carlo barostat. The groups
+of PLUMED that span several molecules need <a class="reference internal" href="../getting-started/files.html#kw-wrap-together" title="kw-wrap-together"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">WRAP-TOGETHER</span></code></a>
+(<a class="reference internal" href="../getting-started/files.html#wrapping"><span class="std std-ref">Periodic wrapping</span></a>).</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-plumed">
+<span class="sig-name descname"><span class="pre">PLUMED</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-plumed" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>input file, log file  ·  <strong>Default: </strong>none</p>
+<p>Runs PLUMED with the given input file, writing its log to the second file.</p>
+</dd></dl>
+
+<div class="thpciting tip admonition">
+<p class="admonition-title">Citing</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id4">[<a class="reference internal" href="#id61" title="Gareth A. Tribello, Massimiliano Bonomi, Davide Branduardi, Carlo Camilloni, and Giovanni Bussi. PLUMED 2: new feathers for an old bird. Computer Physics Communications, 185:604–613, 2014. doi:10.1016/j.cpc.2013.09.018.">Tribello <em>et al.</em>, 2014</a>]</span>.</p>
+</div>
+</section>
+<section id="steered-molecular-dynamics">
+<h2>Steered molecular dynamics<a class="headerlink" href="#steered-molecular-dynamics" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>Steered MD <span class="bibtex-citation" id="id5">[<a class="reference internal" href="#id58" title="Frédéric Célerse, Louis Lagardère, Etienne Derat, and Jean-Philip Piquemal. Massively parallel implementation of steered molecular dynamics in Tinker-HP: comparisons of polarizable and non-polarizable simulations of realistic systems. Journal of Chemical Theory and Computation, 15:3694–3709, 2019. doi:10.1021/acs.jctc.9b00199.">Célerse <em>et al.</em>, 2019</a>]</span> pulls the centre of mass <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> of a
+group of atoms (<a class="reference internal" href="#kw-smdatoms" title="kw-smdatoms"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">SMDATOMS</span></code></a>) along a direction <span class="math notranslate nohighlight">\(\mathbf{d}\)</span>
+(<a class="reference internal" href="#kw-smddir" title="kw-smddir"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">SMDDIR</span></code></a>), from its initial position <span class="math notranslate nohighlight">\(\mathbf{R}_0\)</span>. With
+<span class="math notranslate nohighlight">\(\Delta = \mathbf{d} \cdot (\mathbf{R} - \mathbf{R}_0)\)</span> the displacement
+along the direction:</p>
+<ul class="simple">
+<li><p>at constant velocity (<a class="reference internal" href="#kw-cvsmd" title="kw-cvsmd"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">CVSMD</span></code></a>), a spring moving at the velocity <span class="math notranslate nohighlight">\(v\)</span>
+pulls it:
+<span class="math notranslate nohighlight">\(E = \tfrac12 k\,(v t - \Delta)^2\)</span>, plus, with a transverse spring
+<a class="reference internal" href="#kw-smdk2" title="kw-smdk2"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">SMDK2</span></code></a>, <span class="math notranslate nohighlight">\(\tfrac12 k_2 \left(|\mathbf{R} - \mathbf{R}_0|^2 - \Delta^2\right)\)</span>;</p></li>
+<li><p>at constant force (<a class="reference internal" href="#kw-cfsmd" title="kw-cfsmd"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">CFSMD</span></code></a>): <span class="math notranslate nohighlight">\(E = -F\, \Delta\)</span>, with <span class="math notranslate nohighlight">\(\mathbf{R}_0 = 0\)</span>
+(the code does not compute the initial centre of mass, which only shifts
+the energy).</p></li>
+</ul>
+<p>The force on the centre of mass is distributed over the atoms in proportion
+to their masses. The time, the centre of mass position and, with
+<a class="reference internal" href="#kw-cvsmd" title="kw-cvsmd"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">CVSMD</span></code></a>, the force on it are written to <code class="docutils literal notranslate"><span class="pre">SMD_output.dat</span></code> every
+<a class="reference internal" href="#kw-smdoutputfreq" title="kw-smdoutputfreq"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">SMDOUTPUTFREQ</span></code></a> steps.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-cvsmd">
+<span class="sig-name descname"><span class="pre">CVSMD</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-cvsmd" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Constant velocity steered MD.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-cfsmd">
+<span class="sig-name descname"><span class="pre">CFSMD</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-cfsmd" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Constant force steered MD.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-smdatoms">
+<span class="sig-name descname"><span class="pre">SMDATOMS</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-smdatoms" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>number of atoms, then atoms or a range  ·  <strong>Default: </strong>none</p>
+<p>Atoms whose centre of mass is pulled: the number <span class="math notranslate nohighlight">\(N\)</span> of atoms, then the <span class="math notranslate nohighlight">\(N\)</span>
+atoms (<code class="docutils literal notranslate"><span class="pre">SMDATOMS</span> <span class="pre">3</span> <span class="pre">10</span> <span class="pre">11</span> <span class="pre">12</span></code>) or a range as <code class="docutils literal notranslate"><span class="pre">-first</span> <span class="pre">last</span></code>
+(<code class="docutils literal notranslate"><span class="pre">SMDATOMS</span> <span class="pre">100</span> <span class="pre">-1</span> <span class="pre">100</span></code>).</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-smddir">
+<span class="sig-name descname"><span class="pre">SMDDIR</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-smddir" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>three reals  ·  <strong>Default: </strong>none</p>
+<p>Pulling direction (normalized by the code).</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-smdk">
+<span class="sig-name descname"><span class="pre">SMDK</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-smdk" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>none (required, &gt; 0)  ·  <strong>Units: </strong>kcal/(mol Å²)</p>
+<p>Spring constant <span class="math notranslate nohighlight">\(k\)</span> of constant velocity SMD.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-smdk2">
+<span class="sig-name descname"><span class="pre">SMDK2</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-smdk2" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0 (off)  ·  <strong>Units: </strong>kcal/(mol Å²)</p>
+<p>Transverse spring constant <span class="math notranslate nohighlight">\(k_2\)</span>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-smdvel">
+<span class="sig-name descname"><span class="pre">SMDVEL</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-smdvel" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>Å/ps</p>
+<p>Pulling velocity <span class="math notranslate nohighlight">\(v\)</span>, to be set positive: a negative value stops the run; 0
+only gives a warning (the spring does not move, which with <a class="reference internal" href="#kw-smdk2" title="kw-smdk2"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">SMDK2</span></code></a> is a
+restraint of the centre of mass).</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-smdfor">
+<span class="sig-name descname"><span class="pre">SMDFOR</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-smdfor" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>none (required, &gt; 0)  ·  <strong>Units: </strong>kcal/(mol Å)</p>
+<p>Pulling force <span class="math notranslate nohighlight">\(F\)</span> of constant force SMD.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-smddt">
+<span class="sig-name descname"><span class="pre">SMDDT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-smddt" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.001  ·  <strong>Units: </strong>ps</p>
+<p>Time by which the spring advances at each evaluation of the bias: it must
+equal the time step (the outer one with the RESPA integrators, whose inner
+steps do not compute the bias).</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-manualcom">
+<span class="sig-name descname"><span class="pre">MANUALCOM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-manualcom" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>three reals  ·  <strong>Default: </strong>computed  ·  <strong>Units: </strong>Å</p>
+<p>Initial centre of mass <span class="math notranslate nohighlight">\(\mathbf{R}_0\)</span>, instead of the one computed from the
+coordinates. Read only for constant velocity SMD.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-smdfol">
+<span class="sig-name descname"><span class="pre">SMDFOL</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-smdfol" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Writes the position and the SMD force of each SMD atom to its own file
+<code class="docutils literal notranslate"><span class="pre">SMD&lt;atom&gt;.dat</span></code>, with <a class="reference internal" href="#kw-cvsmd" title="kw-cvsmd"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">CVSMD</span></code></a> on the CPU only (the GPU reads the
+keyword but writes no file).</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-smdoutputfreq">
+<span class="sig-name descname"><span class="pre">SMDOUTPUTFREQ</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-smdoutputfreq" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>1</p>
+<p>Number of steps between two writes of <code class="docutils literal notranslate"><span class="pre">SMD_output.dat</span></code>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-restart-smd">
+<span class="sig-name descname"><span class="pre">RESTART-SMD</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-restart-smd" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>ps</p>
+<p>Time already elapsed, to continue a constant velocity SMD from a restart.</p>
+</dd></dl>
+
+<div class="thpciting tip admonition">
+<p class="admonition-title">Citing</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id6">[<a class="reference internal" href="#id58" title="Frédéric Célerse, Louis Lagardère, Etienne Derat, and Jean-Philip Piquemal. Massively parallel implementation of steered molecular dynamics in Tinker-HP: comparisons of polarizable and non-polarizable simulations of realistic systems. Journal of Chemical Theory and Computation, 15:3694–3709, 2019. doi:10.1021/acs.jctc.9b00199.">Célerse <em>et al.</em>, 2019</a>]</span>.</p>
+</div>
+</section>
+<section id="accelerated-md-gpu">
+<h2>Accelerated MD (GPU)<a class="headerlink" href="#accelerated-md-gpu" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge thpno">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>Accelerated MD <span class="bibtex-citation" id="id7">[<a class="reference internal" href="#id59" title="Donald Hamelberg, John Mongan, and J. Andrew McCammon. Accelerated molecular dynamics: a promising and efficient simulation method for biomolecules. The Journal of Chemical Physics, 120:11919–11929, 2004. doi:10.1063/1.1755656.">Hamelberg <em>et al.</em>, 2004</a>]</span> adds a boost <span class="math notranslate nohighlight">\(\Delta V\)</span> to the
+potential <span class="math notranslate nohighlight">\(V\)</span> when it is below a threshold <span class="math notranslate nohighlight">\(E\)</span>, which lowers the barriers
+while keeping the shape of the landscape:</p>
+<div class="math notranslate nohighlight" id="equation-amd">
+<span class="eqno">(57)<a class="headerlink" href="#equation-amd" title="Link to this equation">#</a></span>\[
+\Delta V = \frac{(E - V)^2}{\alpha + E - V} \quad (V &lt; E),
+\]</div>
+<p>applied to the dihedral energy (<a class="reference internal" href="#kw-amddihedral" title="kw-amddihedral"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">AMDDIHEDRAL</span></code></a>; torsions, pi-torsions,
+stretch-torsions and torsion-torsions), to the total potential energy
+(<a class="reference internal" href="#kw-amdenergy" title="kw-amdenergy"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">AMDENERGY</span></code></a>), or to both (<a class="reference internal" href="#kw-amddual" title="kw-amddual"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">AMDDUAL</span></code></a>). The boost is applied by the
+<code class="docutils literal notranslate"><span class="pre">VERLET</span></code>, <code class="docutils literal notranslate"><span class="pre">BAOAB</span></code>, <code class="docutils literal notranslate"><span class="pre">RESPA</span></code>, <code class="docutils literal notranslate"><span class="pre">RESPA1</span></code> and <code class="docutils literal notranslate"><span class="pre">BAOABRESPA1</span></code> integrators, by the
+multiple time step ones at each inner step; there the total energy boost
+stops the run, so only the dihedral and water boosts are possible. <code class="docutils literal notranslate"><span class="pre">BEEMAN</span></code>
+and <code class="docutils literal notranslate"><span class="pre">BAOABRESPA</span></code> apply no boost. Since the boost depends on the energies, they
+are computed at every step while a boost is on, not only at the printed steps.
+Gaussian accelerated MD
+<span class="bibtex-citation" id="id8">[<a class="reference internal" href="#id60" title="Yinglong Miao, Victoria A. Feher, and J. Andrew McCammon. Gaussian accelerated molecular dynamics: unconstrained enhanced sampling and free energy calculation. Journal of Chemical Theory and Computation, 11:3584–3595, 2015. doi:10.1021/acs.jctc.5b00436.">Miao <em>et al.</em>, 2015</a>]</span> (<a class="reference internal" href="#kw-gamd" title="kw-gamd"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">GAMD</span></code></a>) uses instead the harmonic boost</p>
+<div class="math notranslate nohighlight" id="equation-gamd">
+<span class="eqno">(58)<a class="headerlink" href="#equation-gamd" title="Link to this equation">#</a></span>\[
+\Delta V = \tfrac12 k\,(E - V)^2 \quad (V &lt; E),
+\]</div>
+<p>whose parameters <span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(k\)</span> are set automatically from the statistics of <span class="math notranslate nohighlight">\(V\)</span>
+during a conventional MD stage and an equilibration stage, so that the
+standard deviation of <span class="math notranslate nohighlight">\(\Delta V\)</span> stays below <span class="math notranslate nohighlight">\(\sigma_0\)</span>; the boost then has a
+nearly Gaussian distribution, which makes its reweighting accurate.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-amddihedral">
+<span class="sig-name descname"><span class="pre">AMDDIHEDRAL</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-amddihedral" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Boost on the dihedral energy, with threshold <a class="reference internal" href="#kw-amddihe" title="kw-amddihe"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">AMDDIHE</span></code></a> and
+<span class="math notranslate nohighlight">\(\alpha\)</span> = <a class="reference internal" href="#kw-amddihalpha" title="kw-amddihalpha"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">AMDDIHALPHA</span></code></a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-amdenergy">
+<span class="sig-name descname"><span class="pre">AMDENERGY</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-amdenergy" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Boost on the total potential energy, with threshold <a class="reference internal" href="#kw-amdepe" title="kw-amdepe"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">AMDEPE</span></code></a> and
+<span class="math notranslate nohighlight">\(\alpha\)</span> = <a class="reference internal" href="#kw-amdepalpha" title="kw-amdepalpha"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">AMDEPALPHA</span></code></a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-amddual">
+<span class="sig-name descname"><span class="pre">AMDDUAL</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-amddual" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Both boosts: the dihedral boost acts on the dihedral energy
+<span class="math notranslate nohighlight">\(V_{\mathrm{dih}}\)</span>, the total energy boost on the rest of the potential,
+<span class="math notranslate nohighlight">\(V - V_{\mathrm{dih}}\)</span> (with <a class="reference internal" href="#kw-gamd" title="kw-gamd"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">GAMD</span></code></a>, its threshold and statistics too).</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-amddihe">
+<span class="sig-name descname"><span class="pre">AMDDIHE</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-amddihe" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>kcal/mol</p>
+<p>Threshold <span class="math notranslate nohighlight">\(E\)</span> of the dihedral boost.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-amddihalpha">
+<span class="sig-name descname"><span class="pre">AMDDIHALPHA</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-amddihalpha" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0  ·  <strong>Units: </strong>kcal/mol</p>
+<p><span class="math notranslate nohighlight">\(\alpha\)</span> of the dihedral boost.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-amdepe">
+<span class="sig-name descname"><span class="pre">AMDEPE</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-amdepe" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0  ·  <strong>Units: </strong>kcal/mol</p>
+<p>Threshold <span class="math notranslate nohighlight">\(E\)</span> of the total energy boost.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-amdepalpha">
+<span class="sig-name descname"><span class="pre">AMDEPALPHA</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-amdepalpha" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0  ·  <strong>Units: </strong>kcal/mol</p>
+<p><span class="math notranslate nohighlight">\(\alpha\)</span> of the total energy boost.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-amdoutputfreq">
+<span class="sig-name descname"><span class="pre">AMDOUTPUTFREQ</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-amdoutputfreq" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>1</p>
+<p>Number of steps between two writes of <code class="docutils literal notranslate"><span class="pre">aMD_output.dat</span></code> and, with GaMD, of
+the restart file <code class="docutils literal notranslate"><span class="pre">GaMD_restart.dat</span></code>. With GaMD it is also the interval at
+which <span class="math notranslate nohighlight">\(V\)</span> is sampled for its average and standard deviation (<span class="math notranslate nohighlight">\(V_{\min}\)</span> and
+<span class="math notranslate nohighlight">\(V_{\max}\)</span> are updated at every step).</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-amddt">
+<span class="sig-name descname"><span class="pre">AMDDT</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-amddt" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.001  ·  <strong>Units: </strong>ps</p>
+<p>Time step used for the time written in <code class="docutils literal notranslate"><span class="pre">aMD_output.dat</span></code> and in the GaMD
+restart file. Set it to the time step of the run, the outer one with the
+multiple time step integrators: the code then computes the number of inner
+steps from it and <a class="reference internal" href="integrators.html#kw-dinter" title="kw-dinter"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">DINTER</span></code></a> (with <a class="reference internal" href="integrators.html#kw-dshort" title="kw-dshort"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">DSHORT</span></code></a> for <code class="docutils literal notranslate"><span class="pre">RESPA1</span></code> and
+<code class="docutils literal notranslate"><span class="pre">BAOABRESPA1</span></code>), divides the time step by it, and multiplies
+<a class="reference internal" href="#kw-amdoutputfreq" title="kw-amdoutputfreq"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">AMDOUTPUTFREQ</span></code></a> and the <code class="docutils literal notranslate"><span class="pre">GAMD-*STEPS</span></code> by it, so that they count outer
+steps.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-gamd">
+<span class="sig-name descname"><span class="pre">GAMD</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-gamd" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Gaussian accelerated MD, applied to the energies chosen by
+<a class="reference internal" href="#kw-amddihedral" title="kw-amddihedral"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">AMDDIHEDRAL</span></code></a>, <a class="reference internal" href="#kw-amdenergy" title="kw-amdenergy"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">AMDENERGY</span></code></a>, <a class="reference internal" href="#kw-amddual" title="kw-amddual"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">AMDDUAL</span></code></a> or <a class="reference internal" href="#kw-amdwater1" title="kw-amdwater1"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">AMDWATER1</span></code></a>, one of
+which is required: <code class="docutils literal notranslate"><span class="pre">GAMD</span></code> alone applies no boost.</p>
+</dd></dl>
+
+<p>The four <code class="docutils literal notranslate"><span class="pre">GAMD-*STEPS</span></code> keywords are the numbers of steps of four
+successive stages, which the code adds up: with the defaults, the
+conventional MD stage ends at step 1200000, the boost is applied from then
+on, with its parameters updated from step 1400000 to step 2400000, and the
+production follows. The step count continues from the GaMD restart file.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-gamd-cmdprepsteps">
+<span class="sig-name descname"><span class="pre">GAMD-CMDPREPSTEPS</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-gamd-cmdprepsteps" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>200000</p>
+<p>Length of the preparation of the conventional MD stage, after which the
+statistics of <span class="math notranslate nohighlight">\(V\)</span> are collected.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-gamd-cmdsteps">
+<span class="sig-name descname"><span class="pre">GAMD-CMDSTEPS</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-gamd-cmdsteps" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>1000000</p>
+<p>Length of the conventional MD stage that collects the statistics, at
+whose end <span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(k\)</span> are first computed.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-gamd-eqprepsteps">
+<span class="sig-name descname"><span class="pre">GAMD-EQPREPSTEPS</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-gamd-eqprepsteps" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>200000</p>
+<p>Length of the preparation of the equilibration stage, during which the
+boost is applied with fixed parameters.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-gamd-eqsteps">
+<span class="sig-name descname"><span class="pre">GAMD-EQSTEPS</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-gamd-eqsteps" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>1000000</p>
+<p>Length of the equilibration stage, during which the statistics are
+collected and <span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(k\)</span> updated at every step; the production follows.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-gamd-sigma0p">
+<span class="sig-name descname"><span class="pre">GAMD-SIGMA0P</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-gamd-sigma0p" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>6.0  ·  <strong>Units: </strong>kcal/mol</p>
+<p>Upper limit <span class="math notranslate nohighlight">\(\sigma_0\)</span> of the standard deviation of the total energy boost.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-gamd-sigma0d">
+<span class="sig-name descname"><span class="pre">GAMD-SIGMA0D</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-gamd-sigma0d" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>6.0  ·  <strong>Units: </strong>kcal/mol</p>
+<p>Same for the dihedral boost.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-gamdie">
+<span class="sig-name descname"><span class="pre">GAMDIE</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-gamdie" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>1 or 2  ·  <strong>Default: </strong>1</p>
+<p>Choice of the threshold <span class="math notranslate nohighlight">\(E\)</span> <span class="bibtex-citation" id="id9">[<a class="reference internal" href="#id60" title="Yinglong Miao, Victoria A. Feher, and J. Andrew McCammon. Gaussian accelerated molecular dynamics: unconstrained enhanced sampling and free energy calculation. Journal of Chemical Theory and Computation, 11:3584–3595, 2015. doi:10.1021/acs.jctc.5b00436.">Miao <em>et al.</em>, 2015</a>]</span>: 1, <span class="math notranslate nohighlight">\(E = V_{\max}\)</span>; 2,
+<span class="math notranslate nohighlight">\(E = V_{\min} + (V_{\max} - V_{\min})/k_0\)</span> when
+<span class="math notranslate nohighlight">\(k_0 = (1 - \sigma_0/\sigma_V)(V_{\max} - V_{\min})/(V_{\mathrm{avg}} - V_{\min})\)</span>
+lies in <span class="math notranslate nohighlight">\((0, 1]\)</span>, and the threshold of 1 otherwise.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-gamd-restart">
+<span class="sig-name descname"><span class="pre">GAMD-RESTART</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-gamd-restart" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Restarts GaMD with the statistics and parameters of a previous run, read from
+the file given by <a class="reference internal" href="#kw-gamd-restartfile" title="kw-gamd-restartfile"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">GAMD-RESTARTFILE</span></code></a>. Without that keyword no file is
+read and the statistics start from zero.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-gamd-restartfile">
+<span class="sig-name descname"><span class="pre">GAMD-RESTARTFILE</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-gamd-restartfile" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>file name  ·  <strong>Default: </strong>none</p>
+<p>Restart file read with <a class="reference internal" href="#kw-gamd-restart" title="kw-gamd-restart"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">GAMD-RESTART</span></code></a>, usually the <code class="docutils literal notranslate"><span class="pre">GaMD_restart.dat</span></code>
+written by the previous run. It is read at startup, before the new run
+overwrites <code class="docutils literal notranslate"><span class="pre">GaMD_restart.dat</span></code>. It holds one block per boost in use, in the
+order dihedral, total potential energy, water, so the run that reads it must
+use the same boosts.</p>
+</dd></dl>
+
+<section id="water-boost">
+<h3>Water boost<a class="headerlink" href="#water-boost" title="Link to this heading">#</a></h3>
+<p>With <a class="reference internal" href="#kw-gamd" title="kw-gamd"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">GAMD</span></code></a>, <a class="reference internal" href="#kw-amdwater1" title="kw-amdwater1"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">AMDWATER1</span></code></a> adds a third, separate boost on the bonded
+energy of the water: the bond, angle, stretch-bend and angle-angle terms
+that involve an atom of the first type of <a class="reference internal" href="#kw-amdwattypes" title="kw-amdwattypes"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">AMDWATTYPES</span></code></a>. Its parameters
+are set as for the other GaMD boosts, with <span class="math notranslate nohighlight">\(\sigma_0\)</span> = <a class="reference internal" href="#kw-gamd-sigma0w1" title="kw-gamd-sigma0w1"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">GAMD-SIGMA0W1</span></code></a>,
+and its boost forces act on the atoms of both types. Without <code class="docutils literal notranslate"><span class="pre">GAMD</span></code> it
+applies no boost. Its statistics are saved in the GaMD restart file with
+those of the other boosts.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-amdwater1">
+<span class="sig-name descname"><span class="pre">AMDWATER1</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-amdwater1" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>GaMD boost on the bonded energy of the water.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-amdwattypes">
+<span class="sig-name descname"><span class="pre">AMDWATTYPES</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-amdwattypes" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>2 integers  ·  <strong>Default: </strong>349 350</p>
+<p>Atom types of the water oxygen and hydrogen.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-gamd-sigma0w1">
+<span class="sig-name descname"><span class="pre">GAMD-SIGMA0W1</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-gamd-sigma0w1" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>none (required)  ·  <strong>Units: </strong>kcal/mol</p>
+<p>Upper limit <span class="math notranslate nohighlight">\(\sigma_0\)</span> of the standard deviation of the water boost. It has
+no default: without it the water boost is zero.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-amdwatatoms">
+<span class="sig-name descname"><span class="pre">AMDWATATOMS</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-amdwatatoms" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integers  ·  <strong>Default: </strong>none</p>
+<p>Number of water atoms, optionally followed by their range as <code class="docutils literal notranslate"><span class="pre">-first</span> <span class="pre">last</span></code>
+(<code class="docutils literal notranslate"><span class="pre">AMDWATATOMS</span> <span class="pre">3000</span> <span class="pre">-1001</span> <span class="pre">4000</span></code>). It only sets the number of waters printed in
+the summary: the boosted atoms are chosen by <a class="reference internal" href="#kw-amdwattypes" title="kw-amdwattypes"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">AMDWATTYPES</span></code></a>.</p>
+</dd></dl>
+
+<div class="thpciting tip admonition">
+<p class="admonition-title">Citing</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id10">[<a class="reference internal" href="#id59" title="Donald Hamelberg, John Mongan, and J. Andrew McCammon. Accelerated molecular dynamics: a promising and efficient simulation method for biomolecules. The Journal of Chemical Physics, 120:11919–11929, 2004. doi:10.1063/1.1755656.">Hamelberg <em>et al.</em>, 2004</a>, <a class="reference internal" href="#id60" title="Yinglong Miao, Victoria A. Feher, and J. Andrew McCammon. Gaussian accelerated molecular dynamics: unconstrained enhanced sampling and free energy calculation. Journal of Chemical Theory and Computation, 11:3584–3595, 2015. doi:10.1021/acs.jctc.5b00436.">Miao <em>et al.</em>, 2015</a>]</span>.</p>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Implementation</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">CPU: <code class="docutils literal notranslate"><span class="pre">MOD_colvars.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">colvarproxy_tinkerhp.cpp</span></code> (Colvars), the
+PLUMED initialization in <code class="docutils literal notranslate"><span class="pre">mdinit.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">ksmd.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">esmd1.f90</span></code> (SMD).</p></li>
+<li><p class="sd-card-text">GPU: the same interfaces, <code class="docutils literal notranslate"><span class="pre">ksmd.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">esmd1.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">kamd.f90</span></code>,
+<code class="docutils literal notranslate"><span class="pre">eamd1.f90</span></code> (aMD, GaMD).</p></li>
+</ul>
+</div>
+</details><p class="rubric">References</p>
+<div class="docutils container" id="id11">
+<div role="list" class="citation-list">
+<div class="citation" id="id58" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>CLDP19<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id5">1</a>,<a role="doc-backlink" href="#id6">2</a>)</span>
+<p>Frédéric Célerse, Louis Lagardère, Etienne Derat, and Jean-Philip Piquemal. Massively parallel implementation of steered molecular dynamics in Tinker-HP: comparisons of polarizable and non-polarizable simulations of realistic systems. <em>Journal of Chemical Theory and Computation</em>, 15:3694–3709, 2019. <a class="reference external" href="https://doi.org/10.1021/acs.jctc.9b00199">doi:10.1021/acs.jctc.9b00199</a>.</p>
+</div>
+<div class="citation" id="id49" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>FKH13<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id2">2</a>)</span>
+<p>Giacomo Fiorin, Michael L. Klein, and Jérôme Hénin. Using collective variables to drive molecular dynamics simulations. <em>Molecular Physics</em>, 111:3345–3362, 2013. <a class="reference external" href="https://doi.org/10.1080/00268976.2013.813594">doi:10.1080/00268976.2013.813594</a>.</p>
+</div>
+<div class="citation" id="id59" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>HMM04<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id7">1</a>,<a role="doc-backlink" href="#id10">2</a>)</span>
+<p>Donald Hamelberg, John Mongan, and J. Andrew McCammon. Accelerated molecular dynamics: a promising and efficient simulation method for biomolecules. <em>The Journal of Chemical Physics</em>, 120:11919–11929, 2004. <a class="reference external" href="https://doi.org/10.1063/1.1755656">doi:10.1063/1.1755656</a>.</p>
+</div>
+<div class="citation" id="id60" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>MFM15<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id8">1</a>,<a role="doc-backlink" href="#id9">2</a>,<a role="doc-backlink" href="#id10">3</a>)</span>
+<p>Yinglong Miao, Victoria A. Feher, and J. Andrew McCammon. Gaussian accelerated molecular dynamics: unconstrained enhanced sampling and free energy calculation. <em>Journal of Chemical Theory and Computation</em>, 11:3584–3595, 2015. <a class="reference external" href="https://doi.org/10.1021/acs.jctc.5b00436">doi:10.1021/acs.jctc.5b00436</a>.</p>
+</div>
+<div class="citation" id="id61" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>TBB+14<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id4">2</a>)</span>
+<p>Gareth A. Tribello, Massimiliano Bonomi, Davide Branduardi, Carlo Camilloni, and Giovanni Bussi. PLUMED 2: new feathers for an old bird. <em>Computer Physics Communications</em>, 185:604–613, 2014. <a class="reference external" href="https://doi.org/10.1016/j.cpc.2013.09.018">doi:10.1016/j.cpc.2013.09.018</a>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="free-energy.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Alchemical free energies</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="quantum.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Nuclear quantum effects (Quantum-HP)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#colvars">Colvars</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plumed">PLUMED</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#steered-molecular-dynamics">Steered molecular dynamics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accelerated-md-gpu">Accelerated MD (GPU)</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#water-boost">Water boost</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/methods/sampling.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Sorbonne Université, Washington University in Saint Louis, University of Texas at Austin.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

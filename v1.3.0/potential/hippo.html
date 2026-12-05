@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Repulsion and dispersion (HIPPO) &#8212; Tinker-HP v1.3.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/tinkerhp.css?v=1b45be8c" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../_static/documentation_options.js?v=e49d06fc"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"tex": {"macros": {"kw": ["\\style{font-size:80%}{\\texttt{#1}}", 1]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'potential/hippo';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Machine learning potentials (Deep-HP)" href="deephp.html" />
+    <link rel="prev" title="AMOEBA+ terms" href="amoebaplus.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="v1.3.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Tinker-HP v1.3.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../methods/index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../methods/index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="notation.html">Notation and units</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bonded.html">Bonded terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vdw.html">Van der Waals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="electrostatics.html">Fixed charges and permanent multipoles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ewald.html">Ewald summation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="polarization.html">Polarization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="amoebaplus.html">AMOEBA+ terms</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Repulsion and dispersion (HIPPO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deephp.html">Machine learning potentials (Deep-HP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="groups.html">Groups of atoms</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Potential energy</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Repulsion and dispersion (HIPPO)</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="repulsion-and-dispersion-hippo">
+<h1>Repulsion and dispersion (HIPPO)<a class="headerlink" href="#repulsion-and-dispersion-hippo" title="Link to this heading">#</a></h1>
+<p>The HIPPO force field replaces the van der Waals term by two physically
+motivated terms: an anisotropic Pauli repulsion built on the atomic
+multipoles, and a damped dispersion. Both are turned on by the presence of
+their parameters; they are usually combined with charge penetration
+(<a class="reference internal" href="amoebaplus.html"><span class="doc">AMOEBA+ terms</span></a>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The GPU code does not implement these two terms: it stops when the
+parameter file turns either of them on. <a class="reference internal" href="#kw-repulsionterm" title="kw-repulsionterm"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">REPULSIONTERM</span></code></a> <code class="docutils literal notranslate"><span class="pre">NONE</span></code> and
+<a class="reference internal" href="#kw-dispersionterm" title="kw-dispersionterm"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">DISPERSIONTERM</span></code></a> <code class="docutils literal notranslate"><span class="pre">NONE</span></code> turn them off.</p>
+</div>
+<section id="pauli-repulsion">
+<h2>Pauli repulsion<a class="headerlink" href="#pauli-repulsion" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge thpno">GPU</span> </span></p>
+<p>Pauli repulsion is proportional to the square of the overlap of the valence
+densities of two atoms. Following Rackers and Ponder <span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id26" title="Joshua A. Rackers and Jay W. Ponder. Classical Pauli repulsion: an anisotropic, atomic multipole model. The Journal of Chemical Physics, 150:084104, 2019. doi:10.1063/1.5081060.">Rackers and Ponder, 2019</a>]</span>,
+each atom carries a size <span class="math notranslate nohighlight">\(K_i\)</span>, a damping exponent <span class="math notranslate nohighlight">\(\alpha_i\)</span> and repulsion
+multipoles: the valence charge <span class="math notranslate nohighlight">\(-N_i\)</span> (minus its number of valence
+electrons), and the permanent dipole and quadrupole of its <a class="reference internal" href="electrostatics.html#kw-multipole" title="kw-multipole"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">MULTIPOLE</span></code></a>
+parameters. The pair energy is</p>
+<div class="math notranslate nohighlight" id="equation-repel">
+<span class="eqno">(38)<a class="headerlink" href="#equation-repel" title="Link to this equation">#</a></span>\[
+E_{\mathrm{rep}} = \sum_{i&lt;j} s_{ij}\, S(r_{ij})\, K_i K_j\,
+\hat{V}_i \hat{V}_j\, \frac{\mathcal{S}^2_{ij}(r_{ij})}{r_{ij}}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\hat{V}_i\)</span> is the multipole operator <a class="reference internal" href="electrostatics.html#equation-mpole-operator">Eq. (21)</a> of the
+repulsion multipoles and <span class="math notranslate nohighlight">\(\mathcal{S}^2_{ij}/r\)</span> stands for the kernels of
+orders <span class="math notranslate nohighlight">\(r^{-1}\)</span> to <span class="math notranslate nohighlight">\(r^{-11}\)</span> obtained from the overlap of two Slater
+densities of exponents <span class="math notranslate nohighlight">\(\alpha_i\)</span> and <span class="math notranslate nohighlight">\(\alpha_j\)</span> (equal or different). <span class="math notranslate nohighlight">\(s_{ij}\)</span>
+are the scale factors of bonded neighbours and <span class="math notranslate nohighlight">\(S\)</span> the switching function
+<a class="reference internal" href="notation.html#equation-switch-taper">Eq. (1)</a>.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-repulsion">
+<span class="sig-name descname"><span class="pre">REPULSION</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-repulsion" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: atom class, size, damping exponent, valence electrons  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>(kcal/mol)^½ Å^½, Å⁻¹, e</p>
+<p><span class="math notranslate nohighlight">\(K_i\)</span>, <span class="math notranslate nohighlight">\(\alpha_i\)</span> and <span class="math notranslate nohighlight">\(N_i\)</span> of an atom class; a negative index gives the
+values of a single atom.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-repulsionterm">
+<span class="sig-name descname"><span class="pre">REPULSIONTERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-repulsionterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>none, NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Without a value, turns the repulsion term on. <code class="docutils literal notranslate"><span class="pre">NONE</span></code> turns it off, <code class="docutils literal notranslate"><span class="pre">ONLY</span></code>
+turns off every other term.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-repuls-cutoff">
+<span class="sig-name descname"><span class="pre">REPULS-CUTOFF</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-repuls-cutoff" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>6.0  ·  <strong>Units: </strong>Å</p>
+<p>Cutoff of the repulsion.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-repuls-taper">
+<span class="sig-name descname"><span class="pre">REPULS-TAPER</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-repuls-taper" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.90</p>
+<p>Start of the switching window: a fraction of <a class="reference internal" href="#kw-repuls-cutoff" title="kw-repuls-cutoff"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">REPULS-CUTOFF</span></code></a> if below 1,
+a distance in Å otherwise.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-rep-12-scale">
+<span class="sig-name descname"><span class="pre">REP-12-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-rep-12-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0</p>
+<p>Scale factor <span class="math notranslate nohighlight">\(s_{ij}\)</span> of the repulsion of 1-2 pairs.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-rep-13-scale">
+<span class="sig-name descname"><span class="pre">REP-13-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-rep-13-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0</p>
+<p>Scale factor of 1-3 pairs.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-rep-14-scale">
+<span class="sig-name descname"><span class="pre">REP-14-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-rep-14-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Scale factor of 1-4 pairs.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-rep-15-scale">
+<span class="sig-name descname"><span class="pre">REP-15-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-rep-15-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Scale factor of 1-5 pairs.</p>
+</dd></dl>
+
+<div class="thpciting tip admonition">
+<p class="admonition-title">Citing</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id2">[<a class="reference internal" href="#id26" title="Joshua A. Rackers and Jay W. Ponder. Classical Pauli repulsion: an anisotropic, atomic multipole model. The Journal of Chemical Physics, 150:084104, 2019. doi:10.1063/1.5081060.">Rackers and Ponder, 2019</a>]</span>.</p>
+</div>
+</section>
+<section id="damped-dispersion">
+<h2>Damped dispersion<a class="headerlink" href="#damped-dispersion" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge thpno">GPU</span> </span></p>
+<div class="math notranslate nohighlight" id="equation-disp">
+<span class="eqno">(39)<a class="headerlink" href="#equation-disp" title="Link to this equation">#</a></span>\[
+E_{\mathrm{disp}} = -\sum_{i&lt;j} s_{ij}\, S(r_{ij})\,
+\frac{C_i C_j}{r_{ij}^6}\, f_{\mathrm{damp}}(r_{ij})^2,
+\qquad
+f_{\mathrm{damp}} = \tfrac32 \lambda_5 - \tfrac12 \lambda_3
+\]</div>
+<p>with <span class="math notranslate nohighlight">\(C_i C_j\)</span> the <span class="math notranslate nohighlight">\(C_6\)</span> coefficient of the pair and <span class="math notranslate nohighlight">\(\lambda_3\)</span>, <span class="math notranslate nohighlight">\(\lambda_5\)</span>
+the overlap damping factors of two Slater densities. With <span class="math notranslate nohighlight">\(x = \alpha_i r\)</span>,
+for equal exponents:</p>
+<div class="math notranslate nohighlight" id="equation-disp-damp">
+<span class="eqno">(40)<a class="headerlink" href="#equation-disp-damp" title="Link to this equation">#</a></span>\[
+\lambda_3 = 1 - \left(1 + x + \tfrac{x^2}{2} + \tfrac{7x^3}{48}
++ \tfrac{x^4}{48}\right) e^{-x}, \qquad
+\lambda_5 = 1 - \left(1 + x + \tfrac{x^2}{2} + \tfrac{x^3}{6}
++ \tfrac{x^4}{24} + \tfrac{x^5}{144}\right) e^{-x}
+\]</div>
+<p>and for <span class="math notranslate nohighlight">\(\alpha_i \ne \alpha_j\)</span>, with <span class="math notranslate nohighlight">\(x_i = \alpha_i r\)</span>,
+<span class="math notranslate nohighlight">\(t_i = \alpha_j^2/(\alpha_j^2 - \alpha_i^2)\)</span> and
+<span class="math notranslate nohighlight">\(t_j = \alpha_i^2/(\alpha_i^2 - \alpha_j^2)\)</span>:</p>
+<div class="math notranslate nohighlight" id="equation-disp-damp-unequal">
+<span class="eqno">(41)<a class="headerlink" href="#equation-disp-damp-unequal" title="Link to this equation">#</a></span>\[\begin{split}
+\begin{aligned}
+\lambda_3 &amp;= 1 - \sum_{k \in \{i,j\}} t_k^2 \left[\left(1 + x_k + \tfrac{x_k^2}{2}\right)
++ 2 t_{\bar{k}} (1 + x_k)\right] e^{-x_k} \\
+\lambda_5 &amp;= 1 - \sum_{k \in \{i,j\}} t_k^2 \left[\left(1 + x_k + \tfrac{x_k^2}{2}
++ \tfrac{x_k^3}{6}\right) + 2 t_{\bar{k}} \left(1 + x_k + \tfrac{x_k^2}{3}\right)\right] e^{-x_k}
+\end{aligned}
+\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\bar{k}\)</span> is the other atom of the pair.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-dispersion">
+<span class="sig-name descname"><span class="pre">DISPERSION</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-dispersion" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: atom class, C6 factor, damping exponent  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>(kcal/mol)^½ Å³, Å⁻¹</p>
+<p><span class="math notranslate nohighlight">\(C_i\)</span> and <span class="math notranslate nohighlight">\(\alpha_i\)</span> of an atom class; a negative index gives the values of
+a single atom.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-dispersionterm">
+<span class="sig-name descname"><span class="pre">DISPERSIONTERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-dispersionterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>none, NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Without a value, turns the dispersion term on. <code class="docutils literal notranslate"><span class="pre">NONE</span></code> turns it off, <code class="docutils literal notranslate"><span class="pre">ONLY</span></code>
+turns off every other term. <code class="docutils literal notranslate"><span class="pre">DISPTERM</span></code> is a synonym.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-disp-cutoff">
+<span class="sig-name descname"><span class="pre">DISP-CUTOFF</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-disp-cutoff" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>9.0 (10¹² without a periodic box)  ·  <strong>Units: </strong>Å</p>
+<p>Cutoff of the dispersion without Ewald summation.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-disp-taper">
+<span class="sig-name descname"><span class="pre">DISP-TAPER</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-disp-taper" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.90</p>
+<p>Start of the switching window: a fraction of <a class="reference internal" href="#kw-disp-cutoff" title="kw-disp-cutoff"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">DISP-CUTOFF</span></code></a> if below 1,
+a distance in Å otherwise.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-disp-12-scale">
+<span class="sig-name descname"><span class="pre">DISP-12-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-disp-12-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0</p>
+<p>Scale factor <span class="math notranslate nohighlight">\(s_{ij}\)</span> of the dispersion of 1-2 pairs.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-disp-13-scale">
+<span class="sig-name descname"><span class="pre">DISP-13-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-disp-13-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.0</p>
+<p>Scale factor of 1-3 pairs.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-disp-14-scale">
+<span class="sig-name descname"><span class="pre">DISP-14-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-disp-14-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Scale factor of 1-4 pairs.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-disp-15-scale">
+<span class="sig-name descname"><span class="pre">DISP-15-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-disp-15-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Scale factor of 1-5 pairs.</p>
+</dd></dl>
+
+<div class="thpciting tip admonition">
+<p class="admonition-title">Citing</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id3">[<a class="reference internal" href="#id27" title="Joshua A. Rackers, Roseane R. Silva, Zhi Wang, and Jay W. Ponder. Polarizable water potential derived from a model electron density. Journal of Chemical Theory and Computation, 17:7056–7084, 2021. doi:10.1021/acs.jctc.1c00628.">Rackers <em>et al.</em>, 2021</a>]</span>.</p>
+</div>
+<section id="long-range-dispersion">
+<h3>Long-range dispersion<a class="headerlink" href="#long-range-dispersion" title="Link to this heading">#</a></h3>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge thpno">GPU</span> </span></p>
+<p>Without Ewald summation, the missing dispersion beyond the cutoff can be added
+as a mean-field correction, as for the van der Waals term <a class="reference internal" href="vdw.html#equation-vdw-lrc">Eq. (19)</a>,
+with the undamped pair energy <span class="math notranslate nohighlight">\(-C_a C_b/r^6\)</span>.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-disp-correction">
+<span class="sig-name descname"><span class="pre">DISP-CORRECTION</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-disp-correction" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Adds the long-range dispersion correction (without <a class="reference internal" href="#kw-dewald" title="kw-dewald"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">DEWALD</span></code></a>).</p>
+</dd></dl>
+
+<p>With <a class="reference internal" href="#kw-dewald" title="kw-dewald"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">DEWALD</span></code></a>, the <span class="math notranslate nohighlight">\(r^{-6}\)</span> sum is instead computed by particle mesh
+Ewald summation <span class="bibtex-citation" id="id4">[<a class="reference internal" href="#id16" title="Ulrich Essmann, Lalith Perera, Max L. Berkowitz, Tom Darden, Hsing Lee, and Lee G. Pedersen. A smooth particle mesh Ewald method. The Journal of Chemical Physics, 103:8577–8593, 1995. doi:10.1063/1.470117.">Essmann <em>et al.</em>, 1995</a>]</span>. The real space part, within
+<a class="reference internal" href="#kw-dewald-cutoff" title="kw-dewald-cutoff"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">DEWALD-CUTOFF</span></code></a> and with no switching, is</p>
+<div class="math notranslate nohighlight" id="equation-disp-ewald-real">
+<span class="eqno">(42)<a class="headerlink" href="#equation-disp-ewald-real" title="Link to this equation">#</a></span>\[
+E_{\mathrm{real}} = -\sum_{i&lt;j} \frac{C_i C_j}{r_{ij}^6}
+\left[e^{-a^2 r_{ij}^2}\left(1 + a^2 r_{ij}^2 + \tfrac12 a^4 r_{ij}^4\right)
++ s_{ij} f_{\mathrm{damp}}^2 - 1\right]
+\]</div>
+<p>with <span class="math notranslate nohighlight">\(a\)</span> the dispersion Ewald coefficient; the self term is
+<span class="math notranslate nohighlight">\(+\tfrac{a^6}{12} \sum_i C_i^2\)</span>, and the reciprocal part is computed on a
+grid like <a class="reference internal" href="ewald.html#equation-ewald-recip">Eq. (24)</a>.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-dewald">
+<span class="sig-name descname"><span class="pre">DEWALD</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-dewald" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Computes the dispersion by particle mesh Ewald summation.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-dewald-cutoff">
+<span class="sig-name descname"><span class="pre">DEWALD-CUTOFF</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-dewald-cutoff" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>7.0  ·  <strong>Units: </strong>Å</p>
+<p>Real space cutoff of the dispersion Ewald sum.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-dewald-alpha">
+<span class="sig-name descname"><span class="pre">DEWALD-ALPHA</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-dewald-alpha" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>from DEWALD-CUTOFF  ·  <strong>Units: </strong>Å⁻¹</p>
+<p>Dispersion Ewald coefficient <span class="math notranslate nohighlight">\(a\)</span>, by default chosen from the cutoff as for
+<a class="reference internal" href="ewald.html#kw-ewald-alpha" title="kw-ewald-alpha"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">EWALD-ALPHA</span></code></a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-dpme-grid">
+<span class="sig-name descname"><span class="pre">DPME-GRID</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-dpme-grid" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>one or three integers  ·  <strong>Default: </strong>0.8 points per Å</p>
+<p>Grid of the dispersion PME, rounded up to an allowed FFT size; both PME terms
+then use the larger of their two grids.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-dpme-order">
+<span class="sig-name descname"><span class="pre">DPME-ORDER</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-dpme-order" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>4</p>
+<p>B-spline order of the dispersion PME. A single order is used for all the
+PME terms (see <a class="reference internal" href="ewald.html#kw-pme-order" title="kw-pme-order"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">PME-ORDER</span></code></a>).</p>
+</dd></dl>
+
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Implementation</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">CPU: <code class="docutils literal notranslate"><span class="pre">krepel.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">erepel.f90</span></code> (repulsion, with the damping in
+<code class="docutils literal notranslate"><span class="pre">damprep</span></code> of <code class="docutils literal notranslate"><span class="pre">damping.f90</span></code>, which evaluates the kernels of exponents
+that differ by less than 0.1 Å⁻¹ in quadruple precision, <code class="docutils literal notranslate"><span class="pre">damprep_q</span></code>), <code class="docutils literal notranslate"><span class="pre">kdisp.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">edisp.f90</span></code> (dispersion,
+real space, PME and self terms), <code class="docutils literal notranslate"><span class="pre">evcorr.f90</span></code> (long-range correction,
+mode <code class="docutils literal notranslate"><span class="pre">DISP</span></code>), <code class="docutils literal notranslate"><span class="pre">kewald.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">cutoffs.f90</span></code> (dispersion PME settings).</p></li>
+<li><p class="sd-card-text">GPU: <code class="docutils literal notranslate"><span class="pre">krepel.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">kdisp.f90</span></code> read the parameters, then
+<code class="docutils literal notranslate"><span class="pre">mechanic.f90</span></code> stops the run.</p></li>
+</ul>
+</div>
+</details><p class="rubric">References</p>
+<div class="docutils container" id="id5">
+<div role="list" class="citation-list">
+<div class="citation" id="id16" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">EPB+95</a><span class="fn-bracket">]</span></span>
+<p>Ulrich Essmann, Lalith Perera, Max L. Berkowitz, Tom Darden, Hsing Lee, and Lee G. Pedersen. A smooth particle mesh Ewald method. <em>The Journal of Chemical Physics</em>, 103:8577–8593, 1995. <a class="reference external" href="https://doi.org/10.1063/1.470117">doi:10.1063/1.470117</a>.</p>
+</div>
+<div class="citation" id="id26" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>RP19<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id2">2</a>)</span>
+<p>Joshua A. Rackers and Jay W. Ponder. Classical Pauli repulsion: an anisotropic, atomic multipole model. <em>The Journal of Chemical Physics</em>, 150:084104, 2019. <a class="reference external" href="https://doi.org/10.1063/1.5081060">doi:10.1063/1.5081060</a>.</p>
+</div>
+<div class="citation" id="id27" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">RSWP21</a><span class="fn-bracket">]</span></span>
+<p>Joshua A. Rackers, Roseane R. Silva, Zhi Wang, and Jay W. Ponder. Polarizable water potential derived from a model electron density. <em>Journal of Chemical Theory and Computation</em>, 17:7056–7084, 2021. <a class="reference external" href="https://doi.org/10.1021/acs.jctc.1c00628">doi:10.1021/acs.jctc.1c00628</a>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="amoebaplus.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">AMOEBA+ terms</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="deephp.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Machine learning potentials (Deep-HP)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pauli-repulsion">Pauli repulsion</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#damped-dispersion">Damped dispersion</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#long-range-dispersion">Long-range dispersion</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/potential/hippo.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Sorbonne Université, Washington University in Saint Louis, University of Texas at Austin.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

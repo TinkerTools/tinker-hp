@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>AMOEBA+ terms &#8212; Tinker-HP v1.3.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/tinkerhp.css?v=1b45be8c" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../_static/documentation_options.js?v=e49d06fc"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"tex": {"macros": {"kw": ["\\style{font-size:80%}{\\texttt{#1}}", 1]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'potential/amoebaplus';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Repulsion and dispersion (HIPPO)" href="hippo.html" />
+    <link rel="prev" title="Polarization" href="polarization.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="v1.3.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Tinker-HP v1.3.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../methods/index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../methods/index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="notation.html">Notation and units</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bonded.html">Bonded terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vdw.html">Van der Waals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="electrostatics.html">Fixed charges and permanent multipoles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ewald.html">Ewald summation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="polarization.html">Polarization</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">AMOEBA+ terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hippo.html">Repulsion and dispersion (HIPPO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deephp.html">Machine learning potentials (Deep-HP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="groups.html">Groups of atoms</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Potential energy</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">AMOEBA+ terms</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="amoeba-terms">
+<h1>AMOEBA+ terms<a class="headerlink" href="#amoeba-terms" title="Link to this heading">#</a></h1>
+<p>AMOEBA+ <span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id28" title="Chengwen Liu, Jean-Philip Piquemal, and Pengyu Ren. AMOEBA+ classical potential for modeling molecular interactions. Journal of Chemical Theory and Computation, 15:4122–4139, 2019. doi:10.1021/acs.jctc.9b00261.">Liu <em>et al.</em>, 2019</a>]</span> adds three short-range effects to the AMOEBA
+electrostatics: the penetration of the electron clouds of neighbouring
+atoms, charge transfer, and charges that depend on the geometry (charge
+flux). Each is turned on by the presence of its parameters in the parameter
+file.</p>
+<section id="charge-penetration">
+<h2>Charge penetration<a class="headerlink" href="#charge-penetration" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>Point multipoles miss the attraction between overlapping electron clouds.
+With charge penetration, the charge of atom <span class="math notranslate nohighlight">\(i\)</span> is split into a core charge
+<span class="math notranslate nohighlight">\(Z_i\)</span>, a point charge, and a valence part <span class="math notranslate nohighlight">\(q_i - Z_i\)</span> which, together with
+the dipole and quadrupole, is smeared with an exponent <span class="math notranslate nohighlight">\(\alpha_i\)</span>
+<span class="bibtex-citation" id="id2">[<a class="reference internal" href="#id27" title="Joshua A. Rackers, Qiantao Wang, Chengwen Liu, Jean-Philip Piquemal, Pengyu Ren, and Jay W. Ponder. An optimized charge penetration model for use with the AMOEBA force field. Physical Chemistry Chemical Physics, 19:276–291, 2017. doi:10.1039/C6CP06017J.">Rackers <em>et al.</em>, 2017</a>]</span>. Writing <span class="math notranslate nohighlight">\(\hat{V}_i\)</span> for the multipole operator
+<a class="reference internal" href="electrostatics.html#equation-mpole-operator">Eq. (21)</a> with <span class="math notranslate nohighlight">\(q_i - Z_i\)</span> in place of <span class="math notranslate nohighlight">\(q_i\)</span>, the pair energy of
+<a class="reference internal" href="electrostatics.html#equation-ele-energy">Eq. (20)</a> becomes</p>
+<div class="math notranslate nohighlight" id="equation-chgpen-energy">
+<span class="eqno">(33)<a class="headerlink" href="#equation-chgpen-energy" title="Link to this equation">#</a></span>\[
+E_{ij} = f s_{ij} \left[\frac{Z_i Z_j}{r}
++ Z_i\, \hat{V}_j \frac{\lambda_j(r)}{r}
++ Z_j\, \hat{V}_i \frac{\lambda_i(r)}{r}
++ \hat{V}_i \hat{V}_j \frac{\lambda_{ij}(r)}{r}\right]
+\]</div>
+<p>where the core-valence damping <span class="math notranslate nohighlight">\(\lambda_i\)</span> and the valence-valence damping
+<span class="math notranslate nohighlight">\(\lambda_{ij}\)</span> go to 1 at long range. The derivatives taken by <span class="math notranslate nohighlight">\(\hat{V}\)</span>
+use, for each power <span class="math notranslate nohighlight">\(r^{-n}\)</span>, a damping factor of the same order. At the
+level of charges, with <span class="math notranslate nohighlight">\(x = \alpha_i r\)</span>, the two models of Slipchenko and
+Gordon <span class="bibtex-citation" id="id3">[<a class="reference internal" href="#id26" title="Lyudmila V. Slipchenko and Mark S. Gordon. Electrostatic energy in the effective fragment potential method: theory and application to benzene dimer. Journal of Computational Chemistry, 28:276–291, 2007. doi:10.1002/jcc.20520.">Slipchenko and Gordon, 2007</a>]</span> are:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">GORDON1</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">GORDON2</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\lambda_i\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1 - \left(1 + \tfrac{x}{2}\right) e^{-x}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1 - e^{-x}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\lambda_{ij}\)</span>, <span class="math notranslate nohighlight">\(\alpha_i = \alpha_j\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1 - \left(1 + \tfrac{11x}{16} + \tfrac{3x^2}{16} + \tfrac{x^3}{48}\right) e^{-x}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1 - \left(1 + \tfrac{x}{2}\right) e^{-x}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\lambda_{ij}\)</span>, <span class="math notranslate nohighlight">\(\alpha_i \ne \alpha_j\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1 - t_i^2 \left(1 + 2t_j + \tfrac{\alpha_i r}{2}\right) e^{-\alpha_i r} - t_j^2 \left(1 + 2t_i + \tfrac{\alpha_j r}{2}\right) e^{-\alpha_j r}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1 - t_i\, e^{-\alpha_i r} - t_j\, e^{-\alpha_j r}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>with <span class="math notranslate nohighlight">\(t_i = \alpha_j^2/(\alpha_j^2 - \alpha_i^2)\)</span> and
+<span class="math notranslate nohighlight">\(t_j = \alpha_i^2/(\alpha_i^2 - \alpha_j^2)\)</span>. Only the real space part of the
+Ewald sum is modified: the damping vanishes at long range.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-chgpen">
+<span class="sig-name descname"><span class="pre">CHGPEN</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-chgpen" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: atom class, core charge, damping exponent  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>e, Å⁻¹</p>
+<p>Core charge <span class="math notranslate nohighlight">\(Z_i\)</span> (its absolute value is used) and exponent <span class="math notranslate nohighlight">\(\alpha_i\)</span> of an
+atom class; a negative index gives the values of a single atom.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-penetration">
+<span class="sig-name descname"><span class="pre">PENETRATION</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-penetration" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>GORDON1 or GORDON2  ·  <strong>Default: </strong>GORDON1</p>
+<p>Damping functions of the charge penetration.</p>
+</dd></dl>
+
+<div class="thpciting tip admonition">
+<p class="admonition-title">Citing</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id4">[<a class="reference internal" href="#id27" title="Joshua A. Rackers, Qiantao Wang, Chengwen Liu, Jean-Philip Piquemal, Pengyu Ren, and Jay W. Ponder. An optimized charge penetration model for use with the AMOEBA force field. Physical Chemistry Chemical Physics, 19:276–291, 2017. doi:10.1039/C6CP06017J.">Rackers <em>et al.</em>, 2017</a>, <a class="reference internal" href="#id26" title="Lyudmila V. Slipchenko and Mark S. Gordon. Electrostatic energy in the effective fragment potential method: theory and application to benzene dimer. Journal of Computational Chemistry, 28:276–291, 2007. doi:10.1002/jcc.20520.">Slipchenko and Gordon, 2007</a>]</span>.</p>
+</div>
+</section>
+<section id="polarization-with-charge-penetration">
+<h2>Polarization with charge penetration<a class="headerlink" href="#polarization-with-charge-penetration" title="Link to this heading">#</a></h2>
+<p>As soon as one atom has charge penetration parameters, the ordinary Thole
+values have no effect: the induced dipoles are damped by the smeared
+densities instead of the Thole function, unless the <a class="reference internal" href="polarization.html#kw-polarize" title="kw-polarize"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">POLARIZE</span></code></a> lines give
+a second (direct field) Thole value <span class="math notranslate nohighlight">\(a^d\)</span>, which keeps the Thole damping:</p>
+<ul>
+<li><p><strong>Without a second Thole value</strong> (HIPPO), the permanent field uses the core-valence
+damping <span class="math notranslate nohighlight">\(\lambda_i\)</span> and the mutual interactions the valence-valence
+damping <span class="math notranslate nohighlight">\(\lambda_{ij}\)</span> (at the orders of the field and of its gradient).
+The mutual interactions are then scaled by bonds, with the factors
+<a class="reference internal" href="#kw-induce-12-scale" title="kw-induce-12-scale"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">INDUCE-12-SCALE</span></code></a> to <a class="reference internal" href="#kw-induce-15-scale" title="kw-induce-15-scale"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">INDUCE-15-SCALE</span></code></a>, instead of
+<a class="reference internal" href="polarization.html#kw-mutual-11-scale" title="kw-mutual-11-scale"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">MUTUAL-11-SCALE</span></code></a> to <a class="reference internal" href="polarization.html#kw-mutual-14-scale" title="kw-mutual-14-scale"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">MUTUAL-14-SCALE</span></code></a>.</p></li>
+<li><p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span> <strong>With a second Thole value</strong> <span class="math notranslate nohighlight">\(a^d\)</span> on the <a class="reference internal" href="polarization.html#kw-polarize" title="kw-polarize"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">POLARIZE</span></code></a> lines (AMOEBA+),
+the permanent field is damped with
+<span class="math notranslate nohighlight">\(v = a^d_{ij}\,\bigl(r/(\alpha_i\alpha_j)^{1/6}\bigr)^{3/2}\)</span>:</p>
+<div class="math notranslate nohighlight" id="equation-polar-tholed">
+<span class="eqno">(34)<a class="headerlink" href="#equation-polar-tholed" title="Link to this equation">#</a></span>\[
+  \lambda_3 = 1 - e^{-v}, \qquad
+  \lambda_5 = 1 - \left(1 + \tfrac{v}{2}\right) e^{-v}, \qquad
+  \lambda_7 = 1 - \left(1 + 0.65\,v + 0.15\,v^2\right) e^{-v}
+  \]</div>
+<p>and the mutual interactions keep the Thole damping <a class="reference internal" href="polarization.html#equation-polar-thole">Eq. (32)</a>. The
+pair value <span class="math notranslate nohighlight">\(a^d_{ij}\)</span> combines like <span class="math notranslate nohighlight">\(a_{ij}\)</span>, and in the CPU code a
+<a class="reference internal" href="polarization.html#kw-polpair" title="kw-polpair"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">POLPAIR</span></code></a> line can give it as its last value (a line without it sets
+<span class="math notranslate nohighlight">\(a^d_{ij} = 0\)</span>, no damping of the direct field for that pair).</p>
+</li>
+</ul>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-induce-12-scale">
+<span class="sig-name descname"><span class="pre">INDUCE-12-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-induce-12-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Scale factor of the mutual interactions of 1-2 pairs with charge penetration
+damping.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-induce-13-scale">
+<span class="sig-name descname"><span class="pre">INDUCE-13-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-induce-13-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Same for 1-3 pairs.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-induce-14-scale">
+<span class="sig-name descname"><span class="pre">INDUCE-14-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-induce-14-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Same for 1-4 pairs.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-induce-15-scale">
+<span class="sig-name descname"><span class="pre">INDUCE-15-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-induce-15-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
+<p>Same for 1-5 pairs.</p>
+</dd></dl>
+
+<div class="thpciting tip admonition">
+<p class="admonition-title">Citing</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id5">[<a class="reference internal" href="#id28" title="Chengwen Liu, Jean-Philip Piquemal, and Pengyu Ren. AMOEBA+ classical potential for modeling molecular interactions. Journal of Chemical Theory and Computation, 15:4122–4139, 2019. doi:10.1021/acs.jctc.9b00261.">Liu <em>et al.</em>, 2019</a>]</span>.</p>
+</div>
+</section>
+<section id="charge-transfer">
+<h2>Charge transfer<a class="headerlink" href="#charge-transfer" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>Charge transfer between neighbouring molecules is modelled by a short-range
+attraction, summed over the pairs within its cutoff:</p>
+<div class="math notranslate nohighlight" id="equation-chgtrn">
+<span class="eqno">(35)<a class="headerlink" href="#equation-chgtrn" title="Link to this equation">#</a></span>\[
+E_{\mathrm{ct}} = -f \sum_{i&lt;j} s_{ij}\, S(r_{ij})
+\left(C_i\, e^{-\eta_j r_{ij}} + C_j\, e^{-\eta_i r_{ij}}\right)
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(C_i\)</span> and <span class="math notranslate nohighlight">\(\eta_i\)</span> are the magnitude and damping exponent of atom <span class="math notranslate nohighlight">\(i\)</span>,
+<span class="math notranslate nohighlight">\(s_{ij}\)</span> the scale factors of the multipoles (<a class="reference internal" href="electrostatics.html#kw-mpole-12-scale" title="kw-mpole-12-scale"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">MPOLE-12-SCALE</span></code></a>, …) and
+<span class="math notranslate nohighlight">\(S\)</span> the switching function <a class="reference internal" href="notation.html#equation-switch-taper">Eq. (1)</a>. With
+<code class="docutils literal notranslate"><span class="pre">CHARGETRANSFER</span> <span class="pre">COMBINED</span></code>, the pair term is instead
+<span class="math notranslate nohighlight">\(\sqrt{|C_i C_j|}\; e^{-(\eta_i + \eta_j)\, r_{ij}/2}\)</span>. A zero exponent is
+replaced by 1000 Å⁻¹, as in Tinker 8, which switches the atom off.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-chgtrn">
+<span class="sig-name descname"><span class="pre">CHGTRN</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-chgtrn" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: atom class, magnitude, damping exponent  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>Å⁻¹ (exponent)</p>
+<p>Magnitude <span class="math notranslate nohighlight">\(C_i\)</span> and exponent <span class="math notranslate nohighlight">\(\eta_i\)</span> of an atom class; a negative index
+gives the values of a single atom.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-chgtrnterm">
+<span class="sig-name descname"><span class="pre">CHGTRNTERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-chgtrnterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>none, NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Without a value, turns the charge transfer term on. <code class="docutils literal notranslate"><span class="pre">NONE</span></code> turns it off,
+<code class="docutils literal notranslate"><span class="pre">ONLY</span></code> turns off every other term.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-chargetransfer">
+<span class="sig-name descname"><span class="pre">CHARGETRANSFER</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-chargetransfer" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>SEPARATE or COMBINED  ·  <strong>Default: </strong>SEPARATE</p>
+<p>Form of the pair term of <a class="reference internal" href="#equation-chgtrn">Eq. (35)</a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-chgtrn-cutoff">
+<span class="sig-name descname"><span class="pre">CHGTRN-CUTOFF</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-chgtrn-cutoff" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>6.0  ·  <strong>Units: </strong>Å</p>
+<p>Cutoff of the charge transfer term.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-chgtrn-taper">
+<span class="sig-name descname"><span class="pre">CHGTRN-TAPER</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-chgtrn-taper" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.90</p>
+<p>Start of the switching window: a fraction of <a class="reference internal" href="#kw-chgtrn-cutoff" title="kw-chgtrn-cutoff"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">CHGTRN-CUTOFF</span></code></a> if below 1,
+a distance in Å otherwise.</p>
+</dd></dl>
+
+<div class="thpciting tip admonition">
+<p class="admonition-title">Citing</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id6">[<a class="reference internal" href="#id28" title="Chengwen Liu, Jean-Philip Piquemal, and Pengyu Ren. AMOEBA+ classical potential for modeling molecular interactions. Journal of Chemical Theory and Computation, 15:4122–4139, 2019. doi:10.1021/acs.jctc.9b00261.">Liu <em>et al.</em>, 2019</a>]</span>.</p>
+</div>
+</section>
+<section id="charge-flux">
+<h2>Charge flux<a class="headerlink" href="#charge-flux" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>The atomic charges (the monopoles of the multipoles) change with the bond
+lengths and angles <span class="bibtex-citation" id="id7">[<a class="reference internal" href="#id29" title="Chengwen Liu, Jean-Philip Piquemal, and Pengyu Ren. Implementation of geometry-dependent charge flux into the polarizable AMOEBA+ potential. The Journal of Physical Chemistry Letters, 11:419–426, 2020. doi:10.1021/acs.jpclett.9b03489.">Liu <em>et al.</em>, 2020</a>]</span>, while the total charge is conserved.
+For a bond A-B with ideal length <span class="math notranslate nohighlight">\(r_0\)</span>,</p>
+<div class="math notranslate nohighlight" id="equation-chgflx-bond">
+<span class="eqno">(36)<a class="headerlink" href="#equation-chgflx-bond" title="Link to this equation">#</a></span>\[
+\Delta q_A = -j_b\, (r_{AB} - r_0), \qquad \Delta q_B = +j_b\, (r_{AB} - r_0)
+\]</div>
+<p>and for an angle A-B-C with ideal angle <span class="math notranslate nohighlight">\(\theta_0\)</span> (in radians) and the
+ideal lengths of its bonds,</p>
+<div class="math notranslate nohighlight" id="equation-chgflx-angle">
+<span class="eqno">(37)<a class="headerlink" href="#equation-chgflx-angle" title="Link to this equation">#</a></span>\[
+\Delta q_A = j_{\theta,1}\, \Delta\theta + j_{b,1}\, \Delta r_{CB}, \qquad
+\Delta q_C = j_{\theta,2}\, \Delta\theta + j_{b,2}\, \Delta r_{AB}, \qquad
+\Delta q_B = -\Delta q_A - \Delta q_C
+\]</div>
+<p>The ideal values are those of the <a class="reference internal" href="bonded.html#kw-bond" title="kw-bond"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">BOND</span></code></a> and <a class="reference internal" href="bonded.html#kw-angle" title="kw-angle"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ANGLE</span></code></a> parameters. The
+modified charges enter the multipole and polarization energies, and the
+forces include the derivatives of the charges. Charge flux cannot be combined
+with processes dedicated to the reciprocal space (<a class="reference internal" href="../getting-started/running.html#kw-pme-procs" title="kw-pme-procs"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">PME-PROCS</span></code></a>): the run
+stops.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-bndcflux">
+<span class="sig-name descname"><span class="pre">BNDCFLUX</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-bndcflux" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: class, class, flux  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>e/Å</p>
+<p>Bond charge flux <span class="math notranslate nohighlight">\(j_b\)</span> of <a class="reference internal" href="#equation-chgflx-bond">Eq. (36)</a>; its sign follows the order of
+the classes on the line.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-angcflux">
+<span class="sig-name descname"><span class="pre">ANGCFLUX</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-angcflux" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>parameter line: three classes, then j_θ1, j_θ2, j_b1, j_b2  ·  <strong>Default: </strong>none  ·  <strong>Units: </strong>e/rad, e/Å</p>
+<p>Angle charge fluxes of <a class="reference internal" href="#equation-chgflx-angle">Eq. (37)</a>.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-chgflxterm">
+<span class="sig-name descname"><span class="pre">CHGFLXTERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-chgflxterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>none, NONE or ONLY  ·  <strong>Default: </strong>on</p>
+<p>Without a value, turns the charge flux on. <code class="docutils literal notranslate"><span class="pre">NONE</span></code> turns it off, <code class="docutils literal notranslate"><span class="pre">ONLY</span></code>
+turns off every other term.</p>
+</dd></dl>
+
+<div class="thpciting tip admonition">
+<p class="admonition-title">Citing</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id8">[<a class="reference internal" href="#id29" title="Chengwen Liu, Jean-Philip Piquemal, and Pengyu Ren. Implementation of geometry-dependent charge flux into the polarizable AMOEBA+ potential. The Journal of Physical Chemistry Letters, 11:419–426, 2020. doi:10.1021/acs.jpclett.9b03489.">Liu <em>et al.</em>, 2020</a>]</span>.</p>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Implementation</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">CPU: <code class="docutils literal notranslate"><span class="pre">kmpole.f90</span></code> (CHGPEN), <code class="docutils literal notranslate"><span class="pre">damping.f90</span></code> (<code class="docutils literal notranslate"><span class="pre">damppole</span></code>, <code class="docutils literal notranslate"><span class="pre">dampdir</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dampmut</span></code>, <code class="docutils literal notranslate"><span class="pre">damptholed</span></code>), <code class="docutils literal notranslate"><span class="pre">empole.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">polfield.f90</span></code> (penetration in
+the energy and fields), <code class="docutils literal notranslate"><span class="pre">polstuff.f90</span></code> (mutual damping and <code class="docutils literal notranslate"><span class="pre">INDUCE</span></code>
+scaling), <code class="docutils literal notranslate"><span class="pre">kchgtrn.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">echgtrn.f90</span></code> (charge transfer),
+<code class="docutils literal notranslate"><span class="pre">kchgflx.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">alterchg.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">dcflux.f90</span></code> (charge flux and its
+gradient).</p></li>
+<li><p class="sd-card-text">GPU: <code class="docutils literal notranslate"><span class="pre">MOD_kcpen.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">damping.inc.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">empole_cpencu.tpl.f90</span></code>,
+<code class="docutils literal notranslate"><span class="pre">epolar_cpencu.tpl.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">efld0_cpen.cu.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">tmatxb_pme_cpen.cu.f90</span></code>
+(penetration); <code class="docutils literal notranslate"><span class="pre">echgtrn1.gpu.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">echgtrncu.tpl.f90</span></code> (charge
+transfer); <code class="docutils literal notranslate"><span class="pre">alterchg.gpu.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">dcflux.gpu.f90</span></code> (charge flux).</p></li>
+</ul>
+</div>
+</details><p class="rubric">References</p>
+<div class="docutils container" id="id9">
+<div role="list" class="citation-list">
+<div class="citation" id="id28" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>LPR19<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id5">2</a>,<a role="doc-backlink" href="#id6">3</a>)</span>
+<p>Chengwen Liu, Jean-Philip Piquemal, and Pengyu Ren. AMOEBA+ classical potential for modeling molecular interactions. <em>Journal of Chemical Theory and Computation</em>, 15:4122–4139, 2019. <a class="reference external" href="https://doi.org/10.1021/acs.jctc.9b00261">doi:10.1021/acs.jctc.9b00261</a>.</p>
+</div>
+<div class="citation" id="id29" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>LPR20<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id7">1</a>,<a role="doc-backlink" href="#id8">2</a>)</span>
+<p>Chengwen Liu, Jean-Philip Piquemal, and Pengyu Ren. Implementation of geometry-dependent charge flux into the polarizable AMOEBA+ potential. <em>The Journal of Physical Chemistry Letters</em>, 11:419–426, 2020. <a class="reference external" href="https://doi.org/10.1021/acs.jpclett.9b03489">doi:10.1021/acs.jpclett.9b03489</a>.</p>
+</div>
+<div class="citation" id="id27" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>RWL+17<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id4">2</a>)</span>
+<p>Joshua A. Rackers, Qiantao Wang, Chengwen Liu, Jean-Philip Piquemal, Pengyu Ren, and Jay W. Ponder. An optimized charge penetration model for use with the AMOEBA force field. <em>Physical Chemistry Chemical Physics</em>, 19:276–291, 2017. <a class="reference external" href="https://doi.org/10.1039/C6CP06017J">doi:10.1039/C6CP06017J</a>.</p>
+</div>
+<div class="citation" id="id26" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>SG07<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id4">2</a>)</span>
+<p>Lyudmila V. Slipchenko and Mark S. Gordon. Electrostatic energy in the effective fragment potential method: theory and application to benzene dimer. <em>Journal of Computational Chemistry</em>, 28:276–291, 2007. <a class="reference external" href="https://doi.org/10.1002/jcc.20520">doi:10.1002/jcc.20520</a>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="polarization.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Polarization</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="hippo.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Repulsion and dispersion (HIPPO)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#charge-penetration">Charge penetration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polarization-with-charge-penetration">Polarization with charge penetration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#charge-transfer">Charge transfer</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#charge-flux">Charge flux</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/potential/amoebaplus.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Sorbonne Université, Washington University in Saint Louis, University of Texas at Austin.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Thermostats and barostats &#8212; Tinker-HP v1.3.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/tinkerhp.css?v=1b45be8c" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../_static/documentation_options.js?v=e49d06fc"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"tex": {"macros": {"kw": ["\\style{font-size:80%}{\\texttt{#1}}", 1]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'methods/ensembles';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Constraints and restraints" href="constraints.html" />
+    <link rel="prev" title="Integrators and multiple time steps" href="integrators.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="v1.3.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Tinker-HP v1.3.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../potential/index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../potential/index.html">
+    Potential energy
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Methods
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="integrators.html">Integrators and multiple time steps</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Thermostats and barostats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constraints.html">Constraints and restraints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="free-energy.html">Alchemical free energies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sampling.html">Enhanced sampling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quantum.html">Nuclear quantum effects (Quantum-HP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qmmm.html">QM/MM</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Methods</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Thermostats and barostats</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="thermostats-and-barostats">
+<h1>Thermostats and barostats<a class="headerlink" href="#thermostats-and-barostats" title="Link to this heading">#</a></h1>
+<p>The ensemble is chosen on the command line of <code class="docutils literal notranslate"><span class="pre">dynamic</span></code> (NVE, NVT or NPT,
+<a class="reference internal" href="../getting-started/programs.html"><span class="doc">Programs</span></a>), the methods that control the
+temperature and the pressure in the key file. Each run checks that its
+integrator, thermostat and barostat work together and stops otherwise,
+instead of sampling another ensemble silently.</p>
+<section id="thermostats">
+<h2>Thermostats<a class="headerlink" href="#thermostats" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>The Langevin integrators (<code class="docutils literal notranslate"><span class="pre">BAOAB</span></code>, <code class="docutils literal notranslate"><span class="pre">BAOABRESPA</span></code>, <code class="docutils literal notranslate"><span class="pre">BAOABRESPA1</span></code>) are their own
+thermostat, set by <a class="reference internal" href="#kw-friction" title="kw-friction"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">FRICTION</span></code></a>, and require the NVT or NPT ensemble. With
+them, <a class="reference internal" href="#kw-thermostat" title="kw-thermostat"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">THERMOSTAT</span></code></a> only selects the quantum thermal baths (<code class="docutils literal notranslate"><span class="pre">QTB</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ADQTB</span></code>, which need these integrators) or, on the GPU, the Nosé-Hoover-Langevin
+variants <code class="docutils literal notranslate"><span class="pre">NOSE_LGV</span></code> and <code class="docutils literal notranslate"><span class="pre">NOSE_MLGV</span></code> (below); any other value gives Langevin
+dynamics with <a class="reference internal" href="#kw-friction" title="kw-friction"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">FRICTION</span></code></a>. The other integrators use <a class="reference internal" href="#kw-thermostat" title="kw-thermostat"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">THERMOSTAT</span></code></a>:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">BUSSI</span></code> (default): stochastic velocity rescaling <span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id36" title="Giovanni Bussi, Davide Donadio, and Michele Parrinello. Canonical sampling through velocity rescaling. The Journal of Chemical Physics, 126:014101, 2007. doi:10.1063/1.2408420.">Bussi <em>et al.</em>, 2007</a>]</span>. At
+each step the kinetic energy <span class="math notranslate nohighlight">\(K\)</span> is rescaled to a value drawn so that it
+relaxes to its target <span class="math notranslate nohighlight">\(\bar{K} = \tfrac12 N_f k_B T_0\)</span> with the time
+constant <span class="math notranslate nohighlight">\(\tau_T\)</span> while sampling the canonical distribution:</p>
+<div class="math notranslate nohighlight" id="equation-bussi">
+<span class="eqno">(49)<a class="headerlink" href="#equation-bussi" title="Link to this equation">#</a></span>\[
+  \mathrm{d}K = (\bar{K} - K)\,\frac{\mathrm{d}t}{\tau_T}
+  + 2 \sqrt{\frac{K \bar{K}}{N_f}}\, \frac{\mathrm{d}W}{\sqrt{\tau_T}}
+  \]</div>
+<p>with <span class="math notranslate nohighlight">\(N_f\)</span> the number of degrees of freedom and <span class="math notranslate nohighlight">\(W\)</span> a Wiener process.
+<span class="math notranslate nohighlight">\(N_f\)</span> is <span class="math notranslate nohighlight">\(3N\)</span> minus the constraints, minus the 3 degrees of freedom of the
+centre of mass (6 without periodic boundaries) when its motion is removed
+(<a class="reference internal" href="integrators.html#kw-remove-inertia" title="kw-remove-inertia"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">REMOVE-INERTIA</span></code></a>, which is ignored with the Andersen thermostat, the
+quantum thermal baths, inactive atoms and, on the GPU, steered MD, aMD and
+the Langevin integrators: with the latter the GPU keeps <span class="math notranslate nohighlight">\(3N\)</span> while the CPU removes the motion of
+the centre of mass and subtracts 3 or 6). Both codes also subtract them
+when the thermostat keeps the total momentum (Bussi, Berendsen), since the
+motion of the centre of mass is then not thermalized.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BERENDSEN</span></code>: weak coupling <span class="bibtex-citation" id="id2">[<a class="reference internal" href="#id37" title="H. J. C. Berendsen, J. P. M. Postma, W. F. van Gunsteren, A. DiNola, and J. R. Haak. Molecular dynamics with coupling to an external bath. The Journal of Chemical Physics, 81:3684–3690, 1984. doi:10.1063/1.448118.">Berendsen <em>et al.</em>, 1984</a>]</span>, the velocities scaled
+by <span class="math notranslate nohighlight">\(\lambda = \sqrt{1 + (\Delta t/\tau_T)(T_0/T - 1)}\)</span>. It does not
+sample the canonical ensemble.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ANDERSEN</span></code> <span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge thpno">GPU</span> </span>: stochastic collisions <span class="bibtex-citation" id="id3">[<a class="reference internal" href="#id38" title="Hans C. Andersen. Molecular dynamics simulations at constant pressure and/or temperature. The Journal of Chemical Physics, 72:2384–2393, 1980. doi:10.1063/1.439486.">Andersen, 1980</a>]</span>, the velocities
+being redrawn from the Maxwell-Boltzmann distribution: at each step, the
+velocity of each atom is redrawn with probability
+<span class="math notranslate nohighlight">\(p = 1000\, \Delta t\, \nu / N^{2/3}\)</span>, with <span class="math notranslate nohighlight">\(\Delta t\)</span> in ps, <span class="math notranslate nohighlight">\(\nu\)</span> =
+<a class="reference internal" href="#kw-collision" title="kw-collision"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">COLLISION</span></code></a> and <span class="math notranslate nohighlight">\(N\)</span> the number of active atoms (of molecules, below).
+It replaces <code class="docutils literal notranslate"><span class="pre">BEEMAN</span></code> by <code class="docutils literal notranslate"><span class="pre">VERLET</span></code>, and cannot be combined
+with constraints. With molecular Monte Carlo volume moves
+(<a class="reference internal" href="#kw-volume-scale" title="kw-volume-scale"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">VOLUME-SCALE</span></code></a>), the collisions redraw the velocities of whole
+molecules.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NONE</span></code>: no thermostat.</p></li>
+</ul>
+<p>The quantum thermostats <code class="docutils literal notranslate"><span class="pre">QTB</span></code> and <code class="docutils literal notranslate"><span class="pre">ADQTB</span></code> are described with Quantum-HP.</p>
+<p>On the GPU, the noise of the Langevin integrators and the initial velocities
+are drawn for all the atoms from a random stream shared by the processes, so
+that with a given <a class="reference internal" href="#kw-randomseed" title="kw-randomseed"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">RANDOMSEED</span></code></a> they do not depend on the number of
+processes.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-randomseed">
+<span class="sig-name descname"><span class="pre">RANDOMSEED</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-randomseed" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>from the clock</p>
+<p>Seed of the random numbers of the run (initial velocities, stochastic
+thermostats and Langevin noise, Monte Carlo moves). Values below 1 are taken
+as 1, and each MPI process adds its rank so that the processes draw
+different numbers. Without it, the seed is computed from the date and time to
+the second, so two runs started in the same second get the same numbers; each
+process then adds its rank (CPU) or 11 times its rank (GPU). On the GPU, the
+same per-process seed also seeds the cuRAND generator of the device, and the
+stream shared by the processes starts from the value given (or from the clock
+seed of process 0), without the rank.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-thermostat">
+<span class="sig-name descname"><span class="pre">THERMOSTAT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-thermostat" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>BUSSI, BERENDSEN, ANDERSEN, NONE, QTB, ADQTB, NOSE_LGV or NOSE_MLGV  ·  <strong>Default: </strong>BUSSI</p>
+<p>Thermostat of the non-Langevin integrators. With the Langevin integrators,
+only <code class="docutils literal notranslate"><span class="pre">QTB</span></code>, <code class="docutils literal notranslate"><span class="pre">ADQTB</span></code> and, on the GPU, <code class="docutils literal notranslate"><span class="pre">NOSE_LGV</span></code> and <code class="docutils literal notranslate"><span class="pre">NOSE_MLGV</span></code> have an
+effect. The keyword without a name stops the run, and so does, in an NVT or
+NPT run with a non-Langevin integrator, a name it cannot apply.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tau-temperature">
+<span class="sig-name descname"><span class="pre">TAU-TEMPERATURE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tau-temperature" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.2  ·  <strong>Units: </strong>ps</p>
+<p>Coupling time <span class="math notranslate nohighlight">\(\tau_T\)</span> of the Bussi and Berendsen thermostats.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-collision">
+<span class="sig-name descname"><span class="pre">COLLISION</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-collision" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>0.1  ·  <strong>Units: </strong>fs⁻¹ (see text)</p>
+<p>Collision frequency <span class="math notranslate nohighlight">\(\nu\)</span> of the Andersen thermostat, scaled by <span class="math notranslate nohighlight">\(N^{-2/3}\)</span>
+to give the probability of a collision per atom (or molecule) and step.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-friction">
+<span class="sig-name descname"><span class="pre">FRICTION</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-friction" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0  ·  <strong>Units: </strong>ps⁻¹</p>
+<p>Friction <span class="math notranslate nohighlight">\(\gamma\)</span> of the Langevin integrators, <a class="reference internal" href="integrators.html#equation-baoab-o">Eq. (47)</a>.</p>
+</dd></dl>
+
+<section id="nose-hoover-langevin-thermostats">
+<h3>Nosé-Hoover-Langevin thermostats<a class="headerlink" href="#nose-hoover-langevin-thermostats" title="Link to this heading">#</a></h3>
+<p><span class="thpbadges"><span class="thpbadge thpno">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p>On the GPU, <code class="docutils literal notranslate"><span class="pre">NOSE_LGV</span></code> and <code class="docutils literal notranslate"><span class="pre">NOSE_MLGV</span></code> replace the Langevin step (O) of the
+BAOAB integrators by a Nosé-Hoover thermostat whose variable is itself
+coupled to a Langevin bath. With <code class="docutils literal notranslate"><span class="pre">NOSE_LGV</span></code>, one global variable <span class="math notranslate nohighlight">\(\xi\)</span> (in
+ps⁻¹) scales all the velocities by <span class="math notranslate nohighlight">\(e^{-\xi \Delta t/2}\)</span> before and after
+its own O step, and is driven by the kinetic energy:</p>
+<div class="math notranslate nohighlight" id="equation-nose-lgv">
+<span class="eqno">(50)<a class="headerlink" href="#equation-nose-lgv" title="Link to this equation">#</a></span>\[
+\dot{\xi} = \frac{1}{Q}\Bigl(\sum_i m_i v_i^2 - 3 N k_B T\Bigr)
+- \gamma\, \xi + \sqrt{\frac{2 \gamma k_B T}{Q}}\, \eta(t)
+\]</div>
+<p>with <span class="math notranslate nohighlight">\(Q\)</span> = <a class="reference internal" href="#kw-mass_nose_lgv" title="kw-mass_nose_lgv"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">MASS_NOSE_LGV</span></code></a>, <span class="math notranslate nohighlight">\(\gamma\)</span> = <a class="reference internal" href="#kw-friction" title="kw-friction"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">FRICTION</span></code></a> and <span class="math notranslate nohighlight">\(\eta\)</span> a white
+noise. <code class="docutils literal notranslate"><span class="pre">NOSE_MLGV</span></code> (massive) uses one such variable per degree of freedom,
+driven by <span class="math notranslate nohighlight">\(m_i v_{i\alpha}^2 - k_B T\)</span>.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-mass_nose_lgv">
+<span class="sig-name descname"><span class="pre">MASS_NOSE_LGV</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-mass_nose_lgv" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>20.0  ·  <strong>Units: </strong>amu Å²</p>
+<p>Mass <span class="math notranslate nohighlight">\(Q\)</span> of the variables of the Nosé-Hoover-Langevin thermostats,
+<a class="reference internal" href="#equation-nose-lgv">Eq. (50)</a>.</p>
+</dd></dl>
+
+</section>
+</section>
+<section id="barostats">
+<h2>Barostats<a class="headerlink" href="#barostats" title="Link to this heading">#</a></h2>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p><a class="reference internal" href="#kw-barostat" title="kw-barostat"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">BAROSTAT</span></code></a> chooses the method that keeps the pressure at its target
+<span class="math notranslate nohighlight">\(P_0\)</span> in the NPT ensemble:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">BERENDSEN</span></code>: weak coupling <span class="bibtex-citation" id="id4">[<a class="reference internal" href="#id37" title="H. J. C. Berendsen, J. P. M. Postma, W. F. van Gunsteren, A. DiNola, and J. R. Haak. Molecular dynamics with coupling to an external bath. The Journal of Chemical Physics, 81:3684–3690, 1984. doi:10.1063/1.448118.">Berendsen <em>et al.</em>, 1984</a>]</span>. The
+coordinates and the cell are scaled at each step by
+<span class="math notranslate nohighlight">\(\mu = \bigl[1 + (\kappa \Delta t / \tau_P)(P - P_0)\bigr]^{1/3}\)</span>, with
+<span class="math notranslate nohighlight">\(\kappa\)</span> the compressibility (<a class="reference internal" href="#kw-compress" title="kw-compress"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">COMPRESS</span></code></a>). It does not sample the
+isothermal-isobaric ensemble.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BUSSI</span></code> (default): stochastic cell rescaling <span class="bibtex-citation" id="id5">[<a class="reference internal" href="#id39" title="Mattia Bernetti and Giovanni Bussi. Pressure control using stochastic cell rescaling. The Journal of Chemical Physics, 153:114107, 2020. doi:10.1063/5.0020514.">Bernetti and Bussi, 2020</a>]</span>
+<span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span>, the Berendsen update plus a noise with which it
+samples the isothermal-isobaric ensemble, the velocities being scaled by
+the inverse of the cell deformation (<span class="bibtex-citation" id="id6">Del Tatto <em>et al.</em> [<a class="reference internal" href="#id59" title="Vittorio Del Tatto, Paolo Raiteri, Mattia Bernetti, and Giovanni Bussi. Molecular dynamics of solids at constant pressure and stress using anisotropic stochastic cell rescaling. Applied Sciences, 12(3):1139, 2022. doi:10.3390/app12031139.">2022</a>]</span> for the
+anisotropic cell).
+<a class="reference internal" href="#kw-compress" title="kw-compress"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">COMPRESS</span></code></a> only sets its relaxation time, not the volume fluctuations.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MONTECARLO</span></code>: at each step, with probability 1/<a class="reference internal" href="#kw-volume-trial" title="kw-volume-trial"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">VOLUME-TRIAL</span></code></a>, an
+isotropic volume change <span class="math notranslate nohighlight">\(V \to V'\)</span> uniform within <span class="math notranslate nohighlight">\(\pm\)</span> <a class="reference internal" href="#kw-volume-move" title="kw-volume-move"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">VOLUME-MOVE</span></code></a>
+is tried and accepted with probability</p>
+<div class="math notranslate nohighlight" id="equation-barostat-mc">
+<span class="eqno">(51)<a class="headerlink" href="#equation-barostat-mc" title="Link to this equation">#</a></span>\[
+  \min\Bigl\{1,\ \exp\bigl[-\beta(\Delta U + P_0\, \Delta V)
+  + N \ln(V'/V)\bigr]\Bigr\}
+  \]</div>
+<p>with <span class="math notranslate nohighlight">\(N\)</span> the number of active atoms (of molecules with <a class="reference internal" href="#kw-volume-scale" title="kw-volume-scale"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">VOLUME-SCALE</span></code></a>
+<code class="docutils literal notranslate"><span class="pre">MOLECULAR</span></code>); the <span class="math notranslate nohighlight">\(N \ln(V'/V)\)</span> term is the Jacobian of the scaled
+coordinates. The velocities are scaled by the inverse of the length
+scaling. By default the atoms are scaled individually, so it cannot be
+combined with
+constraints; with <a class="reference internal" href="#kw-volume-scale" title="kw-volume-scale"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">VOLUME-SCALE</span></code></a> <code class="docutils literal notranslate"><span class="pre">MOLECULAR</span></code>, the centres of mass of
+the molecules are scaled instead, which keeps the constraints.
+It is the barostat imposed by the TCG polarization solver, and it cannot be
+used with Colvars or PLUMED, whose bias the trial energy does not include.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LANGEVIN</span></code>: Langevin piston, an extended dynamics of the volume with a mass
+(<a class="reference internal" href="#kw-masspiston" title="kw-masspiston"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">MASSPISTON</span></code></a>) and a friction (<a class="reference internal" href="#kw-frictionpiston" title="kw-frictionpiston"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">FRICTIONPISTON</span></code></a>), only with the
+<code class="docutils literal notranslate"><span class="pre">BAOAB</span></code> and <code class="docutils literal notranslate"><span class="pre">BAOABRESPA</span></code> integrators. The initial piston velocities are
+drawn from their equilibrium distribution. Its state is saved in the
+restart file (in the same format by both codes), so that a restart with
+the same <a class="reference internal" href="#kw-pressure" title="kw-pressure"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">PRESSURE</span></code></a> mode continues the piston dynamics.</p></li>
+</ul>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-barostat">
+<span class="sig-name descname"><span class="pre">BAROSTAT</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-barostat" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>BERENDSEN, BUSSI, MONTECARLO, LANGEVIN or NONE  ·  <strong>Default: </strong>BUSSI</p>
+<p>Barostat of the NPT ensemble. Any other name stops an NPT run; the keyword
+without a name stops any run.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-tau-pressure">
+<span class="sig-name descname"><span class="pre">TAU-PRESSURE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-tau-pressure" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>2.0  ·  <strong>Units: </strong>ps</p>
+<p>Coupling time <span class="math notranslate nohighlight">\(\tau_P\)</span> of the Berendsen and Bussi barostats.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-compress">
+<span class="sig-name descname"><span class="pre">COMPRESS</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-compress" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>4.6e-5  ·  <strong>Units: </strong>atm⁻¹</p>
+<p>Isothermal compressibility <span class="math notranslate nohighlight">\(\kappa\)</span> (the default is that of water).</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-volume-trial">
+<span class="sig-name descname"><span class="pre">VOLUME-TRIAL</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-volume-trial" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>integer  ·  <strong>Default: </strong>20</p>
+<p>Average number of steps between two Monte Carlo volume moves.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-volume-move">
+<span class="sig-name descname"><span class="pre">VOLUME-MOVE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-volume-move" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>100.0  ·  <strong>Units: </strong>Å³</p>
+<p>Maximum volume change of a Monte Carlo move.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-volume-scale">
+<span class="sig-name descname"><span class="pre">VOLUME-SCALE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-volume-scale" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>ATOMIC or MOLECULAR  ·  <strong>Default: </strong>ATOMIC</p>
+<p>Scaling of a Monte Carlo volume move: the atoms individually, or the centres
+of mass of the molecules (the ideal gas term then counts the molecules).</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-masspiston">
+<span class="sig-name descname"><span class="pre">MASSPISTON</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-masspiston" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1e5  ·  <strong>Units: </strong>amu Å²</p>
+<p>Mass of the Langevin piston.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-frictionpiston">
+<span class="sig-name descname"><span class="pre">FRICTIONPISTON</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-frictionpiston" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>20.0  ·  <strong>Units: </strong>ps⁻¹</p>
+<p>Friction of the Langevin piston.</p>
+</dd></dl>
+
+<section id="anisotropic-cells">
+<h3>Anisotropic cells<a class="headerlink" href="#anisotropic-cells" title="Link to this heading">#</a></h3>
+<p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
+<p><a class="reference internal" href="#kw-pressure" title="kw-pressure"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">PRESSURE</span></code></a> chooses how the cell deforms with the Berendsen, Bussi and
+Langevin barostats (the Monte Carlo barostat is isotropic only):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ISOTROPIC</span></code> (default): one scaling of the cell, from the pressure;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SEMIISO</span></code>: one scaling of <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> together, driven by the average of
+the <span class="math notranslate nohighlight">\(xx\)</span> and <span class="math notranslate nohighlight">\(yy\)</span> stresses, and one of <span class="math notranslate nohighlight">\(z\)</span>, driven by the <span class="math notranslate nohighlight">\(zz\)</span> stress
+(membranes, interfaces normal to <span class="math notranslate nohighlight">\(z\)</span>);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ANISO</span></code>: the deformation follows the whole stress tensor: the three
+lengths, and the angles the cell type allows (none in an orthogonal cell,
+<span class="math notranslate nohighlight">\(\beta\)</span> in a monoclinic one, all three in a triclinic one).</p></li>
+</ul>
+<p>The cell keeps Tinker’s orientation (<span class="math notranslate nohighlight">\(a\)</span> along <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(b\)</span> in the <span class="math notranslate nohighlight">\(xy\)</span> plane).
+<code class="docutils literal notranslate"><span class="pre">SEMIISO</span></code> and <code class="docutils literal notranslate"><span class="pre">ANISO</span></code> stop the run in a truncated octahedron
+(<a class="reference internal" href="../getting-started/files.html#kw-octahedron" title="kw-octahedron"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">OCTAHEDRON</span></code></a>), whose lengths must stay equal.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-pressure">
+<span class="sig-name descname"><span class="pre">PRESSURE</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-pressure" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>ISOTROPIC, SEMIISO or ANISO  ·  <strong>Default: </strong>ISOTROPIC</p>
+<p>Deformation of the cell under pressure control. The older keywords
+<code class="docutils literal notranslate"><span class="pre">ANISO-PRESSURE</span></code> and <code class="docutils literal notranslate"><span class="pre">FREEZE-A-AXIS</span></code> (<code class="docutils literal notranslate"><span class="pre">B</span></code>, <code class="docutils literal notranslate"><span class="pre">C</span></code>) stop the run.</p>
+</dd></dl>
+
+</section>
+<section id="pressure-output">
+<h3>Pressure output<a class="headerlink" href="#pressure-output" title="Link to this heading">#</a></h3>
+<p>The pressure is computed from the virial of the forces. The CPU code always
+computes the virial and prints the pressure of a periodic system. The GPU
+code computes it only when the barostat needs it (Berendsen, Bussi and
+Langevin piston); otherwise, in NVE, NVT or with the Monte Carlo barostat, it
+neither computes nor prints the pressure unless <a class="reference internal" href="#kw-virialterm" title="kw-virialterm"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">VIRIALTERM</span></code></a> is given.</p>
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-virialterm">
+<span class="sig-name descname"><span class="pre">VIRIALTERM</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-virialterm" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off (on with the Berendsen, Bussi and Langevin piston barostats)</p>
+<p>Computes the virial at each step, so that the GPU code prints the pressure
+in any ensemble, at the cost of the virial computation. The CPU code does
+not read it.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-virnum">
+<span class="sig-name descname"><span class="pre">VIRNUM</span></span>&#160; <span class="thpbadges"><span class="thpbadge thppartial"><span class="pre">CPU</span> <span class="pre">(partial)</span></span> <span class="thpbadge thppartial"><span class="pre">GPU</span> <span class="pre">(partial)</span></span> </span><a class="headerlink" href="#kw-virnum" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Meant to compute <span class="math notranslate nohighlight">\(\partial U/\partial V\)</span> by finite differences of the
+energy (two isotropic volume changes of <span class="math notranslate nohighlight">\(10^{-6} V\)</span>) instead of from the
+virial. It has no effect, and both codes print a notice saying so: the
+finite difference routine is not called during <code class="docutils literal notranslate"><span class="pre">dynamic</span></code>, and the pressure
+comes from the virial.
+The GPU <code class="docutils literal notranslate"><span class="pre">testgrad</span></code> program always compares the virial with this finite
+difference.</p>
+</dd></dl>
+
+<dl class="thp keyword">
+<dt class="sig sig-object thp" id="kw-kin_pres_avg">
+<span class="sig-name descname"><span class="pre">KIN_PRES_AVG</span></span>&#160; <span class="thpbadges"><span class="thpbadge thppartial"><span class="pre">CPU</span> <span class="pre">(partial)</span></span> <span class="thpbadge thpno"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-kin_pres_avg" title="Link to this definition">#</a></dt>
+<dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
+<p>Meant to use the kinetic energy of the target temperature,
+<span class="math notranslate nohighlight">\(N_f k_B T_0 / 2\)</span>, instead of the instantaneous one in the pressure. Read by
+the CPU code only, where it has no effect (the code that would use it is
+commented out) and prints a notice; the GPU code does not read it.</p>
+</dd></dl>
+
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Implementation</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">CPU: <code class="docutils literal notranslate"><span class="pre">mdinit.f90</span></code> (keywords, defaults, compatibility checks), <code class="docutils literal notranslate"><span class="pre">temper.f90</span></code>
+(thermostats), <code class="docutils literal notranslate"><span class="pre">pressure.f90</span></code> (stress, Berendsen, Bussi and Monte Carlo
+barostats, cell deformation <code class="docutils literal notranslate"><span class="pre">deform_box</span></code>, Langevin piston forces and
+propagators), the piston steps in the BAOAB integrators.</p></li>
+<li><p class="sd-card-text">GPU: <code class="docutils literal notranslate"><span class="pre">mdinit.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">temper.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">pressure.f90</span></code> (the same routines),
+<code class="docutils literal notranslate"><span class="pre">baoab_util.f90</span></code> (piston steps), <code class="docutils literal notranslate"><span class="pre">sm_restart.f90</span></code> (piston state).</p></li>
+</ul>
+</div>
+</details><p class="rubric">References</p>
+<div class="docutils container" id="id7">
+<div role="list" class="citation-list">
+<div class="citation" id="id38" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">And80</a><span class="fn-bracket">]</span></span>
+<p>Hans C. Andersen. Molecular dynamics simulations at constant pressure and/or temperature. <em>The Journal of Chemical Physics</em>, 72:2384–2393, 1980. <a class="reference external" href="https://doi.org/10.1063/1.439486">doi:10.1063/1.439486</a>.</p>
+</div>
+<div class="citation" id="id37" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>BPvG+84<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id4">2</a>)</span>
+<p>H. J. C. Berendsen, J. P. M. Postma, W. F. van Gunsteren, A. DiNola, and J. R. Haak. Molecular dynamics with coupling to an external bath. <em>The Journal of Chemical Physics</em>, 81:3684–3690, 1984. <a class="reference external" href="https://doi.org/10.1063/1.448118">doi:10.1063/1.448118</a>.</p>
+</div>
+<div class="citation" id="id39" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">BB20</a><span class="fn-bracket">]</span></span>
+<p>Mattia Bernetti and Giovanni Bussi. Pressure control using stochastic cell rescaling. <em>The Journal of Chemical Physics</em>, 153:114107, 2020. <a class="reference external" href="https://doi.org/10.1063/5.0020514">doi:10.1063/5.0020514</a>.</p>
+</div>
+<div class="citation" id="id36" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">BDP07</a><span class="fn-bracket">]</span></span>
+<p>Giovanni Bussi, Davide Donadio, and Michele Parrinello. Canonical sampling through velocity rescaling. <em>The Journal of Chemical Physics</em>, 126:014101, 2007. <a class="reference external" href="https://doi.org/10.1063/1.2408420">doi:10.1063/1.2408420</a>.</p>
+</div>
+<div class="citation" id="id59" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">DTRBB22</a><span class="fn-bracket">]</span></span>
+<p>Vittorio Del Tatto, Paolo Raiteri, Mattia Bernetti, and Giovanni Bussi. Molecular dynamics of solids at constant pressure and stress using anisotropic stochastic cell rescaling. <em>Applied Sciences</em>, 12(3):1139, 2022. <a class="reference external" href="https://doi.org/10.3390/app12031139">doi:10.3390/app12031139</a>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="integrators.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Integrators and multiple time steps</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="constraints.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Constraints and restraints</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thermostats">Thermostats</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nose-hoover-langevin-thermostats">Nosé-Hoover-Langevin thermostats</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#barostats">Barostats</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#anisotropic-cells">Anisotropic cells</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pressure-output">Pressure output</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/methods/ensembles.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Sorbonne Université, Washington University in Saint Louis, University of Texas at Austin.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
