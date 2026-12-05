@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  cpu:
+    name: CPU build and smoke test (gfortran, Open MPI)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gfortran g++ make openmpi-bin libopenmpi-dev liblapack-dev libblas-dev python3-numpy
+      - name: Configure
+        working-directory: cpu
+        run: LAPACK=/usr/lib/x86_64-linux-gnu ./configure --with-blaslib=lapack --enable-python
+      - name: Build
+        working-directory: cpu
+        run: make -j 4
+      - name: Smoke test (short runs of the small examples against their references)
+        env:
+          OMPI_MCA_rmaps_base_oversubscribe: "1"
+        run: python3 examples/smoke.py --code cpu --bin cpu/source
+
+  gpu:
+    name: GPU compile (NVIDIA HPC SDK, no GPU)
+    runs-on: ubuntu-24.04
+    steps:
+      # the NVIDIA HPC SDK image does not fit on the runner's disk as it comes
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force
+          df -h /
+      - uses: actions/checkout@v7
+      - name: Configure and build (compute capability 8.0, no GPU on the runner)
+        run: |
+          docker run --rm -v "$PWD":/src -w /src/gpu nvcr.io/nvidia/nvhpc:24.7-devel-cuda12.5-ubuntu22.04 bash -ec '
+            apt-get update
+            apt-get install -y --no-install-recommends ninja-build python3-pip liblapack-dev libblas-dev git
+            pip3 install "cmake>=3.31"
+            git config --global --add safe.directory "*"
+            cmake --preset gpu-fpa -DTINKERHP_GPU_ARCHITECTURES=80
+            cmake --build --preset gpu-fpa -j 4'
+
+  docs:
+    name: Manual (HTML and PDF)
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Python
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3 python3-venv make
+          python3 -m venv /opt/venv
+          /opt/venv/bin/pip install -r doc/requirements.txt
+      - name: README features match the manual
+        run: /opt/venv/bin/python .github/scripts/readme_features.py doc/source/availability.yaml README.md --check
+      - working-directory: doc
+        run: make release SPHINXBUILD=/opt/venv/bin/sphinx-build
+      - working-directory: doc
+        run: make pdf SPHINXBUILD=/opt/venv/bin/sphinx-build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: manual
+          path: |
+            doc/build/release
+            doc/build/latex/tinker-hp-manual.pdf

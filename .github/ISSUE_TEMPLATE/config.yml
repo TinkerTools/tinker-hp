@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question on using Tinker-HP
+    url: https://github.com/TinkerTools/tinker-hp/discussions
+    about: Setting up a simulation, choosing keywords, interpreting results.

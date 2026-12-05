@@ -1,0 +1,10 @@
+# CPU code (gfortran 13.1, Open MPI 4.1.8), 4 MPI processes
+# analyze iceII E
+ Total Potential Energy :             -12624.1158 Kcal/mole
+ Energy Component Breakdown :           Kcal/mole      Interactions
+ Bond Stretching                        4455.0914           2880
+ Angle Bending                          7775.5855           1440
+ Urey-Bradley                           -137.8594           1440
+ Van der Waals                         11559.8372         551520
+ Atomic Multipoles                    -23692.2482         365760
+ Polarization                         -12584.5223         365760

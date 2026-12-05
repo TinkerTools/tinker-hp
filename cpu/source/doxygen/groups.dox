@@ -1,0 +1,76 @@
+/**
+ * @file groups.dox
+ * @brief Topics of the Tinker-HP CPU code: every routine and module belongs
+ * to one of them (\\ingroup in its documentation block).
+ */
+
+/** @defgroup programs Programs
+ *  @brief Executables (dynamic, minimize, analyze, testgrad, bar, pimd, ...) and
+ *  the top-level drivers they call. */
+
+/** @defgroup setup Setup and input
+ *  @brief Command line, keyfile, coordinates and parameter files, system
+ *  setup before a calculation (initial, getkey, getxyz, mechanic, ...). */
+
+/** @defgroup params Parameter assignment
+ *  @brief The k*.f90 routines that assign force-field parameters to the
+ *  atoms and interactions of the current system. */
+
+/** @defgroup bonded Bonded energy terms
+ *  @brief Bond, angle, torsion, cross terms, restraints: energy (eXXX),
+ *  energy and gradient (eXXX1), energy and analysis (eXXX3). */
+
+/** @defgroup nonbonded Non-bonded energy terms
+ *  @brief Van der Waals, charges, permanent multipoles, dispersion,
+ *  repulsion, charge transfer and their damping and long-range corrections. */
+
+/** @defgroup polarization Polarization
+ *  @brief Induced dipoles: solvers (PCG, Jacobi/DIIS, TCG), fields and
+ *  polarization energy and forces. */
+
+/** @defgroup ewald Ewald summation and PME
+ *  @brief Smooth particle mesh Ewald: B-splines, charge spreading, the
+ *  parallel 3D FFT and reciprocal-space energies and forces. */
+
+/** @defgroup neighbors Neighbor lists and cutoffs
+ *  @brief Cutoffs, switching functions and the cell-based neighbor lists. */
+
+/** @defgroup parallel Domain decomposition and MPI
+ *  @brief Spatial and reciprocal-space domain decomposition and the MPI
+ *  communications of positions, forces and fields. */
+
+/** @defgroup dynamics Molecular dynamics
+ *  @brief Integrators (Verlet, Beeman, RESPA, BAOAB and their multiple time
+ *  step variants), thermostats, barostats, constraints and MD statistics. */
+
+/** @defgroup optimization Minimization and analysis
+ *  @brief Energy minimization, gradient tests and energy analysis. */
+
+/** @defgroup nqe Nuclear quantum effects
+ *  @brief Path-integral MD (PIMD, RPMD), quantum thermal baths (QTB, adQTB)
+ *  and spectra (Quantum-HP). */
+
+/** @defgroup freeenergy Free energies and enhanced sampling
+ *  @brief Alchemical transformations (FEP, BAR, lambda dynamics), atom
+ *  groups, steered MD, Colvars and PLUMED. */
+
+/** @defgroup qmmm QM/MM
+ *  @brief QM/MM coupling with an external QM code through the Python
+ *  interface: QM region, callback, periodic far field. */
+
+/** @defgroup api Python and C interface
+ *  @brief The C API of libtinkerhp.so (include/tinkerhp.h) used by the
+ *  tinkerhp Python package. */
+
+/** @defgroup io Output and trajectories
+ *  @brief Restart files, coordinate and trajectory output (XYZ, DCD) and
+ *  printing. */
+
+/** @defgroup utils Utilities
+ *  @brief Text parsing, sorting, linear algebra, random numbers, special
+ *  functions, timing and error handling. */
+
+/** @defgroup data Global data
+ *  @brief Modules that hold the global state shared by the routines
+ *  (atoms, energies, parameters, sizes, units, ...). Modules specific to one
+ *  topic belong to that topic instead. */

@@ -1,0 +1,73 @@
+# In this example, the same set of atoms and reference coordinates
+# are used to restrain the position, orientation, and conformation # of a group of atoms, relative to a reference group.
+colvarsTrajFrequency 1000
+colvarsRestartFrequency 1000
+
+colvar {
+    # A "distance to bound configuration" (DBC) coordinate for ligand binding restraints
+    # see Salari, Joseph, Lohia, Hénin and Brannigan, J. Chem. Theory Comput. 2018, 14, 12, 6560-6573
+    # https://arxiv.org/abs/1801.04901
+
+    name DBC
+
+    rmsd {
+        # Reference coordinates (for ligand RMSD computation)
+        refPositionsFile cg9-ref.xyz
+        # refPositionsCol O
+        # refPositionsColValue 1
+
+        atoms {
+            # Define ligand atoms used for RMSD calculation
+            # "auto-updating" keyword updates atom IDs when applying cfg or changing molecule
+            # auto-updating selection: "serial 145 to 170 and noh"
+            atomNumbers 1 5 6 7 9 10 12 13 14 16
+
+            # Moving frame of reference is defined below
+            centerToReference no
+            rotateToReference no
+#            fittingGroup {
+#                # Define binding site atoms used for fitting
+#            # "auto-updating" keyword updates atom IDs when applying cfg or changing molecule
+#            # auto-updating selection: "serial 1 to 144 and noh"
+#            atomNumbers 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 20 21 22 27 28 29 30 33 34 36 37 38 39 40 42 43 44 45 46 48 49 53 54 55 56 57 58 59 61 62 64 65 66 68 69 70 71 72 74 75 76 77 78 80 81 85 86 87 88 89 90 91 93 94 96 97 98 100 101 102 103 104 106 107 108 109 110 112 113 117 118 119 120 121 122 123 125 126 128
+#            }
+            # Reference coordinates for binding site atoms
+            # (can be the same file as ligand coordinates above)
+#        refPositionsFile cb8-cg9-ref.xyz
+        # refPositionsCol O
+        # refPositionsColValue 1
+        }
+    }
+}
+
+colvar {
+name d
+# distance du centre de masse au centre de la référence
+distance {
+group1 { atomNumbers 1 5 6 7 9 10 12 13 14 16 }
+group2 {
+# Coordinates of the COM of the reference
+# computed for example from VMD:
+# measure center [atomselect top "..."]
+dummyAtom (0.09834890812635422,0.0030139973387122154,0.21611590683460236)
+}
+}
+}
+
+harmonicwalls {
+  colvars DBC
+  upperWalls 3.5
+  forceConstant 100.0
+  decoupling on
+  targetnumstages 20
+  targetnumsteps 1000000
+  lambdaExponent 6
+  outputenergy
+}
+
+harmonicWalls {
+# Spherical confinement of the COMM
+colvars d
+upperWalls 3.5 # same value as for DBC 
+forceConstant 100
+}

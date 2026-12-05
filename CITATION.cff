@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use Tinker-HP, please cite Tinker 8 and Tinker-HP as below, and the papers of the methods you used (listed in the manual)."
+title: Tinker-HP
+version: "1.3.0"
+date-released: "2026-12-05"
+url: "https://github.com/TinkerTools/tinker-hp"
+repository-code: "https://github.com/TinkerTools/tinker-hp"
+license-url: "https://github.com/TinkerTools/tinker-hp/blob/master/LICENSE"
+authors:
+  - name: "Tinker Core Development Consortium"
+preferred-citation:
+  type: article
+  title: "Tinker-HP: a massively parallel molecular dynamics package for multiscale simulations of large complex systems with advanced point dipole polarizable force fields"
+  authors:
+    - family-names: Lagardère
+      given-names: Louis
+    - name: "et al."
+  journal: "Chemical Science"
+  volume: 9
+  start: 956
+  end: 972
+  year: 2018
+  doi: "10.1039/C7SC04531J"
+references:
+  - type: article
+    title: "TINKER 8: A Modular Software Package for Molecular Design and Simulation"
+    authors:
+      - family-names: Rackers
+        given-names: Joshua A.
+      - name: "et al."
+    journal: "Journal of Chemical Theory and Computation"
+    volume: 14
+    year: 2018
+    doi: "10.1021/acs.jctc.8b00529"
+  - type: article
+    title: "Tinker-HP: Accelerating Molecular Dynamics Simulations of Large Complex Systems with Advanced Point Dipole Polarizable Force Fields Using GPUs and Multi-GPU Systems"
+    authors:
+      - family-names: Adjoua
+        given-names: Olivier
+      - name: "et al."
+    journal: "Journal of Chemical Theory and Computation"
+    volume: 17
+    start: 2034
+    end: 2053
+    year: 2021
+    doi: "10.1021/acs.jctc.0c01164"

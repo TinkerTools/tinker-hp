@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+PROG=$(basename $0)
+@PREFIX@/bin/${PROG}@EXEEXT@ $*

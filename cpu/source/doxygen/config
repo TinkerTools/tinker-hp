@@ -1,0 +1,93 @@
+# Doxygen configuration of the Tinker-HP CPU code (doxygen >= 1.9.5).
+# Run from source:  doxygen doxygen/config   (or: make doc)
+# Output: doc/html/index.html. Settings not listed keep doxygen's defaults.
+
+PROJECT_NAME           = "Tinker-HP"
+PROJECT_NUMBER         = "1.3 (CPU)"
+PROJECT_BRIEF          = "Massively parallel polarizable molecular dynamics"
+OUTPUT_DIRECTORY       = doc
+CREATE_SUBDIRS         = NO
+
+# --- input -----------------------------------------------------------------
+INPUT                  = . doxygen/groups.dox doxygen/STYLE.md
+FILE_PATTERNS          = *.f90 *.h *.cpp *.md
+RECURSIVE              = NO
+EXCLUDE                = doc html latex 2decomp_fft
+EXTENSION_MAPPING      = f90=FortranFree
+OPTIMIZE_FOR_FORTRAN   = YES
+IMAGE_PATH             = image
+USE_MDFILE_AS_MAINPAGE = Readme.md
+MARKDOWN_SUPPORT       = YES
+TOC_INCLUDE_HEADINGS   = 3
+
+# --- preprocessing: document the full build (all optional features) -------
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+PREDEFINED             = COLVARS PLUMED
+
+# --- what to extract ---------------------------------------------------------
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+CASE_SENSE_NAMES       = NO
+SORT_MEMBER_DOCS       = YES
+SORT_GROUP_NAMES       = NO
+DISTRIBUTE_GROUP_DOC   = YES
+INLINE_SIMPLE_STRUCTS  = YES
+JAVADOC_AUTOBRIEF      = NO
+REPEAT_BRIEF           = YES
+ALWAYS_DETAILED_SEC    = YES
+SOURCE_BROWSER         = YES
+STRIP_CODE_COMMENTS    = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+SHOW_USED_FILES        = YES
+
+# --- warnings ----------------------------------------------------------------
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = NO
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = NO
+WARN_LOGFILE           = doc/doxygen-warnings.log
+
+# --- HTML: doxygen-awesome theme, sidebar, dark mode, MathJax 3 -----------
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_HEADER            = doxygen/header.html
+HTML_EXTRA_STYLESHEET  = doxygen/doxygen-awesome.css \
+                         doxygen/doxygen-awesome-sidebar-only.css \
+                         doxygen/doxygen-awesome-sidebar-only-darkmode-toggle.css
+HTML_EXTRA_FILES       = doxygen/doxygen-awesome-darkmode-toggle.js
+HTML_COLORSTYLE        = LIGHT
+HTML_COLORSTYLE_HUE    = 209
+HTML_COLORSTYLE_SAT    = 255
+HTML_COLORSTYLE_GAMMA  = 113
+HTML_DYNAMIC_SECTIONS  = YES
+HTML_COPY_CLIPBOARD    = YES
+GENERATE_TREEVIEW      = YES
+DISABLE_INDEX          = NO
+FULL_SIDEBAR           = NO
+TREEVIEW_WIDTH         = 300
+SEARCHENGINE           = YES
+USE_MATHJAX            = YES
+MATHJAX_VERSION        = MathJax_3
+MATHJAX_RELPATH        = https://cdn.jsdelivr.net/npm/mathjax@3
+GENERATE_LATEX         = NO
+
+# --- graphs ------------------------------------------------------------------
+HAVE_DOT               = YES
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES
+DOT_COMMON_ATTR        = "fontname=Helvetica,fontsize=10"
+DOT_EDGE_ATTR          = "labelfontname=Helvetica,labelfontsize=10"
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+DOT_GRAPH_MAX_NODES    = 100
+MAX_DOT_GRAPH_DEPTH    = 2
+INCLUDE_GRAPH          = NO
+INCLUDED_BY_GRAPH      = NO
+DIRECTORY_GRAPH        = NO
+DOT_CLEANUP            = YES
+LAYOUT_FILE            = doxygen/layout.xml

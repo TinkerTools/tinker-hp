@@ -1,0 +1,24 @@
+# CPU code (gfortran 13.1, Open MPI 4.1.8), 2 MPI processes
+# analyze water_amoebapluscf E
+ Total Potential Energy :              -1915.9918 Kcal/mole
+ Energy Component Breakdown :           Kcal/mole      Interactions
+ Bond Stretching                         216.0717            432
+ Angle Bending                            77.7017            216
+ Urey-Bradley                            -14.9038            216
+ Van der Waals                          2513.1861          45517
+ Charge Transfer                        -418.6550          28346
+ Atomic Multipoles                     -3433.9951          46159
+ Polarization                           -855.3975          46159
+
+# dynamic water_amoebapluscf 10 2.0 0.02 2 300.0
+#     Step    E Total      E Potential  E Kinetic    Temp (K)  Pres (atm)
+         1    -1305.0554    -1901.5303      596.4749     309.28  -10187.61
+         2    -1308.0008    -1930.7223      622.7215     322.89    3564.26
+         3    -1305.4266    -1903.4778      598.0512     310.10    8288.07
+         4    -1312.6185    -1920.5331      607.9146     315.21   -3909.21
+         5    -1308.9775    -1899.9419      590.9644     306.42  -13210.93
+         6    -1308.7479    -1913.3735      604.6256     313.51   -4642.21
+         7    -1306.1618    -1915.5200      609.3582     315.96    7714.64
+         8    -1304.1965    -1888.2825      584.0860     302.86    5566.14
+         9    -1312.2555    -1896.8354      584.5800     303.11   -9206.30
+        10    -1307.8073    -1859.9698      552.1625     286.30  -12357.75

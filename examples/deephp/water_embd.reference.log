@@ -1,0 +1,37 @@
+ 
+ ***** Using the CUFFT engine *****
+ 
+
+ Particle Mesh Ewald Parameters :
+
+     Type                Ewald Alpha    Grid Dimensions    Spline Order
+
+   Electrostatics           0.5446        24   24   24           5
+   Polarization             0.5446        24   24   24           5
+
+ --- TinkerHP : USING ML EMBEDDING
+
+ Random Number Generator Initialized with SEED :          12345
+Could not find platform dependent libraries <exec_prefix>
+
+ rank 0, jax device cuda:0 , port 58763
+ species_set [1, 8] species_count [432, 216]
+
+ *****    Using ML potential engine    ***** 
+
+
+ Total Potential Energy :         -49916.81535897 Kcal/mole
+
+ Energy Component Breakdown :           Kcal/mole      Interactions
+
+ Bond Stretching                     166.46805993            432
+ Angle Bending                        88.13058619            216
+ Urey-Bradley                         -4.65249758            215
+ Van der Waals                       961.41656569          97948
+ Atomic Multipoles                 -2248.51936940          46159
+ Polarization                       -945.48640155          46159
+ ML Potential                     -47934.17230225              3
+
+finalization owner cleanup complete
+
+ TINKER-HP is Exiting following Normal Termination

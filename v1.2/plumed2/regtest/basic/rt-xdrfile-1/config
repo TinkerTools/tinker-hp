@@ -1,2 +1,0 @@
-type=driver
-arg="--plumed plumed.dat --trajectory-stride 0 --timestep 0.005 --itrr traj.trr"

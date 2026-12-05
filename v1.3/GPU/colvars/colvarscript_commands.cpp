@@ -1,1 +1,0 @@
-src/colvarscript_commands.cpp

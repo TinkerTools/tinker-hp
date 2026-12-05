@@ -1,0 +1,22 @@
+
+ --- TinkerHP : DMTS integration with ../../gpu/ml_models/fennix-bio1M.fnx ../../gpu/ml_models/fennix-bio1M-dmts-forces.fnx
+
+ Random Number Generator Initialized with SEED :          12345
+Could not find platform dependent libraries <exec_prefix>
+
+ rank 0, jax device cuda:0 , port 40901
+ species_set [1, 8] species_count [432, 216]
+
+ *****    Using ML potential engine    ***** 
+
+ DMTS model 2 is force-only (non-conservative): forces 'direct_forces', virial ['nn_forces_virial_tensor', 'repulsion_forces_virial_tensor'] (from model)
+
+ Total Potential Energy :          -5153.55304385 Kcal/mole
+
+ Energy Component Breakdown :           Kcal/mole      Interactions
+
+ ML Potential                      -5153.55304385            648
+
+finalization owner cleanup complete
+
+ TINKER-HP is Exiting following Normal Termination

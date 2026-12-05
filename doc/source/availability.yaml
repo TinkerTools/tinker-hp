@@ -1,0 +1,589 @@
+# CPU/GPU availability of each feature: the single source of the badges and
+# of the feature matrix (reference/features).
+#
+# <id>:
+#   title: name shown in the feature matrix
+#   cpu: yes | no | partial
+#   gpu: yes | no | partial
+#   note: what "partial" means, or any CPU/GPU difference (required for partial)
+#   since: joint release that introduced it (optional)
+#   cite: [bibtex keys]  papers to cite when using it (optional, see {citing})
+#
+# Every id must be used by at least one page ({avail} role, :avail: option of
+# a keyword, or {citing}).
+
+vdw:
+  title: Van der Waals term (parameters, scaling, cutoff)
+  cpu: yes
+  gpu: yes
+
+vdw-buffered147:
+  title: Buffered 14-7 van der Waals
+  cpu: yes
+  gpu: yes
+  cite: [Halgren1992]
+
+vdw-lj:
+  title: Lennard-Jones van der Waals
+  cpu: yes
+  gpu: yes
+
+vdw-correction:
+  title: Long-range van der Waals correction
+  cpu: yes
+  gpu: yes
+
+charge:
+  title: Fixed point charges
+  cpu: yes
+  gpu: yes
+
+mpole:
+  title: Permanent atomic multipoles (up to quadrupoles)
+  cpu: yes
+  gpu: yes
+  cite: [Ren2003, Sagui2004]
+
+ewald:
+  title: Ewald summation (smooth particle mesh Ewald)
+  cpu: yes
+  gpu: yes
+  cite: [Darden1993, Essmann1995]
+
+run-mode:
+  title: Choice of the GPU kernels (RUN-MODE)
+  cpu: no
+  gpu: yes
+
+ewald-boundary:
+  title: Vacuum boundary condition of the Ewald sum (EWALD-BOUNDARY)
+  cpu: yes
+  gpu: no
+  note: the GPU code stops when it is requested
+
+polar:
+  title: Induced dipole polarization (Thole damping)
+  cpu: yes
+  gpu: yes
+  cite: [Thole1981, Ren2003]
+
+polar-pcg:
+  title: "Polarization solver: preconditioned conjugate gradient"
+  cpu: yes
+  gpu: yes
+  cite: [Lipparini2014]
+
+polar-jacobi:
+  title: "Polarization solver: Jacobi/DIIS"
+  cpu: yes
+  gpu: no
+  note: the GPU code stops on POLAR-ALG 2
+  cite: [Lipparini2014]
+
+polar-tcg:
+  title: "Polarization solver: truncated conjugate gradient"
+  cpu: yes
+  gpu: no
+  note: "the GPU code stops on POLAR-ALG 3; the CPU TCG computes no polarization virial and stops with charge penetration"
+  cite: [Aviat2017]
+
+polar-dc:
+  title: "Polarization solver: divide and conquer Jacobi/DIIS"
+  cpu: yes
+  gpu: partial
+  note: "GPU: no k-means blocks (CLUSTER-ALG 1), and stops with PME-PROCS or a RESPA1 integrator (RESPA1, BAOABRESPA1)"
+
+polar-predict:
+  title: Induced dipole predictor
+  cpu: yes
+  gpu: yes
+  note: "POLAR-PREDICT without a value: ASPC on the CPU, LSQR on the GPU; both codes select LSQR for any unrecognised value"
+  cite: [Kolafa2004]
+
+polar-predict-dim:
+  title: Number of stored induced dipole sets of the predictor
+  cpu: no
+  gpu: yes
+
+polar-predict-svls:
+  title: SVLS induced dipole predictor
+  cpu: no
+  gpu: yes
+
+polar-pcg-sparse:
+  title: "Sparse preconditioner of the conjugate gradient (USOLVE-CUTOFF, USOLVE-DIAGONAL)"
+  cpu: yes
+  gpu: no
+  note: the GPU PCG always uses the diagonal preconditioner
+
+polar-polpair:
+  title: Thole value of a pair of atom types (POLPAIR)
+  cpu: yes
+  gpu: no
+  note: the GPU code has no POLPAIR
+
+bond:
+  title: Bond stretching
+  cpu: yes
+  gpu: yes
+
+bond-morse:
+  title: Morse bond stretching
+  cpu: yes
+  gpu: yes
+
+bond-flatbottom:
+  title: Flat-bottom bond stretching
+  cpu: yes
+  gpu: yes
+
+angle:
+  title: Angle bending
+  cpu: yes
+  gpu: yes
+
+mmff:
+  title: MMFF94 force field
+  cpu: yes
+  gpu: yes
+
+urey:
+  title: Urey-Bradley, angle repulsion and quartic Urey-Bradley
+  cpu: yes
+  gpu: yes
+
+strbnd:
+  title: Stretch-bend coupling
+  cpu: yes
+  gpu: yes
+
+angang:
+  title: Angle-angle coupling
+  cpu: yes
+  gpu: partial
+  note: computed on the host CPU, without a GPU kernel
+
+opbend:
+  title: Out-of-plane bending
+  cpu: yes
+  gpu: yes
+
+opdist:
+  title: Out-of-plane distance
+  cpu: yes
+  gpu: partial
+  note: computed on the host CPU, without a GPU kernel
+
+improper:
+  title: Improper dihedral (CHARMM)
+  cpu: yes
+  gpu: partial
+  note: the GPU code does not read the per-atom IMPROPER lines (negative atom numbers) of the key file
+
+imptors:
+  title: Improper torsion (AMBER)
+  cpu: yes
+  gpu: yes
+
+torsion:
+  title: Torsion
+  cpu: yes
+  gpu: yes
+
+pitors:
+  title: Pi-orbital torsion
+  cpu: yes
+  gpu: yes
+
+strtor:
+  title: Stretch-torsion coupling
+  cpu: yes
+  gpu: yes
+
+angtor:
+  title: Angle-torsion coupling
+  cpu: yes
+  gpu: yes
+
+angtorterm:
+  title: Switch of the angle-torsion term (ANGTORTERM)
+  cpu: yes
+  gpu: no
+  note: not read by the GPU code, where the term is on whenever ANGTORS parameters apply
+
+tortor:
+  title: Torsion-torsion coupling (2D grid)
+  cpu: yes
+  gpu: yes
+  note: the CPU code also reads Tinker 8 grids with up to three points per line in any order; the GPU code needs one point per line
+
+valenceterm:
+  title: Switch of all the valence terms (VALENCETERM)
+  cpu: yes
+  gpu: no
+
+nonbondterm:
+  title: Switch of all the nonbonded terms (NONBONDTERM)
+  cpu: yes
+  gpu: no
+
+chgpen:
+  title: Charge penetration
+  cpu: yes
+  gpu: yes
+  cite: [Rackers2017, Slipchenko2007]
+
+polar-tholed:
+  title: Thole damping of the direct field (AMOEBA+)
+  cpu: yes
+  gpu: yes
+  cite: [Liu2019]
+
+chgtrn:
+  title: Charge transfer
+  cpu: yes
+  gpu: yes
+  cite: [Liu2019]
+
+chgflx:
+  title: Geometry-dependent charge flux
+  cpu: yes
+  gpu: yes
+  cite: [Liu2020]
+
+chgflxterm:
+  title: Switch of the charge flux (CHGFLXTERM)
+  cpu: yes
+  gpu: no
+  note: the GPU code has no CHGFLXTERM keyword; charge flux is on whenever its parameters are present
+
+repel:
+  title: Pauli repulsion (HIPPO)
+  cpu: yes
+  gpu: no
+  note: the GPU code stops when repulsion parameters are present (REPULSIONTERM NONE to run without)
+  cite: [Rackers2019]
+
+disp:
+  title: Damped dispersion (HIPPO), with optional PME
+  cpu: yes
+  gpu: no
+  note: the GPU code stops when dispersion parameters are present (DISPERSIONTERM NONE to run without)
+  cite: [Rackers2021]
+
+disp-correction:
+  title: Long-range dispersion correction
+  cpu: yes
+  gpu: no
+  note: the GPU code has no HIPPO dispersion
+
+deephp:
+  title: Deep-HP machine learning potentials (FeNNol models)
+  cpu: no
+  gpu: yes
+  cite: [Inizan2023, Ple2024]
+
+deephp-embd:
+  title: Deep-HP embedding of an ML region in a force field
+  cpu: no
+  gpu: yes
+  cite: [Inizan2023]
+
+deephp-dmts:
+  title: Distilled multiple time step with two ML models (DMTS)
+  cpu: no
+  gpu: yes
+  cite: [Cattin2026, Gouraud2026]
+
+programs:
+  title: "Programs analyze, dynamic, minimize, bar and pimd"
+  cpu: yes
+  gpu: yes
+
+prog-testgrad:
+  title: Program testgrad
+  cpu: yes
+  gpu: yes
+
+prog-gpu-only:
+  title: "Programs pibar, radial and analyze_beads"
+  cpu: no
+  gpu: yes
+
+io:
+  title: Key file, output and restart files
+  cpu: yes
+  gpu: yes
+
+wrap-together:
+  title: Molecules wrapped together (WRAP-TOGETHER)
+  cpu: yes
+  gpu: yes
+
+pme-procs:
+  title: Separate processes for the reciprocal space (PME-PROCS)
+  cpu: yes
+  gpu: yes
+
+dd-cutoff:
+  title: Communication distance of the spatial decomposition (DD-CUTOFF)
+  cpu: yes
+  gpu: yes
+
+integrators:
+  title: Integrators VERLET, BEEMAN and BAOAB
+  cpu: yes
+  gpu: yes
+  note: "GPU: REMOVE-INERTIA is ignored with the Langevin integrators (N_f keeps 3N), steered MD and aMD, and mixed or single precision builds have a smaller default LIST-BUFFER"
+
+respa:
+  title: Multiple time step integrators RESPA, RESPA1, BAOABRESPA, BAOABRESPA1
+  cpu: yes
+  gpu: yes
+  note: "GPU: DSHORT defaults to 0.001 ps with RESPA and BAOABRESPA (0.00025 ps on the CPU)"
+  cite: [Tuckerman1992, Lagardere2019]
+
+heavy-hydrogen:
+  title: Hydrogen mass repartitioning
+  cpu: yes
+  gpu: yes
+  cite: [Feenstra1999]
+
+thermostats:
+  title: Thermostats Bussi, Berendsen, Andersen and Langevin
+  cpu: yes
+  gpu: yes
+
+nose-langevin:
+  title: Nosé-Hoover-Langevin thermostats (NOSE_LGV, NOSE_MLGV)
+  cpu: no
+  gpu: yes
+
+barostats:
+  title: Barostats Bussi (stochastic cell rescaling, the default), Berendsen, Monte Carlo and Langevin piston
+  cpu: yes
+  gpu: yes
+
+barostat-bussi:
+  title: Stochastic cell rescaling barostat (BAROSTAT BUSSI)
+  cpu: yes
+  gpu: yes
+  cite: [Bernetti2020, DelTatto2022]
+
+pressure-modes:
+  title: Semi-isotropic and anisotropic versions of the Bussi, Berendsen and Langevin piston barostats (PRESSURE)
+  cpu: yes
+  gpu: yes
+  note: "GPU: refused in a truncated octahedron"
+
+volume-scale:
+  title: Molecular Monte Carlo volume moves (VOLUME-SCALE)
+  cpu: yes
+  gpu: no
+  note: the GPU code does not read VOLUME-SCALE; its Monte Carlo moves scale the atoms
+
+alchemy:
+  title: Alchemical transformations (soft-core van der Waals, scaled electrostatics)
+  cpu: yes
+  gpu: yes
+  note: "without LAMBDADYN, the GPU code sets VDW-LAMBDA and ELE-LAMBDA from LAMBDA through the lambda path, the CPU code ignores LAMBDA; the HIPPO repulsion and dispersion are scaled on the CPU only (the GPU code refuses these terms)"
+
+lambdadyn:
+  title: Lambda dynamics and lambda-ABF (with Colvars)
+  cpu: yes
+  gpu: yes
+  note: "the GPU code stops without a Colvars input, the CPU code then keeps lambda fixed; the CPU code refuses PME-PROCS, the GPU code does not check it"
+  cite: [Lagardere2024, Fiorin2013]
+
+bar:
+  title: Bennett acceptance ratio (program bar)
+  cpu: yes
+  gpu: yes
+  cite: [Bennett1976]
+
+pimd:
+  title: Path integral molecular dynamics (pimd program)
+  cpu: yes
+  gpu: yes
+  cite: [Ple2023, Habershon2013]
+
+qtb:
+  title: Quantum thermal bath and adaptive QTB
+  cpu: yes
+  gpu: yes
+  note: "also with path integrals (pimd): PI-QTB and adaptive PI-QTB"
+  cite: [Ple2023, Mangaud2019]
+
+qtb-batch:
+  title: Batched colored noise generation of the QTB (QTB_BATCH_SIZE)
+  cpu: no
+  gpu: yes
+
+ir-spectra:
+  title: On-the-fly infrared spectra
+  cpu: yes
+  gpu: yes
+
+rattle:
+  title: Holonomic constraints (RATTLE)
+  cpu: yes
+  gpu: yes
+  note: "single process only on the GPU (it stops with several MPI processes); RATTLE-PLANE, RATTLE-LINE and RATTLE-ORIGIN are not implemented: ignored by the CPU, refused by the GPU"
+  cite: [Andersen1983]
+
+restraints:
+  title: Geometric restraints
+  cpu: yes
+  gpu: yes
+
+colvars:
+  title: Colvars interface
+  cpu: yes
+  gpu: yes
+  note: refuses the Monte Carlo barostat, whose trial energy has no bias
+  cite: [Fiorin2013]
+
+plumed:
+  title: PLUMED interface
+  cpu: yes
+  gpu: yes
+  note: refuses the Monte Carlo barostat, whose trial energy has no bias
+  cite: [Tribello2014]
+
+smd:
+  title: Steered molecular dynamics
+  cpu: yes
+  gpu: yes
+  note: SMDFOL writes no file on the GPU
+  cite: [Celerse2019]
+
+amd:
+  title: Accelerated MD and Gaussian accelerated MD
+  cpu: no
+  gpu: yes
+  cite: [Hamelberg2004, Miao2015]
+
+groups:
+  title: Groups of atoms and group weights
+  cpu: yes
+  gpu: yes
+
+groups-gpu-switch:
+  title: Switches of the group treatment of multipoles and polarization (NO-GROUP-MPOLE, NO-GROUP-POLAR)
+  cpu: no
+  gpu: yes
+
+qmmm:
+  title: QM/MM with electrostatic or polarizable embedding (Python interface)
+  cpu: yes
+  gpu: no
+  note: the QM/MM entry points (thp_set_qm_atoms, thp_qmmm_*) exist in the CPU library only
+  cite: [Sun2020]
+
+python:
+  title: Python interface (tinkerhp package)
+  cpu: yes
+  gpu: partial
+  note: "GPU: no views of the arrays (positions, velocities, accelerations, masses, atomic_numbers, group_list), energy_terms(), compute_fresh_energy(), broadcast() or QM/MM (they raise NotImplementedError), and plumed_stop_step is always 0; alchemical changes, groups, splitting operators, minimize() and replicas are available; one MPI process per replica (a single process without replicas), in MPI_COMM_WORLD only"
+
+python-replicas:
+  title: Replicas in the Python interface
+  cpu: yes
+  gpu: partial
+  note: "GPU: one MPI process per replica; the replica index is known after initialize()"
+
+andersen:
+  title: Andersen thermostat
+  cpu: yes
+  gpu: no
+  note: refused by the GPU code on the device
+
+octahedron:
+  title: Truncated octahedron cell (OCTAHEDRON)
+  cpu: no
+  gpu: partial
+  note: "GPU: with a single MPI process, not with Colvars, isotropic pressure control only"
+
+flatbtm-delta:
+  title: Width of the flat-bottom bonds (FLATBTM-DELTA)
+  cpu: yes
+  gpu: yes
+
+cutoffs:
+  title: Global cutoff and taper keywords (CUTOFF, TAPER)
+  cpu: yes
+  gpu: yes
+
+truncate:
+  title: Truncated cutoffs without switching (TRUNCATE)
+  cpu: yes
+  gpu: yes
+
+randomseed:
+  title: Seed of the random numbers (RANDOMSEED)
+  cpu: yes
+  gpu: yes
+  note: "without RANDOMSEED, both codes seed from the clock plus the MPI rank (11 times the rank on the GPU); the GPU also seeds cuRAND and a stream shared by the processes, independent of their number"
+
+virialterm:
+  title: Virial and pressure in any ensemble (VIRIALTERM)
+  cpu: no
+  gpu: yes
+  note: the CPU code always computes the virial
+
+virnum:
+  title: Finite difference dE/dV (VIRNUM)
+  cpu: partial
+  gpu: partial
+  note: read by both codes, which print a notice that it has no effect; the pressure comes from the virial
+
+kin-pres-avg:
+  title: Kinetic energy of the target temperature in the pressure (KIN_PRES_AVG)
+  cpu: partial
+  gpu: no
+  note: "CPU: read but has no effect (the code using it is commented out); it prints a notice"
+
+dumpdyn:
+  title: Interval of the restart file (DUMPDYN)
+  cpu: no
+  gpu: yes
+
+restraints-us:
+  title: Umbrella sampling output of the distance restraints (U-SAMPLING)
+  cpu: no
+  gpu: yes
+  note: "dynamic on a single process only (the other programs print a notice and ignore it); turns itself off with a save interval below 0.5 ps"
+
+polar-dc-precompute:
+  title: Precomputed pair tensors in the divide and conquer solver (PRECOMPUTE)
+  cpu: no
+  gpu: no
+  note: "the CPU code reads PRECOMPUTE, prints a notice and ignores it; the GPU code stops with PRECOMPUTE 1 and POLAR-ALG 5"
+
+active-atoms:
+  title: Active and inactive atoms (ACTIVE, INACTIVE, SPHERE)
+  cpu: yes
+  gpu: partial
+  note: "GPU: the van der Waals, charge, multipole, polarization and charge transfer terms also compute the pairs of inactive atoms (constant energy, same forces on the active atoms)"
+
+no-minimize-xyz:
+  title: Minimize without a new coordinate file (NO-MINIMIZE-XYZ)
+  cpu: no
+  gpu: yes
+
+noversion:
+  title: Unversioned file names (NOVERSION)
+  cpu: yes
+  gpu: no
+  note: the GPU code prints a notice that the keyword is retired; its files are always versioned
+
+decomp:
+  title: Choice of the spatial and FFT decompositions (DECOMP3D, DECOMPFFT-GRID, DECOMPFFT-OPTIM)
+  cpu: yes
+  gpu: yes
+  note: "default FFT grid: fitted to the nodes on the CPU, chosen by 2DECOMP&FFT on the GPU (DECOMPFFT-OPTIM is then the default)"
+
+decomp1d:
+  title: Slab decomposition along z (DECOMP1D)
+  cpu: no
+  gpu: yes

@@ -1,0 +1,18 @@
+/* Linker version script of the programs in SHARED mode.
+
+   Every object using the mpi module defines the MPI Fortran sentinels
+   (MPI_IN_PLACE, MPI_BOTTOM, ... as the commons mpi_fortran_*_). The
+   shared core addresses its own copy directly, while libmpi_mpifh binds
+   to the first exported copy: a program exporting its copy made the
+   MPI_IN_PLACE of the core unrecognized (MPI_Allgather of kewald aborted
+   with an invalid datatype, in-place reductions read garbage). Kept
+   local, the copy of the program leaves the core's to libmpi_mpifh.
+
+   So a program unit must not pass a sentinel itself: its local copy is
+   not the one libmpi_mpifh compares with, and an MPI_IN_PLACE reduction
+   of a program read its copy (zero) as the send buffer (pibar wrote zero
+   energies). The program units reduce into a separate receive buffer;
+   the core procedures they call may use the sentinels. */
+{
+  local: mpi_fortran_*;
+};

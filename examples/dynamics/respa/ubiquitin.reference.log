@@ -1,0 +1,28 @@
+# CPU code (gfortran 13.1, Open MPI 4.1.8), 8 MPI processes
+# analyze ubiquitin E
+ Total Potential Energy :             -27719.0427 Kcal/mole
+ Energy Component Breakdown :           Kcal/mole      Interactions
+ Bond Stretching                        2856.5938           6908
+ Angle Bending                          2018.1657           5094
+ Stretch-Bend                             -6.9879           1958
+ Urey-Bradley                            -55.6346           2835
+ Out-of-Plane Bend                        65.0081            651
+ Torsional Angle                         224.3761           3297
+ Pi-Orbital Torsion                       20.4306            106
+ Torsion-Torsion                         -31.4801             71
+ Van der Waals                         12862.3498        1482946
+ Atomic Multipoles                    -32736.9377         698994
+ Polarization                         -12934.9265         698994
+
+# dynamic ubiquitin 10 6.0 0.06 2 300.0
+#     Step    E Total      E Potential  E Kinetic    Temp (K)  Pres (atm)
+         1   -18874.5502   -27634.4924     8759.9422     301.82     579.53
+         2   -18929.4479   -27681.1384     8751.6904     301.53   -2380.57
+         3   -19018.3561   -27693.8782     8675.5222     298.91    1155.98
+         4   -18874.6784   -27655.0717     8780.3933     302.52    -971.65
+         5   -18960.5027   -27649.0231     8688.5204     299.36   -1780.82
+         6   -18959.9767   -27638.0658     8678.0891     299.00    1029.90
+         7   -18870.9140   -27611.9075     8740.9935     301.16   -1716.98
+         8   -18966.6286   -27698.2583     8731.6296     300.84    -264.15
+         9   -18895.9998   -27621.5456     8725.5457     300.63     848.24
+        10   -18924.6124   -27615.8019     8691.1895     299.45   -2018.54

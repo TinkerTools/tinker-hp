@@ -1,0 +1,27 @@
+[project]
+name = "deep-hp"
+version = "1.3.0"
+description = "Reproducible Python runtime environment for the Tinker-HP Deep-HP interface"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "cffi",
+  "numpy",
+  "pyyaml",
+  "fennol",
+]
+
+[project.optional-dependencies]
+cuda12 = [
+  "cupy-cuda12x",
+  "jax[cuda12]==0.5.3",
+]
+
+[tool.uv]
+default-groups = []
+
+[tool.uv.sources]
+# Public FeNNol at the commit that provides the direct-force models
+# (PairForces) with domain decomposition support, needed for a force-only
+# DMTS ML-MODEL2. Replace by the PyPI release that contains them.
+fennol = { git = "https://github.com/FeNNol-tools/FeNNol", rev = "20c2130" }

@@ -1,1 +1,0 @@
-src/colvarcomp_alchlambda.cpp

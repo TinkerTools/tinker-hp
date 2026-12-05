@@ -1,0 +1,6 @@
+sphinx==8.2.3
+myst-parser==5.1.0
+pydata-sphinx-theme==0.23.0
+sphinx-design==0.7.0
+sphinxcontrib-bibtex==2.7.0
+PyYAML==6.0.3

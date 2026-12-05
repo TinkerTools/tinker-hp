@@ -1,4 +1,0 @@
-type=driver
-plumed_modules=membranefusion
-# this is to test a different name
-arg="--plumed plumed.dat --mf_xtc FusionPoreNucleationP.xtc"

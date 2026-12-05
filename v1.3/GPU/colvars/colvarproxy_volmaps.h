@@ -1,1 +1,0 @@
-src/colvarproxy_volmaps.h

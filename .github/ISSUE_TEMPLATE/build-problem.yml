@@ -1,0 +1,41 @@
+name: Build problem
+description: Tinker-HP does not configure, compile or link.
+labels: ["build"]
+body:
+  - type: dropdown
+    id: code
+    attributes:
+      label: Code
+      options: ["CPU (cpu/)", "GPU (gpu/)", "Python interface (python/)"]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tinker-HP version or commit
+      placeholder: v1.3.0
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, compiler and version, MPI and version; for the GPU code the NVIDIA HPC SDK version, CUDA version and GPU model.
+    validations:
+      required: true
+  - type: textarea
+    id: commands
+    attributes:
+      label: Commands run
+      description: The configure or cmake command with its options, then the build command.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Error output
+      description: The first error, with the lines before it (for CMake, also tinkerhp-build-report.txt if it was written).
+      render: text
+    validations:
+      required: true

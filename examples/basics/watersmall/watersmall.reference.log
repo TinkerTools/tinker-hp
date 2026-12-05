@@ -1,0 +1,23 @@
+# CPU code (gfortran 13.1, Open MPI 4.1.8), 2 MPI processes
+# analyze watersmall E
+ Total Potential Energy :              -1932.3705 Kcal/mole
+ Energy Component Breakdown :           Kcal/mole      Interactions
+ Bond Stretching                         166.8264            432
+ Angle Bending                            88.3871            216
+ Urey-Bradley                             -4.6546            216
+ Van der Waals                           961.4154          97948
+ Atomic Multipoles                     -2198.8647          46159
+ Polarization                           -945.4801          46159
+
+# dynamic watersmall 10 1.0 0.01 2 300.0
+#     Step    E Total      E Potential  E Kinetic    Temp (K)  Pres (atm)
+         1    -1330.0805    -1927.1047      597.0243     309.09     407.48
+         2    -1327.0541    -1914.1500      587.0959     303.95    2762.00
+         3    -1327.2552    -1919.1883      591.9331     306.45    3490.89
+         4    -1329.1440    -1938.7513      609.6073     315.60    2327.55
+         5    -1331.2321    -1944.6384      613.4063     317.57     261.60
+         6    -1328.5439    -1932.0769      603.5330     312.46   -1671.24
+         7    -1323.6732    -1921.2662      597.5929     309.38   -3001.11
+         8    -1323.6202    -1929.1629      605.5427     313.50   -3492.09
+         9    -1327.5254    -1942.1439      614.6185     318.20   -2726.97
+        10    -1328.3008    -1936.8474      608.5466     315.05    -643.33

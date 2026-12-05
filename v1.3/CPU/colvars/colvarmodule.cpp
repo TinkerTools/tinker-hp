@@ -1,1 +1,0 @@
-src/colvarmodule.cpp

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tinkerhp"
+version = "1.3.0"
+description = "Python interface to Tinker-HP through the C interface of its library"
+readme = "README.md"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+ase = ["ase"]
+qmmm = ["pyscf>=2.11"]
+test = ["pytest", "ase"]
+
+[tool.setuptools.packages.find]
+include = ["tinkerhp*"]

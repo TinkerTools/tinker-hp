@@ -1,0 +1,10 @@
+# CPU code (gfortran 13.1, Open MPI 4.1.8), 2 MPI processes
+# analyze trpcage_amber E
+ Total Potential Energy :               -346.8562 Kcal/mole
+ Energy Component Breakdown :           Kcal/mole      Interactions
+ Bond Stretching                          12.4962            310
+ Angle Bending                            39.0679            565
+ Improper Torsion                          0.7661             84
+ Torsional Angle                         203.7304            843
+ Van der Waals                           -51.8980          19144
+ Charge-Charge                          -551.0188          19827

@@ -1,0 +1,1331 @@
+!
+!     Sorbonne University
+!     Washington University in Saint Louis
+!     University of Texas at Austin
+!
+!     evaluate induced dipole moments and the polarization energy
+!     of a group of atom without PBC
+!     using a (preconditioned) conjugate gradient algorithm
+!     or a JI/DIIS solver
+!     useful to define the polarization to be retrieved from the total
+!     one in "group-scaled" interactions
+!
+!     literature reference:
+!     "Scalable Evaluation of Polarization Energy and Associated Forces
+!     in Polarizable Molecular Dynamics: II. Toward Massively Parallel
+!     Computations Using Smooth Particle Mesh Ewald",L. Lagardere et al.,
+!     J. Chem. Theory Comput., 2015, 11 (6), pp 2589–2599
+!
+#include "tinker_macro.h"
+module newinduce_group_inl
+   use tintypes
+contains
+#include "pair_efld.inc.f90"
+#include "pair_tmatxb.inc.f90"
+end module
+
+subroutine newinduce_group
+   use atoms     ,only: n,n_pe
+   use atmlst
+   use domdec
+   use deriv
+   use ewald
+   use iounit
+   use inform    ,only: deb_Path,minmaxone
+   use interfaces,only: inducepcg_pme2gpu,tmatxb_p&
+      &, inducestepcg_pme2gpu, efld0_group&
+      &, efld0_directgpu2, efld0_directgpu_p&
+      &, inducepcg_group
+   use math
+   use mpole
+   use nvshmem
+   use pme
+   use polar
+   use polar_temp,only: ef,mu
+   use polpot
+   use potent
+   use units
+   use uprior
+   use utils
+   use tinMemory,only: prmem_request
+   use mdevice  ,only: main_work
+   use parallel ,only: polar_comm_t,polar_post_group_comm,polar_finish, &
+      &polar_post_group_fields,polar_finish_group_fields
+   use timestat
+   use mpi
+   use group
+   implicit none
+!
+   integer i, j, k,iploc,iipolegroup
+   integer, parameter :: nrhs=2
+   integer iglob,iglobgroup
+!
+!     MPI
+!
+   integer iipole
+   type(polar_comm_t) :: comm_ticket, group_ticket
+!
+!
+   if (.not.use_polar) return
+!
+1000 format(' illegal polalg in newinduce.')
+
+   if (deb_Path)&
+      &write(*,'(3x,a)') 'newinduce_group'
+!
+!
+!     allocate some memory and clear the arrays:
+!
+   call prmem_request(mu,3,nrhs,npolegroup,async=.true.)
+   call prmem_request(ef,3,nrhs,npolegroup,async=.true.)
+   call set_to_zero2(mu,ef,3*nrhs*npolegroup,main_work%queue)
+!
+   !call orderbuffergroup
+!
+!     compute the electric fields:
+!
+!$acc wait(main_work%queue)
+   if (deb_Path)&
+      &write(*,'(3x,a)') '>>>efld0_group'
+   call efld0_group(nrhs,ef,channel=main_work)
+   if (deb_Path)&
+      &write(*,'(3x,a)') '<<<efld0_group'
+!
+   call polar_post_group_fields(group_ticket,nrhs,ef,main_work)
+   call polar_finish_group_fields(group_ticket,nrhs,ef,main_work)
+!
+!     guess the dipoles:
+!
+!     predicted values for always stable predictor-corrector method
+!
+!$acc parallel loop async(main_work%queue) default(present) collapse(3)
+   do i = 1, npolelocgroup; do k = 1, nrhs; do j = 1, 3
+            iglobgroup = ipolegroup(poleglobgroup(i))
+            iglob = globglobgroup(iglobgroup)
+            iipole = pollist(iglob)
+            mu(j,k,i) = polarity(iipole)*ef(j,k,i)
+         enddo; enddo; enddo
+!
+!$acc wait(main_work%queue)
+   call polar_post_group_comm(comm_ticket,nrhs,mu,channel=main_work)
+   call polar_finish(comm_ticket,nrhs,mu,channel=main_work)
+!
+
+!
+!     now, call the proper solver.
+!
+   if (polalg.eq.pcg_SId) then
+      call inducepcg_group(nrhs,.true.,ef,mu)
+   else
+      if (rank.eq.0) write(iout,1000)
+      call fatal
+   end if
+
+!
+!     move the computed dipoles in the module, the remote ones too:
+!     the group forces pair each local pole with every group pole
+!
+!$acc parallel loop async(main_work%queue) default(present) collapse(2)
+   do i = 1, npolegroup; do j=1,3
+         iipolegroup = poleglobgroup(i)
+         uindgroup(j,iipolegroup) = mu(j,1,i)
+         uinpgroup(j,iipolegroup) = mu(j,2,i)
+      end do; end do
+
+
+   return
+end
+!
+subroutine inducepcg_group(nrhs,precnd,ef,mu)
+   use atmlst
+   use domdec
+   use parallel, only: get_domain_comm
+   use ewald
+   use inform     ,only: deb_Path,abort,minmaxone
+   use interfaces ,only: tmatxb_group
+   use iounit
+   use math
+   use mpole
+   use polar
+   use polpot
+   use potent     ,only: use_pmecore
+   use polar_temp ,only: res,h,pp,zr,diag
+   use timestat
+   use tinMemory  ,only: prmem_request
+   use sizes
+   use units
+   use utils
+   use mdevice    ,only: direct_work, main_work
+   use parallel   ,only: polar_comm_t,polar_post_group_comm,polar_finish, &
+      &polar_post_group_fields,polar_finish_group_fields
+   use mpi
+   use group
+   implicit none
+!
+!     solves the polarizable dipoles linear equations by preconditioned
+!     conjugate gradient. A diagonal preconditioner is used when precnd
+!     is true, otherwise the standard conjugate gradient algorithm is
+!     recovered by setting the preconditioner to one.
+!
+   integer  ,intent(in)   :: nrhs
+   logical  ,intent(in)   :: precnd
+   real(t_p),intent(in)   :: ef (:,:,:)
+   real(t_p),intent(inout):: mu (:,:,:)
+
+   integer i, it, j, k
+   real(t_p) ggold(2), alphacg(2)
+   real(r_p) gnorm(2), gg(2)
+   real(r_p),target :: mbuf(4)
+   real(r_p),pointer:: ggnew(:),ene(:)
+   real(t_p),save:: ggold1,ggold2
+   real(r_p),save:: ggnew1,ggnew2
+   real(t_p),save:: ggdev1,ggdev2
+
+   real(r_p),save:: gnorm1,gnorm2
+   real(r_p),save:: gg1,gg2
+   real(r_p),save:: ene1,ene2
+   real(t_p),save:: alphacg1,alphacg2
+   real(t_p) reg1,reg2,reg3
+   real(t_p) zero, one
+   real(r_p) zerom, pt5
+   real(r_p) resnrm
+   real(8) time1,time2
+   logical tinker_isnan_m
+   logical,save :: first_in=.true.
+   parameter (zero=0.0_ti_p,zerom=0, pt5=0.50_re_p, one=1.0_ti_p)
+!
+!     MPI
+!
+   integer iglob, iipole, ierr
+   integer iglobgroup
+   integer req1, req2, req3, req4
+   integer status(MPI_STATUS_SIZE)
+   type(polar_comm_t) :: comm_ticket, group_ticket
+
+!
+1000 format(' cgiter shortreal converged after ',I3,' iterations.',/,&
+      &' final energy        = ',2D14.7,/,&
+      &' final residual norm = ',2D14.7)
+1010 format(' energy and residual norm at iteration ',I3,':',4D12.2)
+1020 format(' Conjugate gradient solver: induced dipoles',/,&
+      &' ipole       mux         muy         muz')
+1021 format(' Conjugate gradient solver: induced p-dipoles',/,&
+      &' ipole       mux         muy         muz')
+1030 format(i6,2x,f10.7,2x,f10.7,2x,f10.7)
+1040 format(' Using a diagonal preconditioner.')
+1050 format(' Induce PCG solver not converged after ',I6,' iterations'&
+      &,/,' Residual norm ', d10.5)
+
+   if (deb_Path)&
+      &write(*,'(3x,a)') 'inducepcg_group'
+!
+!
+!     allocate some memory and setup the preconditioner:
+!
+   ggnew(1:2) => mbuf(1:2)
+   ene(1:2)   => mbuf(3:4)
+
+   call prmem_request(zr,3,nrhs,max(npolelocgroup,1),&
+      &async=.true.)
+   call prmem_request(res,3,nrhs,max(npolelocgroup,1),&
+      &async=.true.)
+   call prmem_request(h ,3,nrhs,max(npolegroup,1),&
+      &async=.true.)
+   call prmem_request(pp ,3,nrhs,max(npolegroup,1),&
+      &async=.true.)
+   call prmem_request(diag,max(npolelocgroup,1),async=.true.)
+
+   if (first_in) then
+!$acc enter data create(gg1,gg2)
+      first_in=.false.
+   end if
+!$acc data present(res,h,pp,zr,diag,gg1,gg2) &
+!$acc     present(mu,ef,poleglobgroup,polarity &
+!$acc   ,ipolegroup,pollist,globglobgroup)
+
+   if (precnd) then
+!$acc parallel loop async default(present)
+      do i = 1, npolelocgroup
+         iglobgroup = ipolegroup(poleglobgroup(i))
+         iglob = globglobgroup(iglobgroup)
+         iipole = pollist(iglob)
+         diag(i) = polarity(iipole)
+      end do
+      if (polprt.ge.2.and.rank.eq.0) write (iout,1040)
+   else
+!$acc parallel loop async
+      do i = 1, npolelocgroup
+         diag(i) = one
+      end do
+   end if
+!
+!     initialize
+!
+   call set_to_zero2(res,zr,3*nrhs*npolelocgroup,main_work%queue)
+   call set_to_zero2( pp, h,3*nrhs*npolegroup ,main_work%queue)
+!
+!     now, compute the initial direction
+!
+   ggold = zero
+   ggold1 = zero
+   ggold2 = zero
+!
+!$acc wait
+   call tmatxb_group(nrhs,.true.,mu,h)
+
+   call polar_post_group_fields(group_ticket,nrhs,h,direct_work)
+   call polar_finish_group_fields(group_ticket,nrhs,h,direct_work)
+!
+!$acc parallel loop collapse(3) async &
+!$acc         reduction(+:ggold1,ggold2)
+   do k=1,npolelocgroup; do j=1,nrhs; do i=1,3
+            res(i,j,k) = ef(i,j,k) - h(i,j,k)
+            zr(i,j,k)  = res(i,j,k)*diag(k)
+            pp(i,j,k)  = zr(i,j,k)
+            if (btest(j,0)) then
+               ggold1  = ggold1 + res(i,j,k)*zr(i,j,k)
+            else
+               ggold2  = ggold2 + res(i,j,k)*zr(i,j,k)
+            end if
+         end do; end do; end do
+!$acc wait
+
+   ggold(1) = ggold1
+   ggold(2) = ggold2
+
+   if(nproc>1) then
+      call MPI_IALLREDUCE(MPI_IN_PLACE,ggold(1),nrhs,MPI_TPREC,&
+         &MPI_SUM,get_domain_comm(),req1,ierr)
+!
+      call polar_post_group_comm(comm_ticket,nrhs,pp,channel=main_work)
+      call polar_finish(comm_ticket,nrhs,pp,channel=main_work)
+      call MPI_WAIT(req1,status,ierr)
+   endif
+!
+!     now, start the main loop:
+!
+   do it = 1, politer
+!
+      call tmatxb_group(nrhs,.true.,pp,h)
+      call polar_post_group_fields(group_ticket,nrhs,h,direct_work)
+      call polar_finish_group_fields(group_ticket,nrhs,h,direct_work)
+!$acc serial async
+      gg1=zerom; gg2=zerom
+!$acc end serial
+!
+!$acc parallel loop collapse(3) async(main_work%queue)
+      do i = 1,npolelocgroup
+         do j = 1,nrhs
+            do k = 1, 3
+               if (btest(j,0)) then
+                  gg1 = gg1 + pp(k,j,i)*h(k,j,i)
+               else
+                  gg2 = gg2 + pp(k,j,i)*h(k,j,i)
+               end if
+            end do
+         end do
+      end do
+!$acc update host(gg1,gg2) async(main_work%queue)
+!$acc wait
+      gg(1)=gg1; gg(2)=gg2
+      if(nproc>1) then
+         call MPI_IALLREDUCE(MPI_IN_PLACE,gg(1),nrhs,MPI_RPREC,MPI_SUM,&
+            &get_domain_comm(),req2,ierr)
+         call MPI_WAIT(req2,status,ierr)
+         gg1 = gg(1); gg2 = gg(2)
+!$acc update device(gg1,gg2) async(main_work%queue)
+      endif
+      do k = 1, nrhs
+         if (gg(k).eq.zero) goto 30
+      end do
+      alphacg  = ggold/gg
+      ggnew  = zerom
+      ene    = zerom
+      ggnew1 = zerom; ggnew2 = zerom;
+      ene1   = zerom; ene2   = zerom;
+      ggdev1 = ggold1/gg1; ggdev2 = ggold2/gg2
+
+!$acc parallel loop collapse(3) async(main_work%queue)
+      do k=1,npolelocgroup; do j=1,nrhs; do i=1,3
+               if (btest(j,0)) then
+                  mu (i,j,k) = mu (i,j,k) + ggdev1*pp(i,j,k)
+                  res(i,j,k) = res(i,j,k) - ggdev1*h (i,j,k)
+                  zr (i,j,k) = diag(k)* res(i,j,k)
+                  ggnew1     = ggnew1 + res(i,j,k)*zr(i,j,k)
+                  ene1    = ene1 + (mu(i,j,k)*(res(i,j,k)+ef(i,j,k)))
+               else
+                  mu (i,j,k) = mu (i,j,k) + ggdev2*pp(i,j,k)
+                  res(i,j,k) = res(i,j,k) - ggdev2*h (i,j,k)
+                  zr (i,j,k) = diag(k)* res(i,j,k)
+                  ggnew2     = ggnew2 + res(i,j,k)*zr(i,j,k)
+                  ene2    = ene2 + (mu(i,j,k)*(res(i,j,k)+ef(i,j,k)))
+               end if
+            end do; end do; end do
+!$acc wait(main_work%queue)
+      ene2 = -pt5*ene2; ene1 = -pt5*ene1
+      ggnew(1)=ggnew1; ggnew(2)=ggnew2
+      ene(1)=  ene1;   ene(2)=  ene2
+
+      if(nproc>1) then
+         call MPI_IALLREDUCE(MPI_IN_PLACE,mbuf(1),2*nrhs,MPI_RPREC,&
+            &MPI_SUM,get_domain_comm(),req3,ierr)
+         call MPI_WAIT(req3,status,ierr)
+         ggnew1 = ggnew(1); ggnew2=ggnew(2)
+      endif
+      resnrm = zero
+      do k = 1, nrhs
+         gnorm(k) = sqrt(ggnew(k)/real(3*npolegroup,r_p))
+         resnrm   = max(resnrm,gnorm(k))
+      end do
+      if (polprt.ge.2.and.rank.eq.0) write(iout,1010)&
+         &it, (ene(k)*coulomb, gnorm(k), k = 1, nrhs)
+
+      ggdev1 = ggnew(1)/ggold(1); ggdev2 = ggnew(2)/ggold(2)
+      ggold(1:2) = ggnew(1:2)
+      ggold1 = ggold(1); ggold2 = ggold(2)
+
+      if ((it.eq.politer.and.resnrm.gt.poleps)&
+         &.or.tinker_isnan_m(gnorm(1))) then
+         ! Not converged Abort
+         write(0,1050) it,max(gnorm(1),gnorm(2))
+         abort = .true.
+      endif
+      if (resnrm.lt.poleps) then
+         if (polprt.ge.1.and.rank.eq.0) write(iout,1000) it,&
+            &(ene(k)*coulomb, k = 1, nrhs), (gnorm(k), k = 1, nrhs)
+         goto 10
+      end if
+
+!$acc parallel loop collapse(3) async(main_work%queue)
+      do k = 1,npolelocgroup; do j = 1,nrhs; do i = 1, 3
+               if (btest(j,0)) then
+                  pp(i,j,k) = zr(i,j,k) + ggdev1*pp(i,j,k)
+               else
+                  pp(i,j,k) = zr(i,j,k) + ggdev2*pp(i,j,k)
+               end if
+            end do; end do; end do
+!
+      call polar_post_group_comm(comm_ticket,nrhs,pp,channel=main_work)
+      call polar_finish(comm_ticket,nrhs,pp,channel=main_work)
+
+   end do
+10 continue
+!
+   call polar_post_group_comm(comm_ticket,nrhs,mu,channel=main_work)
+   call polar_finish(comm_ticket,nrhs,mu,channel=main_work)
+!
+!     finalize and debug printing:
+!
+   if (polprt.ge.3) then
+      write(iout,1020)
+!$acc wait
+!$acc update host(poleglobgroup,mu)
+      do i = 1, npolelocgroup
+         iglobgroup = ipolegroup(poleglobgroup(i))
+         iglob = globglobgroup(iglobgroup)
+         write(iout,1030) iglob, (mu(j,1,i), j = 1, 3)
+      end do
+   end if
+   if (polprt.ge.4) then
+      write(iout,1021)
+!$acc wait
+!$acc update host(poleglobgroup,mu)
+      do i = 1, npolelocgroup
+         iglobgroup = ipolegroup(poleglobgroup(i))
+         iglob = globglobgroup(iglobgroup)
+         write(iout,1030) iglob, (mu(j,2,i), j = 1, 3)
+      end do
+   end if
+
+30 continue
+
+!$acc end data
+   return
+end
+
+
+subroutine efld0_group(nrhs,ef,channel)
+!
+!     Compute the direct space contribution to the permanent electric field.
+!      Also compute the "p" field, which is used to
+!     compute the energy according to the AMOEBA force field.
+!
+   use atmlst  ,only: poleglobnl
+   use atoms   ,only: x,y,z
+   !use couple  ,only: i12,i13,i14,i15,n12,n13,n14,n15
+   use domdec  ,only: rank,loc,nbloc
+   use ewald   ,only: aewald
+   use newinduce_group_inl
+   use inform  ,only: deb_Path
+   use interfaces ,only: efld0_group_correct_scaling
+   use math    ,only: sqrtpi
+   use mpole   ,only: npolebloc,ipole,rpole,npolelocnl,pollist
+   use polar   ,only: pdamp,thole
+   use potent  , only : use_polarshortreal
+   !use polgrp  ,only: ip11,ip12,ip13,ip14,np11,np12,np13,np14
+   use shunt   ,only: cut2
+   use mdevice ,only: channel_t
+   use timestat   ,only: timer_enter,timer_exit,timer_efld0_direct
+   use tinheader  ,only: ti_p,re_p
+   use group
+   implicit none
+   integer  , intent(in)    :: nrhs
+   real(t_p), intent(inout) :: ef(:,:,:)
+   type(channel_t), intent(in) :: channel
+
+   integer :: i,iglob,iploc,kk,kkk
+   integer :: ii,j,k,ksp,kd,iipole,kbis,kpole,kglob
+   integer :: iipolegroup, iglobgroup,ilocgroup
+   integer :: kglobgroup, klocgroup
+   real(t_p) pdi,pti
+   real(t_p) xi,yi,zi,d2
+   real(t_p) pgamma,damp
+   real(t_p) alsq2, alsq2n
+   real(t_p), parameter ::  one=1.0_ti_p
+   real(t_p) pscale,dscale
+   real(t_p) d,bn1,bn2,sc3,sc5
+   type(rpole_elt) ip,kp
+   type(real3) fid,fip,fkd,fkp,pos
+
+!
+!
+   if (deb_Path) then
+!$acc wait
+      write(0,'(3x,a)') 'efld0_group'
+   endif
+
+!$acc parallel loop gang vector_length(32) &
+!$acc         present(ef) &
+!$acc         present(poleglobgroup,ipolegroup,globglobgroup, &
+!$acc  pollist ,locgroup,pdamp,polelocgroup, &
+!$acc  thole,x,y,z,rpole) &
+!$acc         private(ip) &
+!$acc         async(channel%queue)
+   do ii = 1, npolelocgroup
+      iipolegroup = poleglobgroup(ii)
+      iglobgroup = ipolegroup(iipolegroup)
+      iglob = globglobgroup(iglobgroup)
+      iipole = pollist(iglob)
+
+      pdi      = pdamp(iipole)
+      pti      = thole(iipole)
+      xi       = x    (iglob)
+      yi       = y    (iglob)
+      zi       = z    (iglob)
+
+      ip%c     = rpole(01,iipole)
+      ip%dx    = rpole(02,iipole)
+      ip%dy    = rpole(03,iipole)
+      ip%dz    = rpole(04,iipole)
+      ip%qxx   = rpole(05,iipole)
+      ip%qxy   = rpole(06,iipole)
+      ip%qxz   = rpole(07,iipole)
+      ip%qyy   = rpole(09,iipole)
+      ip%qyz   = rpole(10,iipole)
+      ip%qzz   = rpole(13,iipole)
+!
+!$acc loop vector private(kp,fip,fid,fkp,fkd,pos)
+      do kkk = iipolegroup+1, npolegroup
+         kglobgroup = ipolegroup(kkk)
+         kglob = globglobgroup(kglobgroup)
+         kpole = pollist(kglob)
+         kk = polelocgroup(kkk)
+         klocgroup = locgroup(kglobgroup)
+
+         pos%x  = x (kglob) - xi
+         pos%y  = y (kglob) - yi
+         pos%z  = z (kglob) - zi
+
+         d2     = pos%x**2 + pos%y**2 + pos%z**2
+
+         kp%c   = rpole( 1, kpole)
+         kp%dx  = rpole( 2, kpole)
+         kp%dy  = rpole( 3, kpole)
+         kp%dz  = rpole( 4, kpole)
+         kp%qxx = rpole( 5, kpole)
+         kp%qxy = rpole( 6, kpole)
+         kp%qxz = rpole( 7, kpole)
+         kp%qyy = rpole( 9, kpole)
+         kp%qyz = rpole(10, kpole)
+         kp%qzz = rpole(13, kpole)
+
+         damp   = pdi * pdamp(kpole)
+         pgamma = min( pti,thole(kpole) )
+
+         call efld0_couple(d2,pos,ip,kp,0._ti_p,0._ti_p,&
+            &0._ti_p,damp,pgamma,1.0_ti_p,1.0_ti_p,&
+            &fid,fip,fkd,fkp,d,bn1,bn2,sc3,sc5,.false.)
+
+!$acc atomic update
+         ef(1,1,ii) = ef(1,1,ii) + fid%x
+!$acc atomic update
+         ef(2,1,ii) = ef(2,1,ii) + fid%y
+!$acc atomic update
+         ef(3,1,ii) = ef(3,1,ii) + fid%z
+!$acc atomic update
+         ef(1,2,ii) = ef(1,2,ii) + fip%x
+!$acc atomic update
+         ef(2,2,ii) = ef(2,2,ii) + fip%y
+!$acc atomic update
+         ef(3,2,ii) = ef(3,2,ii) + fip%z
+!$acc atomic update
+         ef(1,1,kk)  = ef(1,1,kk ) + fkd%x
+!$acc atomic update
+         ef(2,1,kk)  = ef(2,1,kk ) + fkd%y
+!$acc atomic update
+         ef(3,1,kk)  = ef(3,1,kk ) + fkd%z
+!$acc atomic update
+         ef(1,2,kk)  = ef(1,2,kk ) + fkp%x
+!$acc atomic update
+         ef(2,2,kk)  = ef(2,2,kk ) + fkp%y
+!$acc atomic update
+         ef(3,2,kk)  = ef(3,2,kk ) + fkp%z
+
+      end do
+   end do
+
+
+!
+   call efld0_group_correct_scaling(nrhs,ef,channel=channel)
+
+   return
+end
+
+subroutine efld0_group_correct_scaling(nrhs,ef,channel)
+   use atmlst
+   use group
+   use atoms    ,only: x,y,z
+   use domdec   ,only: rank,loc,nbloc
+   use ewald    ,only: aewald
+   use newinduce_group_inl
+   use inform   ,only: deb_Path
+   use math     ,only: sqrtpi
+   use mpole    ,only: npolebloc,ipole,rpole,poleloc,npolelocnl
+   use neigh    ,only: nelst,elst
+   use potent   ,only: use_polarshortreal
+   use polar    ,only: pdamp,thole
+   use shunt    ,only: cut2
+   use mdevice  ,only: channel_t
+   use timestat ,only: timer_enter,timer_exit,timer_efld0_direct
+   use tinheader,only: ti_p
+   implicit none
+
+   ! shape(ef) = (/3,nrhs,npolegroup/)
+   integer, intent(in) :: nrhs
+   real(t_p),intent(inout):: ef(:,:,:)
+   type(channel_t), intent(in) :: channel
+
+   integer i,iglob,iploc,kk
+   integer ii,j,k,ksp,kd,iipole,kbis,kpole,kglob
+   integer iglobgroup, kglobgroup
+   real(t_p) pdi,pti
+   real(t_p) xi,yi,zi,d2
+   real(t_p) thole1,pgamma,damp
+   real(t_p) one
+   real(t_p) pscale,dscale
+   real(t_p) d,bn1,bn2,sc3,sc5
+   type(real3) fid,fip,fkd,fkp,pos
+   type(rpole_elt) ip,kp
+   real(t_p) fgrp
+   parameter(one =1.0_ti_p)
+   integer iga,igb
+!
+   if (deb_Path) write(*,'(4x,a)') 'efld0_group_correct_scaling'
+
+
+!$acc parallel loop gang vector &
+!$acc         present(ef) &
+!$acc         present(loclocgroup,locgroup,polelocgroup,pollistgroup, &
+!$acc  pdamp,thole,x,y,z,rpole,nelst,elst,poleloc, &
+!$acc  dpcorrect_ik_group,dpcorrect_scale_group) &
+!$acc         private(fid,fip,fkd,fkp,pos,ip,kp) &
+!$acc         async(channel%queue)
+   do ii = 1, n_dpscale_group
+      iipole = dpcorrect_ik_group(2*(ii-1)+1)
+      kpole  = dpcorrect_ik_group(2*(ii-1)+2)
+
+      dscale = dpcorrect_scale_group(2*(ii-1)+1)
+      pscale = dpcorrect_scale_group(2*(ii-1)+2)
+
+      iglob  = ipole     (iipole)
+      kglob  = ipole  (kpole)
+
+      iglobgroup = loclocgroup(iglob)
+      i = locgroup(iglobgroup)
+      iploc = polelocgroup(pollistgroup(iglobgroup))
+
+      kglobgroup = loclocgroup(kglob)
+      k = locgroup(kglobgroup)
+      kbis = polelocgroup(pollistgroup(kglobgroup))
+
+      if (iploc.lt.1.or.iploc.gt.npolegroup.or.&
+         &kbis.lt.1.or. kbis.gt.npolegroup) cycle
+
+      pdi    = pdamp(iipole)
+      pti    = thole(iipole)
+
+      pos%x  = x(kglob) - x(iglob)
+      pos%y  = y(kglob) - y(iglob)
+      pos%z  = z(kglob) - z(iglob)
+      !call image_inl(pos%x,pos%y,pos%z)
+      d2     = pos%x**2 + pos%y**2 + pos%z**2
+
+      ip%c   = rpole(01,iipole)
+      ip%dx  = rpole(02,iipole)
+      ip%dy  = rpole(03,iipole)
+      ip%dz  = rpole(04,iipole)
+      ip%qxx = rpole(05,iipole)
+      ip%qxy = rpole(06,iipole)
+      ip%qxz = rpole(07,iipole)
+      ip%qyy = rpole(09,iipole)
+      ip%qyz = rpole(10,iipole)
+      ip%qzz = rpole(13,iipole)
+
+      kp%c   = rpole(01, kpole)
+      kp%dx  = rpole(02, kpole)
+      kp%dy  = rpole(03, kpole)
+      kp%dz  = rpole(04, kpole)
+      kp%qxx = rpole(05, kpole)
+      kp%qxy = rpole(06, kpole)
+      kp%qxz = rpole(07, kpole)
+      kp%qyy = rpole(09, kpole)
+      kp%qyz = rpole(10, kpole)
+      kp%qzz = rpole(13, kpole)
+
+      thole1 = thole(kpole)
+      damp   = pdi * pdamp(kpole)
+      pgamma = min( pti,thole1 )
+
+      call efld0_couple(d2,pos,ip,kp,0._ti_p,0._ti_p,&
+         &0.0_ti_p,damp,pgamma,dscale,pscale,&
+         &fid,fip,fkd,fkp,d,bn1,bn2,sc3,sc5,.true.)
+
+      if (dscale.ne.0.0_ti_p) then
+!$acc atomic update
+         ef(1,1,iploc) = ef(1,1,iploc) + fid%x
+!$acc atomic update
+         ef(2,1,iploc) = ef(2,1,iploc) + fid%y
+!$acc atomic update
+         ef(3,1,iploc) = ef(3,1,iploc) + fid%z
+!$acc atomic update
+         ef(1,1,kbis)  = ef(1,1,kbis ) + fkd%x
+!$acc atomic update
+         ef(2,1,kbis)  = ef(2,1,kbis ) + fkd%y
+!$acc atomic update
+         ef(3,1,kbis)  = ef(3,1,kbis ) + fkd%z
+      end if
+      if (pscale.ne.0.0_ti_p) then
+!$acc atomic update
+         ef(1,2,iploc) = ef(1,2,iploc) + fip%x
+!$acc atomic update
+         ef(2,2,iploc) = ef(2,2,iploc) + fip%y
+!$acc atomic update
+         ef(3,2,iploc) = ef(3,2,iploc) + fip%z
+!$acc atomic update
+         ef(1,2,kbis)  = ef(1,2,kbis ) + fkp%x
+!$acc atomic update
+         ef(2,2,kbis)  = ef(2,2,kbis ) + fkp%y
+!$acc atomic update
+         ef(3,2,kbis)  = ef(3,2,kbis ) + fkp%z
+      end if
+   end do
+end subroutine
+!
+subroutine tmatxb_group(nrhs,dodiag,mu,efi)
+!
+!     Compute the direct space contribution to the electric field due to the current value
+!     of the induced dipoles
+!
+   use atoms   , only : x, y, z
+   use atmlst  , only : poleglobnl
+   !use erf_mod
+   use ewald   , only : aewald
+   use inform  , only : deb_Path
+   use interfaces ,only: tmatxb_correct_interactions_group
+   use math    , only : sqrtpi
+   use mpole   , only : ipole,poleloc,npolelocnl,pollist
+   use neigh   , only : nelst,nelstc,elst,shortelst,nshortelstc
+   use polar   , only : polarity, thole, pdamp,tinypol
+   use shunt   , only : cut2
+   use utils   , only : set_to_zero1
+   use mdevice , only : direct_work
+   use tinTypes , only : real3,real6
+   use scaling  , only : maxscaling1
+   use domdec  , only : rank, loc
+   use polgrp  , only : np11, np12, np13, np14, ip11, ip12, ip13,ip14
+   use polpot  , only : u1scale, u2scale, u3scale, u4scale
+   use potent  , only : use_polarshortreal
+   use tinheader ,only: ti_p
+   use newinduce_group_inl
+   use group
+   implicit none
+   integer, intent(in) ::  nrhs
+   logical, intent(in) ::  dodiag
+   real(t_p), intent(in) ::  mu(:,:,:)
+   real(t_p), intent(inout) ::  efi(:,:,:)
+   integer iglobgroup,kglobgroup
+   integer :: iipolegroup
+   integer  kk, kkk
+   integer    :: i, j, k, irhs
+   integer    :: start,finla,sized        ! Indexes associated to Matvec split
+   integer    :: ii, iipole, iglob, iploc ! Indexes associated to local atom
+   integer    :: kpole, kpoleloc, kglob   ! Indexes associated to neighbor atom
+   integer,pointer :: lst(:,:),nlst(:)    ! pointers to neighbor list
+   real(t_p)  :: d2                     ! Distance (d2 squared) between atoms
+   real(t_p)  :: alsq2, alsq2n          ! ewald precomputed constants
+   real(t_p)  :: sdamp,pgamma
+   real(t_p)  :: tmp,ipolar
+   type(real6):: dpui,dpuk  ! store coefficients of mu
+   type(real3):: posi,dist  ! position of i pole and distance between i and k
+   type(real3):: fid,fip    ! Contribution of local pair to efi(iploc)
+   type(real3):: fkd,fkp    ! Contribution of local pair to efi(iploc)
+   real(t_p) uscale,fgrp ! Scaling factor for interaction
+   integer :: iga,igb
+
+
+   if (deb_Path) print '(2X,A)','tmatxbgroup'
+
+!
+!     initialize the result vector
+!
+   call set_to_zero1(efi,3*nrhs*npolegroup,direct_work%queue)
+!$acc wait
+   if (deb_Path) print '(2X,A)','tmatxbgroup start'
+!
+!     gather some parameters, then set up the damping factors.
+!
+!
+!$acc parallel loop gang vector_length(32) &
+!$acc         present(mu,efi,polarity,pollist,ipolegroup,polelocgroup, &
+!$acc  loc,x,y,z,pdamp,thole,poleglobgroup,globglobgroup) &
+!$acc         private(posi,dpui) &
+!$acc         async(direct_work%queue)
+   do ii = 1, npolelocgroup
+      iipolegroup =  poleglobgroup(ii)
+      iglobgroup = ipolegroup(iipolegroup)
+      iglob = globglobgroup(iglobgroup)
+      iipole = pollist(iglob)
+
+      posi%x  = x(iglob)
+      posi%y  = y(iglob)
+      posi%z  = z(iglob)
+      dpui%x  = mu(1,1,ii)
+      dpui%y  = mu(2,1,ii)
+      dpui%z  = mu(3,1,ii)
+      dpui%xx = mu(1,2,ii)
+      dpui%yy = mu(2,2,ii)
+      dpui%zz = mu(3,2,ii)
+!
+!$acc loop vector private(dist,dpuk,fid,fip,fkp,fkd)
+      do kkk = iipolegroup+1, npolegroup
+         kglobgroup = ipolegroup(kkk)
+         kglob = globglobgroup(kglobgroup)
+         kpole = pollist(kglob)
+         kk = polelocgroup(kkk)
+!
+!     compute the distances and the scaling factors according to
+!     Thole's model.
+!
+         dist%x = x(kglob) - posi%x
+         dist%y = y(kglob) - posi%y
+         dist%z = z(kglob) - posi%z
+         !call image_inl(dist%x,dist%y,dist%z)
+         d2 = dist%x*dist%x + dist%y*dist%y + dist%z*dist%z
+
+         sdamp   = pdamp(iipole) * pdamp(kpole)
+         pgamma  = min(thole(iipole),thole(kpole))
+
+         dpuk%x   = mu(1,1,kk)
+         dpuk%y   = mu(2,1,kk)
+         dpuk%z   = mu(3,1,kk)
+         dpuk%xx  = mu(1,2,kk)
+         dpuk%yy  = mu(2,2,kk)
+         dpuk%zz  = mu(3,2,kk)
+
+         call tmatxb_couple(d2,dist,dpui,dpuk,&
+            &sdamp,pgamma,0._ti_p,0._ti_p,0._ti_p,1.0_ti_p,&
+            &fid,fip,fkd,fkp,.false.)
+
+
+         ! increment electric field for each atoms
+!$acc atomic update
+         efi(1,1,ii)    = efi(1,1,ii)    + fid%x
+!$acc atomic update
+         efi(2,1,ii)    = efi(2,1,ii)    + fid%y
+!$acc atomic update
+         efi(3,1,ii)    = efi(3,1,ii)    + fid%z
+!$acc atomic update
+         efi(1,2,ii)    = efi(1,2,ii)    + fip%x
+!$acc atomic update
+         efi(2,2,ii)    = efi(2,2,ii)    + fip%y
+!$acc atomic update
+         efi(3,2,ii)    = efi(3,2,ii)    + fip%z
+!$acc atomic update
+         efi(1,1,kk) = efi(1,1,kk) + fkd%x
+!$acc atomic update
+         efi(2,1,kk) = efi(2,1,kk) + fkd%y
+!$acc atomic update
+         efi(3,1,kk) = efi(3,1,kk) + fkd%z
+!$acc atomic update
+         efi(1,2,kk) = efi(1,2,kk) + fkp%x
+!$acc atomic update
+         efi(2,2,kk) = efi(2,2,kk) + fkp%y
+!$acc atomic update
+         efi(3,2,kk) = efi(3,2,kk) + fkp%z
+      end do
+   end do
+
+   call tmatxb_correct_interactions_group(nrhs,mu,efi)
+
+   if(dodiag) then
+!
+!     if dodiag is true, also compute the "self-induced" field,
+!     i.e., the diagonal portion of the matrix/vector product.
+!
+!$acc  parallel loop collapse(3) async(direct_work%queue) &
+!$acc          default(present)
+      do i = 1, npolelocgroup; do irhs = 1, nrhs; do j = 1, 3
+               iglobgroup = ipolegroup(poleglobgroup(i))
+               iglob = globglobgroup(iglobgroup)
+               iipole = pollist(iglob)
+
+               ipolar = polarity(iipole)
+               !if no polarisability, take a negligeable value to allow convergence
+               if (ipolar  == 0.0_ti_p) then
+                  tmp = mu(j,irhs,i)*(1.0_ti_p/tinypol)
+               else
+                  tmp = mu(j,irhs,i)/ipolar
+               end if
+
+               efi(j,irhs,i) = efi(j,irhs,i) + tmp
+
+            end do; enddo; enddo
+   end if
+
+end
+
+subroutine tmatxb_correct_interactions_group(nrhs,mu,efi)
+   use atoms   , only : x, y, z
+   use atmlst  , only : poleglobnl
+   !use erf_mod
+   use ewald   , only : aewald
+   use math    , only : sqrtpi
+   use mpole   , only : ipole,poleloc,npolelocnl,npolebloc
+   use polar   , only : polarity, thole, pdamp
+   use shunt   , only : cut2
+   use mdevice , only : direct_work
+   use tinTypes , only : real3,real6
+   use parallel, only : comm_opt
+   use domdec  , only : loc
+   use polpot  , only : n_uscale,ucorrect_ik,ucorrect_scale
+   use tinheader ,only: ti_p
+   use newinduce_group_inl
+   use group
+   use inform
+   implicit none
+   integer, intent(in) :: nrhs
+   real(t_p) ,intent(in) :: mu (:,:,:)
+   real(t_p) ,intent(out):: efi(:,:,:)
+
+   integer :: iglobgroup,kglobgroup,kbis
+   integer    :: i, j, k, irhs
+   integer    :: ii, iipole, iglob, iploc ! Indexes associated to local atom
+   integer    :: kpole, kpoleloc, kglob   ! Indexes associated to neighbor atom
+   real(t_p)  :: d2                     ! Distance (d2 squared) between atoms
+   real(t_p)  :: alsq2, alsq2n          ! ewald precomputed constants
+   real(t_p)  :: sdamp,pgamma
+   type(real6):: dpui,dpuk  ! store coefficients of mu
+   type(real3):: posi,dist  ! position of i pole and distance between i and k
+   type(real3):: fid,fip    ! Contribution of local pair to efi(iploc)
+   type(real3):: fkd,fkp    ! Contribution of local pair to efi(iploc)
+   integer :: iga,igb
+   real(t_p) uscale,fgrp ! Scaling factor for interaction
+
+
+   if (n_uscale_group.eq.0) return
+
+   if (deb_Path) print '(2X,A)','tmatxb_correct_interactions_group'
+
+   ! Scaling corrections loop
+!$acc parallel loop default(present) &
+!$acc         private(dpui,dpuk,dist,fid,fip,fkd,fkp) &
+!$acc         async(direct_work%queue)
+   do ii = 1,n_uscale_group
+      iipole   = ucorrect_ik_group(2*(ii-1)+1)
+      kpole    = ucorrect_ik_group(2*(ii-1)+2)
+      uscale   = ucorrect_scale_group(ii)
+
+      iglob  = ipole     (iipole)
+      kglob  = ipole  (kpole)
+
+      iglobgroup = loclocgroup(iglob)
+      i = locgroup(iglobgroup)
+      iploc = polelocgroup(pollistgroup(iglobgroup))
+
+      kglobgroup = loclocgroup(kglob)
+      k = locgroup(kglobgroup)
+      kbis = polelocgroup(pollistgroup(kglobgroup))
+      !skip atom if it is not polarizable
+      !FIXME do we need to test on polarity
+      if (polarity(iipole) == 0) cycle
+      if (iploc.eq.0.or.iploc.gt.npolegroup) cycle
+      if (kbis.eq.0.or.kbis.gt.npolegroup) cycle
+
+      dpui%x   = mu(1,1,iploc)
+      dpui%y   = mu(2,1,iploc)
+      dpui%z   = mu(3,1,iploc)
+      dpui%xx  = mu(1,2,iploc)
+      dpui%yy  = mu(2,2,iploc)
+      dpui%zz  = mu(3,2,iploc)
+
+      dpuk%x   = mu(1,1,kbis)
+      dpuk%y   = mu(2,1,kbis)
+      dpuk%z   = mu(3,1,kbis)
+      dpuk%xx  = mu(1,2,kbis)
+      dpuk%yy  = mu(2,2,kbis)
+      dpuk%zz  = mu(3,2,kbis)
+
+      dist%x   = x(kglob) - x(iglob)
+      dist%y   = y(kglob) - y(iglob)
+      dist%z   = z(kglob) - z(iglob)
+      !call image_inl(dist%x,dist%y,dist%z)
+      d2  = dist%x*dist%x + dist%y*dist%y + dist%z*dist%z
+
+      sdamp    = pdamp(iipole) * pdamp(kpole)
+      pgamma   = min(thole(iipole),thole(kpole))
+
+      call tmatxb_couple(d2,dist,dpui,dpuk,&
+         &sdamp,pgamma,0._ti_p,0._ti_p,0._ti_p,uscale,&
+         &fid,fip,fkd,fkp,.true.)
+
+      ! increment electric field for each atoms
+!$acc atomic update
+      efi(1,1,iploc)    = efi(1,1,iploc)    + fid%x
+!$acc atomic update
+      efi(2,1,iploc)    = efi(2,1,iploc)    + fid%y
+!$acc atomic update
+      efi(3,1,iploc)    = efi(3,1,iploc)    + fid%z
+!$acc atomic update
+      efi(1,2,iploc)    = efi(1,2,iploc)    + fip%x
+!$acc atomic update
+      efi(2,2,iploc)    = efi(2,2,iploc)    + fip%y
+!$acc atomic update
+      efi(3,2,iploc)    = efi(3,2,iploc)    + fip%z
+!$acc atomic update
+      efi(1,1,kbis) = efi(1,1,kbis) + fkd%x
+!$acc atomic update
+      efi(2,1,kbis) = efi(2,1,kbis) + fkd%y
+!$acc atomic update
+      efi(3,1,kbis) = efi(3,1,kbis) + fkd%z
+!$acc atomic update
+      efi(1,2,kbis) = efi(1,2,kbis) + fkp%x
+!$acc atomic update
+      efi(2,2,kbis) = efi(2,2,kbis) + fkp%y
+!$acc atomic update
+      efi(3,2,kbis) = efi(3,2,kbis) + fkp%z
+   end do
+end
+
+!
+!    subroutine orderbuffergroup : get sizes and indexes of all the domains
+!
+
+subroutine orderbuffergroup
+   use parallel, only: get_direct_comm
+   use atoms
+   use domdec
+   use parallel, only: get_domain_comm
+   use group
+   use mpole
+   use potent
+   use mpi
+   use inform
+   implicit none
+   integer i,iproc,tag,status(MPI_STATUS_SIZE)
+   integer ierr,idomlen,ibeg
+   integer count
+   integer, allocatable :: reqrec(:), reqsend(:)
+!
+   if (nproc.eq.1.or.((use_pmecore).and.(rank.gt.ndir-1))) return
+
+   if (deb_Path) print '(2X,A)','>>>orderbuffergroup'
+
+   allocate (reqrec(nproc))
+   allocate (reqsend(nproc))
+!
+!     deal with atoms first
+!
+   domlengroup(rank+1) = nlocatgroup
+
+   do iproc = 0, nproc-1
+      if (iproc.ne.rank) then
+         tag = nproc*rank + iproc + 1
+         call MPI_IRECV(domlengroup(iproc+1),1,MPI_INT,iproc,tag,&
+            &get_domain_comm(),reqrec(iproc+1),ierr)
+      end if
+   end do
+   do iproc = 0, nproc-1
+      if (iproc.ne.rank) then
+         tag = nproc*iproc + rank + 1
+         call MPI_ISEND(domlengroup(rank+1),1,MPI_INT,iproc,tag,&
+            &get_domain_comm(),reqsend(iproc+1),ierr)
+      end if
+   end do
+   do iproc = 0, nproc-1
+      if (iproc.ne.rank) then
+         call MPI_WAIT(reqsend(iproc+1),status,ierr)
+         call MPI_WAIT(reqrec(iproc+1),status,ierr)
+      end if
+   end do
+!
+   bufbeggroup(rank+1) = 1
+   count = domlengroup(rank+1)
+   do iproc = 0, nproc-1
+      if (iproc.ne.rank) then
+         if (domlengroup(iproc+1).eq.0) then
+            bufbeggroup(iproc+1) = 1
+         else
+            bufbeggroup(iproc+1) = count + 1
+         end if
+         count = count + domlengroup(iproc+1)
+      end if
+   end do
+!
+!     get the indexes of the atoms in the group frame
+!
+!$acc host_data use_device(globgroup)
+   do iproc = 0, nproc-1
+      if (iproc.ne.rank) then
+         tag = nproc*rank + iproc + 1
+         call MPI_IRECV(globgroup(bufbeggroup(iproc+1)),&
+            &domlengroup(iproc+1),MPI_INT,iproc,tag,&
+            &get_domain_comm(),reqrec(iproc+1),ierr)
+      end if
+   end do
+   do iproc = 0, nproc-1
+      if (iproc.ne.rank) then
+         tag = nproc*iproc + rank + 1
+         call MPI_ISEND(globgroup,domlengroup(rank+1),MPI_INT,&
+            &iproc,tag,get_domain_comm(),reqsend(iproc+1),ierr)
+      end if
+   end do
+!$acc end host_data
+   do iproc = 0, nproc-1
+      if (iproc.ne.rank) then
+         call MPI_WAIT(reqrec(iproc+1),status,ierr)
+      end if
+   end do
+   do iproc = 0, nproc-1
+      if (iproc.ne.rank) then
+         call MPI_WAIT(reqsend(iproc+1),status,ierr)
+      end if
+   end do
+
+   do iproc = 1, nproc
+      if (iproc.ne.(rank+1)) then
+         idomlen = domlengroup(iproc)
+         ibeg    = bufbeggroup(iproc)
+!$acc parallel loop async present(globgroup,locgroup)
+         do i = 1, idomlen
+            locgroup(globgroup(ibeg+i-1)) =&
+               &ibeg+i-1
+         end do
+      end if
+   end do
+!
+!     then deal with multipoles
+!
+   domlenpolegroup(rank+1) = npolelocgroup
+!
+   do iproc = 0, nproc-1
+      if (iproc.ne.rank) then
+         tag = nproc*rank + iproc + 1
+         call MPI_IRECV(domlenpolegroup(iproc+1),1,MPI_INT,iproc,tag,&
+            &get_domain_comm(),reqrec(iproc+1),ierr)
+      end if
+   end do
+   do iproc = 0, nproc-1
+      if (iproc.ne.rank) then
+         tag = nproc*iproc + rank + 1
+         call MPI_ISEND(domlenpolegroup(rank+1),1,MPI_INT,iproc,tag,&
+            &get_domain_comm(),reqsend(iproc+1),ierr)
+      end if
+   end do
+   do iproc = 0, nproc-1
+      if (iproc.ne.rank) then
+         call MPI_WAIT(reqsend(iproc+1),status,ierr)
+         call MPI_WAIT(reqrec(iproc+1),status,ierr)
+      end if
+   end do
+!
+   bufbegpolegroup(rank+1) = 1
+   count = domlenpolegroup(rank+1)
+   do iproc = 0, nproc-1
+      if (iproc.ne.rank) then
+         if (domlenpolegroup(iproc+1).eq.0) then
+            bufbegpolegroup(iproc+1) = 1
+         else
+            bufbegpolegroup(iproc+1) = count + 1
+         end if
+         count = count + domlenpolegroup(iproc+1)
+      end if
+   end do
+!
+!     get the indexes of the mulipoles in the group frame
+!
+!$acc host_data use_device(poleglobgroup)
+   do iproc = 0, nproc-1
+      if (iproc.ne.rank) then
+         tag = nproc*rank + iproc + 1
+         call MPI_IRECV(poleglobgroup(bufbegpolegroup(iproc+1)),&
+            &domlenpolegroup(iproc+1),MPI_INT,iproc,tag,&
+            &get_domain_comm(),reqrec(iproc+1),ierr)
+      end if
+   end do
+   do iproc = 0, nproc-1
+      if (iproc.ne.rank) then
+         tag = nproc*iproc + rank + 1
+         call MPI_ISEND(poleglobgroup,domlenpolegroup(rank+1),MPI_INT,&
+            &iproc,tag,get_domain_comm(),reqsend(iproc+1),ierr)
+      end if
+   end do
+   do iproc = 0, nproc-1
+      if (iproc.ne.rank) then
+         call MPI_WAIT(reqrec(iproc+1),status,ierr)
+      end if
+   end do
+   do iproc = 0, nproc-1
+      if (iproc.ne.rank) then
+         call MPI_WAIT(reqsend(iproc+1),status,ierr)
+      end if
+   end do
+!$acc end host_data
+
+   do iproc = 1, nproc
+      if (iproc.ne.(rank+1)) then
+         idomlen = domlenpolegroup(iproc)
+         ibeg    = bufbegpolegroup(iproc)
+!$acc parallel loop async present(poleglobgroup,polelocgroup)
+         do i = 1, idomlen
+            polelocgroup(poleglobgroup(ibeg+i-1)) =&
+               &ibeg+i-1
+         end do
+      end if
+   end do
+!
+   deallocate (reqrec)
+   deallocate (reqsend)
+!$acc wait
+   if (deb_Path) print '(2X,A)','<<<orderbuffergroup'
+   return
+end
+!     subroutine commforcesgroup : deal with communications of "polarization group" forces
+!
+subroutine commforcesgroup(group_forces)
+   use sizes
+   use atoms
+   use deriv
+   use domdec
+   use parallel, only: get_domain_comm
+   use group
+   use potent
+   use mpi
+#ifdef USE_DETERMINISTIC_REDUCTION
+   use parallel  ,only: domain_workspace_md
+#else
+   use parallel  ,only: domain_workspace_rp
+#endif
+   use iso_c_binding,only: c_loc,c_f_pointer
+   use inform  , only : deb_Path
+   use mdevice , only : main_work
+   implicit none
+   integer i,j,k,tag,ierr,sz,c
+   integer  , allocatable:: reqsend(:),reqrec(:)
+   mdyn_rtyp, pointer:: buffer(:,:,:)
+#ifdef USE_DETERMINISTIC_REDUCTION
+   mdyn_rtyp, pointer :: pool3(:)
+#else
+   real(r_p), pointer :: pool3(:)
+#endif
+   integer status(MPI_STATUS_SIZE)
+   mdyn_rtyp,intent(inout):: group_forces(:,:)
+
+   if (nproc.eq.1.or.((use_pmecore).and.(rank.gt.ndir-1))) return
+   if (deb_Path) write(*,*) '   >> commforcesgroup'
+!
+!     allocate some arrays
+!
+   allocate (reqsend(nproc))
+   allocate (reqrec(nproc))
+
+!     the group forces are computed on the main queue and sent
+!     from the device
+!$acc wait(main_work%queue)
+
+   sz = 3*max(1,nlocatgroup)*nproc
+#ifdef USE_DETERMINISTIC_REDUCTION
+   call domain_workspace_md(sz,pool3)
+#else
+   call domain_workspace_rp(3,sz,pool3)
+#endif
+   call c_f_pointer(c_loc(pool3),buffer,[3,max(1,nlocatgroup),nproc])
+!$acc enter data attach(buffer)
+
+!
+!     MPI : begin reception in buffer
+!
+!$acc host_data use_device(buffer)
+   c=0
+   do i = 1, nproc
+      if (i.ne.(rank+1)) then
+         c=c+1
+         tag = nproc*rank + i
+         call MPI_IRECV(buffer(1,1,c),3*nlocatgroup,&
+            &MPI_MDTYP,i-1,tag,get_domain_comm(),reqrec(i),ierr)
+      end if
+   end do
+!$acc end host_data
+!
+!     MPI : begin sending
+!
+!$acc host_data use_device(group_forces)
+   do i = 1, nproc
+      if (i.ne.(rank+1)) then
+         tag = nproc*(i-1) + rank + 1
+         call MPI_ISEND(group_forces(1,bufbeggroup(i)),&
+            &3*domlengroup(i),MPI_MDTYP,i-1,tag,get_domain_comm(),&
+            &reqsend(i),ierr)
+      end if
+   end do
+!$acc end host_data
+!
+   do i = 1, nproc
+      if (i.ne.(rank+1)) then
+         call MPI_WAIT(reqrec(i),status,ierr)
+      end if
+   end do
+   do i = 1, nproc
+      if (i.ne.(rank+1)) then
+         call MPI_WAIT(reqsend(i),status,ierr)
+      end if
+   end do
+!
+!     MPI : move in global arrays
+!
+!$acc parallel loop collapse(2) async(main_work%queue)&
+!$acc         present(group_forces,buffer)
+   do j=1,nlocatgroup; do k=1,3
+!$acc loop seq
+         do c = 1, nproc-1
+            group_forces(k,j) = group_forces(k,j) +  buffer(k,j,c)
+         end do
+      enddo; enddo
+   deallocate (reqsend)
+   deallocate (reqrec)
+
+!$acc exit data detach(buffer) async
+   nullify(buffer)
+   if (deb_Path) write(*,*) '   << commforcesgroup'
+
+   return
+end

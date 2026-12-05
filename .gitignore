@@ -1,0 +1,43 @@
+# CPU build (in the tree, autotools)
+*.o
+*.mod
+*.smod
+*.a
+*.so
+*.prod
+*.debug
+Makefile
+!external/plumed2/**/Makefile
+!doc/Makefile
+config.log
+config.status
+configure-args
+install-stamp
+stamp-h*
+!external/plumed2/stamp-h.in
+libtool
+.deps/
+cpu/lib/
+cpu/bin/
+cpu/plumed/
+cpu/scripts/tinkerhp
+
+# GPU build
+gpu/build/
+
+# Manual
+doc/build/
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+
+# Outputs of the examples
+*.arc
+*.dyn
+*.err
+*.end
+
+# FeNNix-Bio1(M), downloaded for examples/deephp (not distributed here)
+gpu/ml_models/fennix-bio1M.fnx

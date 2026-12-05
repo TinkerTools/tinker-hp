@@ -1,0 +1,37 @@
+name: Bug or wrong result
+description: A crash, an error message, or results that look wrong.
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Tinker-HP version or commit
+      placeholder: v1.3.0
+    validations:
+      required: true
+  - type: dropdown
+    id: code
+    attributes:
+      label: Code and precision
+      options: ["CPU", "GPU double", "GPU fpa (mixed)", "GPU mixed", "Python interface"]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: run
+    attributes:
+      label: How to reproduce
+      description: The command line (with the number of MPI processes and GPUs) and the input files (.xyz, .key, and the .prm if it is not one of params/). Attach them, reduced to the smallest system that shows the problem if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The end of the output, or the lines that look wrong.
+      render: text

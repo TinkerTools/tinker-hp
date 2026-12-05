@@ -1,1 +1,0 @@
-src/colvarcomp_apath.cpp

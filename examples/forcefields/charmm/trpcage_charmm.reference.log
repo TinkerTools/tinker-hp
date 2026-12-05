@@ -1,0 +1,25 @@
+# CPU code (gfortran 13.1, Open MPI 4.1.8), 2 MPI processes
+# analyze trpcage_charmm E
+ Total Potential Energy :               -112.6689 Kcal/mole
+ Energy Component Breakdown :           Kcal/mole      Interactions
+ Bond Stretching                          61.3199            310
+ Angle Bending                            77.3363            565
+ Urey-Bradley                              8.6834            247
+ Improper Dihedral                         1.4500             54
+ Torsional Angle                         117.1023            843
+ Torsion-Torsion                         -32.6885             18
+ Van der Waals                           -41.7463          19523
+ Charge-Charge                          -304.1261          19164
+
+# dynamic trpcage_charmm 10 1.0 0.01 2 300.0
+#     Step    E Total      E Potential  E Kinetic    Temp (K)  Pres (atm)
+         1      146.7439     -101.7676      248.5115     275.15     719.49
+         2      147.4642      -74.4678      221.9320     245.72     462.35
+         3      148.5549      -46.6610      195.2159     216.14     100.37
+         4      148.6842      -27.0357      175.7199     194.56    -266.90
+         5      149.7806      -12.8759      162.6565     180.09    -546.43
+         6      151.3008       -0.1579      151.4587     167.69    -670.52
+         7      151.0155        8.0445      142.9710     158.30    -605.32
+         8      150.8539        5.8207      145.0332     160.58    -365.64
+         9      150.7042       -6.3167      157.0209     173.85     -25.15
+        10      152.5517      -20.9924      173.5441     192.15     306.53

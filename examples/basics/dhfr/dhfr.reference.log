@@ -1,0 +1,28 @@
+# CPU code (gfortran 13.1, Open MPI 4.1.8), 8 MPI processes
+# analyze dhfr E
+ Total Potential Energy :             -67227.4514 Kcal/mole
+ Energy Component Breakdown :           Kcal/mole      Interactions
+ Bond Stretching                        6623.7088          16569
+ Angle Bending                          4748.7816          11584
+ Stretch-Bend                            -19.7897           4031
+ Urey-Bradley                           -132.7478           7023
+ Out-of-Plane Bend                       110.8436           1566
+ Torsional Angle                         433.6959           6701
+ Pi-Orbital Torsion                       58.7507            292
+ Torsion-Torsion                         -41.9998            147
+ Van der Waals                         31548.0594        8304545
+ Atomic Multipoles                    -78760.2884        1639568
+ Polarization                         -31796.4656        1639568
+
+# dynamic dhfr 10 2.0 0.02 2 300.0
+#     Step    E Total      E Potential  E Kinetic    Temp (K)  Pres (atm)
+         1   -46141.0364   -67202.7095    21061.6730     299.94   -3106.09
+         2   -46050.1673   -67165.5498    21115.3825     300.71    1079.31
+         3   -46052.7283   -67131.4686    21078.7402     300.19    2863.63
+         4   -46102.8427   -67035.3921    20932.5494     298.10    -354.69
+         5   -46121.2085   -66920.5441    20799.3356     296.21   -3748.65
+         6   -46049.4295   -66954.2006    20904.7711     297.71   -2326.26
+         7   -46010.2037   -67019.2365    21009.0328     299.19    1880.94
+         8   -46078.7041   -67068.5133    20989.8092     298.92    2552.97
+         9   -46167.0439   -67062.1886    20895.1448     297.57   -1401.90
+        10   -46154.9985   -67194.7097    21039.7112     299.63   -4094.19

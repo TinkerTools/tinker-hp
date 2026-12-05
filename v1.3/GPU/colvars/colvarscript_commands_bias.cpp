@@ -1,1 +1,0 @@
-src/colvarscript_commands_bias.cpp

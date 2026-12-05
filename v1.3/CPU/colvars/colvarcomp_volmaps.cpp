@@ -1,1 +1,0 @@
-src/colvarcomp_volmaps.cpp

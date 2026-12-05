@@ -1,0 +1,59 @@
+name: Release
+
+# On a version tag: publish the manual on GitHub Pages, under /<tag>/ and
+# /latest/, and attach its PDF to the GitHub release of the tag.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  manual:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Python
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3 python3-venv make git
+          python3 -m venv /opt/venv
+          /opt/venv/bin/pip install -r doc/requirements.txt
+      - name: Build
+        working-directory: doc
+        env:
+          THP_DOC_VERSION: ${{ github.ref_name }}
+        run: |
+          make release SPHINXBUILD=/opt/venv/bin/sphinx-build
+          make pdf SPHINXBUILD=/opt/venv/bin/sphinx-build
+          cp build/latex/tinker-hp-manual.pdf tinker-hp-manual-${{ github.ref_name }}.pdf
+      - name: Publish on GitHub Pages (gh-pages branch)
+        env:
+          TAG: ${{ github.ref_name }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          site=$(mktemp -d)
+          url="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code "$url" gh-pages >/dev/null; then
+            git clone --quiet --branch gh-pages --depth 1 "$url" "$site"
+          else
+            git -C "$site" init --quiet -b gh-pages
+            git -C "$site" remote add origin "$url"
+          fi
+          rm -rf "$site/$TAG" "$site/latest"
+          cp -r doc/build/release "$site/$TAG"
+          cp -r doc/build/release "$site/latest"
+          touch "$site/.nojekyll"
+          printf '<meta http-equiv="refresh" content="0; url=latest/">\n' > "$site/index.html"
+          cd "$site"
+          git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" \
+            commit --quiet -m "manual $TAG"
+          git push --quiet origin gh-pages
+      - name: Attach the PDF to the release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: doc/tinker-hp-manual-${{ github.ref_name }}.pdf
