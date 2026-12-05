@@ -66,7 +66,10 @@ python3 examples/smoke.py --code gpu --bin gpu/build/gpu-fpa/bin --precision fpa
 
 ## Benchmarks
 
-Larger systems used to measure performance (COX-2, the water boxes pond and
-puddle, ubiquitin, bench6) are not in the repository: they are in the
-archive `tinker-hp-benchmarks-v1.3.0.tar.gz` attached to the
-[release](https://github.com/TinkerTools/tinker-hp/releases).
+Larger systems used to measure performance (COX-2 with AMOEBA and CHARMM,
+DHFR with CHARMM, the water boxes puddle and pond, from 23 558 to 288 000
+atoms) are not in the repository: they are in the archive
+`tinker-hp-benchmarks-v1.3.0.tar.gz` attached to the
+[release](https://github.com/TinkerTools/tinker-hp/releases). The AMOEBA
+DHFR ([`basics/dhfr`](basics/dhfr)) and ubiquitin
+([`dynamics/respa`](dynamics/respa)) are benchmarks too.
