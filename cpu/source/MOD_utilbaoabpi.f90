@@ -997,7 +997,7 @@ contains
 
 !> @brief Gather on rank 0 the centroid positions of the Colvars atoms
 !> (cv_pos, unwrapped with pbcwrapindex) and their bead-averaged gradient
-!> (decv_tot), with the lambda derivatives for lambda dynamics and OSRW.
+!> (decv_tot), with the lambda derivatives for lambda dynamics.
 !>
 !> Collective over MPI_COMM_WORLD (MPI_REDUCE to rank 0).
 !> @param[in,out] polymer ring polymer (centroid eigpos, forces and
@@ -1084,28 +1084,13 @@ contains
             &,MPI_SUM,0,MPI_COMM_WORLD,ierr)
          end if
       end if
-      if (use_osrw) then
-         if (ranktot.eq.0) then
-            call MPI_REDUCE(MPI_IN_PLACE,d2edlambdav2,1,MPI_REAL8&
-            &,MPI_SUM,0,MPI_COMM_WORLD,ierr)
-            call MPI_REDUCE(MPI_IN_PLACE,d2edlambdae2,1,MPI_REAL8&
-            &,MPI_SUM,0,MPI_COMM_WORLD,ierr)
-         else
-            call MPI_REDUCE(d2edlambdav2,d2edlambdav2,1,MPI_REAL8&
-            &,MPI_SUM,0,MPI_COMM_WORLD,ierr)
-            call MPI_REDUCE(d2edlambdae2,d2edlambdae2,1,MPI_REAL8&
-            &,MPI_SUM,0,MPI_COMM_WORLD,ierr)
-         end if
-      end if
    end subroutine
 
 !> @brief Broadcast the Colvars gradient decv and add it to the centroid
 !> forces, with its virial in virpi.
 !>
-!> With lambda dynamics, lambda is broadcast and def_lambdadyn called; with
-!> OSRW the bias force flambdabias times dxdelambda (dxdelambdae*dlambdaelambda
-!> + dxdelambdav*dlambdavlambda) is applied to the centroid of the atoms of
-!> this process's slice too. Collective over MPI_COMM_WORLD.
+!> With lambda dynamics, lambda is broadcast and def_lambdadyn called.
+!> Collective over MPI_COMM_WORLD.
 !> @param[in,out] polymer ring polymer, centroid eigforces updated
 !> @ingroup nqe
    subroutine distrib_colvars_pi(polymer)
@@ -1138,21 +1123,6 @@ contains
       if (use_lambdadyn) then
          call MPI_BCAST(lambda,1,MPI_REAL8,0,MPI_COMM_WORLD,ierr)
          call def_lambdadyn(ranktot)
-         if (use_osrw) then
-            call MPI_BCAST(flambdabias,1,MPI_REAL8,0&
-            &,MPI_COMM_WORLD,ierr)
-!
-!           bias on the centroid of the atoms of this process's slice
-!           (eigforces is indexed by global atom), as in distrib_colvars
-!
-            do iloc = ilocpi_beg(rank_polymer+1), ilocpi_end(rank_polymer+1)
-               iglob = glob(iloc)
-               dxdelambda(:,iloc) = dxdelambdae(:,iloc)*dlambdaelambda +&
-               &dxdelambdav(:,iloc)*dlambdavlambda
-               polymer%eigforces(:,iglob,1) = polymer%eigforces(:,iglob,1)&
-               &- flambdabias*dxdelambda(:,iloc)
-            end do
-         end if
       end if
 !
 

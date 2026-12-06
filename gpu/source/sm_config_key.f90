@@ -250,7 +250,6 @@ contains
       use_chgtrn      = .true.
       use_chgflx      = .true.
       use_lambdadyn   = .false.
-      use_OSRW        = .false.
       fuse_chglj      = .false.
       fuse_bonded     = .false.
       use_mlpot       = .false.

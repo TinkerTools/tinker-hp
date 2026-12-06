@@ -657,9 +657,8 @@ end subroutine
 !> @brief Adds the Colvars bias forces to the gradient and the virial.
 !>
 !> Broadcasts decv from rank 0 (collective). With lambda dynamics, also
-!> broadcasts lambda, updates the lambda dependent parameters (def_lambdadyn)
-!> and, with OSRW, adds flambdabias times the derivative of the gradient with
-!> respect to lambda. Then adds decv to the gradient of the local CV atoms and
+!> broadcasts lambda and updates the lambda dependent parameters
+!> (def_lambdadyn). Then adds decv to the gradient of the local CV atoms and
 !> their contribution to the virial vir.
 !> @param[in,out] derivs gradient of the local atoms (kcal/mol/Angstrom)
 !> @ingroup freeenergy
@@ -687,14 +686,6 @@ subroutine distrib_colvars(derivs)
    if (use_lambdadyn) then
       call MPI_BCAST(lambda,1,MPI_REAL8,0,COMM_TINKER,ierr)
       call def_lambdadyn(rank)
-      if (use_osrw) then
-         call MPI_BCAST(flambdabias,1,MPI_REAL8,0,COMM_TINKER,ierr)
-         do i  = 1, nloc
-            dxdelambda(:,i) = dxdelambdae(:,i)*dlambdaelambda +&
-            &dxdelambdav(:,i)*dlambdavlambda
-            derivs(:,i) = derivs(:,i) + flambdabias*dxdelambda(:,i)
-         end do
-      end if
    end if
 !
    do i = 1, ncvatoms

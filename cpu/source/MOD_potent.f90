@@ -80,7 +80,6 @@ module potent
    logical :: use_dewald !<logical flag governing use of PME for dispersion
    logical :: use_chgpen !<logical flag governing use of charge penetration
    logical :: use_lambdadyn !<logical flag governing use of lambda dynamic (with colvar module)
-   logical :: use_OSRW !<flag governing use of Orthogonal Space Random Walk sampling (colvar module)
 
    save
 end

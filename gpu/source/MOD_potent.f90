@@ -82,7 +82,6 @@
 !     use_dewald        logical flag governing use of PME for dispersion
 !     use_chgpen        logical flag governing use of charge penetration
 !     use_lambdadyn     logical flag governing use of lambda dynamic (with colvar module)
-!     use_OSRW          logical flag governing us of Orthogonal Space Random Walk sampling (with colvar module)
 !     use_amd_dih       allow for the use of aMD on only dihedrals
 !     use_amd_ene       allow for the use of aMD on only potential energy
 !     use_amdstep       allow for the use of aMD between first and last step
@@ -154,7 +153,6 @@ module potent
    logical bonded_l,shortnonBonded_l,nonBonded_l
    logical use_mlpot,use_ml_embedding,use_mlpot_only
    logical use_lambdadyn
-   logical use_OSRW
 
    logical fuse_chglj
    logical fuse_bonded, disable_fuse_bonded

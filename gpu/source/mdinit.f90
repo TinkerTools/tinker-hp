@@ -189,7 +189,6 @@ subroutine mdinit(dt)
 !     set default values for lambda dynamic
 !
 !      use_lambdadyn = .false.
-!      use_OSRW = .false.   (set by prmkey from the keyfile, refused below)
 
    use_noselangevin = .FALSE.
    use_noselangevin_massive = .FALSE.
@@ -612,19 +611,9 @@ subroutine mdinit(dt)
    if (use_reps.and.use_lambdadyn) call lambda_init_reps
    call colvars_init(dt)
 !
-!     orthogonal space random walk needs the derivatives of the forces with
-!     respect to lambda (dxdelambdae, dxdelambdav) and d2E/dlambda2, which
-!     are not computed
-!
-   if (use_osrw) then
-      if (rank.eq.0) write(0,'(/," --- Tinker-HP : OSRW is not ",&
-         &"implemented in this version (use LAMBDADYN)")')
-      __TINKER_FATAL__
-   end if
-!
 !     lambda dynamic initialization
 !
-   if (use_lambdadyn.or.use_osrw) then
+   if (use_lambdadyn) then
       if (use_colvars) then
          call def_lambdadyn_init
       else

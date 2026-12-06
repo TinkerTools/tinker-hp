@@ -501,19 +501,6 @@ subroutine prepare_colvars(derivs)
             &,MPI_SUM,0,get_domain_comm(),ierr)
       end if
    end if
-!      if (use_osrw) then
-!        if (rank.eq.0) then
-!          call MPI_REDUCE(MPI_IN_PLACE,d2edlambdav2,1,MPI_RPREC
-!     $                   ,MPI_SUM,0,COMM_TINKER,ierr)
-!          call MPI_REDUCE(MPI_IN_PLACE,d2edlambdae2,1,MPI_RPREC
-!     $                   ,MPI_SUM,0,COMM_TINKER,ierr)
-!        else
-!          call MPI_REDUCE(d2edlambdav2,d2edlambdav2,1,MPI_RPREC
-!     $                   ,MPI_SUM,0,COMM_TINKER,ierr)
-!          call MPI_REDUCE(d2edlambdae2,d2edlambdae2,1,MPI_RPREC
-!     $                   ,MPI_SUM,0,COMM_TINKER,ierr)
-!        end if
-!      end if
 end subroutine
 
 subroutine prepare_colvars1(derivs)
@@ -625,14 +612,6 @@ subroutine distrib_colvars(derivs)
    if (use_lambdadyn) then
       call MPI_BCAST(lambda,1,MPI_TPREC,0,get_domain_comm(),ierr)
       call def_lambdadyn
-      if (use_osrw) then
-         call MPI_BCAST(flambdabias,1,MPI_TPREC,0,get_domain_comm(),ierr)
-         do i = 1, nloc
-            dxdelambda(:,i)= ( dxdelambdae(:,i)+dxdelambdav(:,i) )&
-               &*dlambdavlambda
-            derivs(:,i)    = derivs(:,i) + flambdabias*dxdelambda(:,i)
-         end do
-      end if
    end if
 !
    if (ftot_l) then
@@ -701,14 +680,6 @@ subroutine distrib_colvars1(derivs)
 
    if (use_lambdadyn) then
       call def_lambdadyn
-      if (use_osrw) then
-         do i = 1, nloc
-            dxdelambda(:,i)= ( dxdelambdae(:,i)+dxdelambdav(:,i) )&
-               &*dlambdavlambda
-            ! FIXME
-            derivs(:,i)    = derivs(:,i) + flambdabias*dxdelambda(:,i)
-         end do
-      end if
    end if
 !
    if (ftot_l) then

@@ -164,7 +164,6 @@ integration, or lambda dynamics driven from Python. With a Colvars input
 defining an `alchLambda` variable, Colvars moves lambda (lambda dynamics,
 ABF on lambda...). At `elambda` = 0 exactly, dE/delambda lacks the terms
 linear in the ligand parameters (they are computed from the scaled ones).
-OSRW is not implemented.
 
 ### Machine learning potentials (Deep-HP, GPU)
 

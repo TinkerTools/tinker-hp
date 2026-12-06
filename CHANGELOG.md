@@ -57,7 +57,7 @@ a shared manual, parameters, examples and Python interface.
   moves (`VOLUME-SCALE`).
 - **Free energies**: lambda dynamics and lambda-ABF with Colvars, HIPPO
   lambda derivatives, the lambda derivative of the long-range van der Waals
-  correction, OSRW.
+  correction.
 - **PLUMED**: a run stops when PLUMED asks for it (`COMMITTOR`), and the step
   is saved.
 - **Polarization**: the sparse preconditioner of Tinker 8 for the

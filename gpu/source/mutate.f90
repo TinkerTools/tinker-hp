@@ -664,14 +664,13 @@ end
 !
 subroutine def_lambdadyn
    use domdec, only: nproc,nproctot,rank,ranktot
-   use deriv, only: d2edlambda2,d2edlambdae2,d2edlambdav2,&
-      &dlambdaelambda,dlambdavlambda
+   use deriv, only: dlambdaelambda,dlambdavlambda
    use inform, only: app_id,iprint,pimd_a,verbose
    use iounit, only: iout
    use mpi
    use moldyn, only: step_c
    use mutant, only: belambda,bvlambda,elambda,lambda,nmut,tlambda,vlambda
-   use potent, only: use_OSRW,use_lambdadyn
+   use potent, only: use_lambdadyn
    use tinheader, only: ti_p
    implicit none
    integer ierr
@@ -757,12 +756,6 @@ subroutine def_lambdadyn
 #else
    call altelec(1)
 #endif
-!     Initialising double derivatives in case of OSRW
-   if (use_OSRW) then
-      d2edlambda2  = 0.0
-      d2edlambdae2 = 0.0
-      d2edlambdav2 = 0.0
-   end if
 end
 
 subroutine upload_device_mutate

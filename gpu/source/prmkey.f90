@@ -683,9 +683,6 @@ subroutine prmkey (text)
          &,(ctrntyp.eq.'SEPARATE'))
    else if (keyword(1:10) .eq. 'LAMBDADYN ') then
       use_lambdadyn = .true.
-   else if (keyword(1:5) .eq. 'OSRW ') then
-      use_lambdadyn = .true.
-      use_OSRW      = .true.
 
    else if (keyword(1:18) .eq. 'POLAR-PREDICT-DIM ') then
       read(string,*,err=10,end=10) maxualt

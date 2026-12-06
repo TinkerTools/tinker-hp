@@ -1614,19 +1614,6 @@ contains
      &                   ,MPI_SUM,0,MPI_COMM_WORLD,ierr)
         end if
       end if
-      if (use_osrw) then
-        if (ranktot.eq.0) then
-          call MPI_REDUCE(MPI_IN_PLACE,d2edlambdav2,1,MPI_RPREC &
-     &                   ,MPI_SUM,0,MPI_COMM_WORLD,ierr)
-          call MPI_REDUCE(MPI_IN_PLACE,d2edlambdae2,1,MPI_RPREC &
-     &                   ,MPI_SUM,0,MPI_COMM_WORLD,ierr)
-        else
-          call MPI_REDUCE(d2edlambdav2,d2edlambdav2,1,MPI_RPREC &
-     &                   ,MPI_SUM,0,MPI_COMM_WORLD,ierr)
-          call MPI_REDUCE(d2edlambdae2,d2edlambdae2,1,MPI_RPREC &
-     &                   ,MPI_SUM,0,MPI_COMM_WORLD,ierr)
-        end if
-      end if
    end subroutine
 
    subroutine distrib_colvars_pi(polymer)
@@ -1666,19 +1653,6 @@ contains
             call MPI_BCAST(lambda,1,MPI_TPREC,0,MPI_COMM_WORLD,ierr)
           endif
           call def_lambdadyn
-          if (use_osrw) then
-            if (nproctot > 1) then
-              call MPI_BCAST(flambdabias,1,MPI_TPREC,0 &
-     &           ,MPI_COMM_WORLD,ierr)
-            endif
-            do i = 1, nloc
-              dxdelambda(:,i)= ( dxdelambdae(:,i)+dxdelambdav(:,i) ) &
-     &                         *dlambdavlambda
-                !FIXME
-              polymer%eigforces(:,i,1) = polymer%eigforces(:,i,1) &
-     &              - flambdabias*dxdelambda(:,i)
-            end do
-          end if
       end if
 !$acc parallel loop async copyin(cvatoms_ids,decv) &
 !$acc         present(derivs,repart,loc,x,y,z,vir &

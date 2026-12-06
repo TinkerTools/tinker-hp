@@ -569,7 +569,6 @@ end
 !> and \f$ b_e \le b_v \f$, with \f$ b_v \f$ = bvlambda and \f$ b_e \f$ = belambda.
 !> The electrostatic parameters are then rescaled
 !> by the node master (altelec) and the processes of hostcomm synchronized.
-!> With OSRW, the second derivatives with respect to lambda are zeroed.
 !> @param[in] rank_ MPI rank of the calling process
 !> @ingroup freeenergy
 subroutine def_lambdadyn(rank_)
@@ -655,12 +654,6 @@ subroutine def_lambdadyn(rank_)
    end if
    if (hostrank.eq.0) call altelec
    call MPI_BARRIER(hostcomm,ierr)
-!     Initialising double derivatives in case of OSRW
-   if (use_OSRW) then
-      d2edlambda2 = 0.0d0
-      d2edlambdae2 = 0.0d0
-      d2edlambdav2 = 0.0d0
-   end if
    return
 end
 !

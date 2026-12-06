@@ -45,7 +45,7 @@ module mutant
    real*8 :: scs !<softcore internal lambda exponent
    real*8 :: bvlambda !<interval bound for state weighting value vlambda (BOUND-VDW-LAMBDA)
    real*8 :: belambda !<interval bound for state weighting value elambda (BOUND-ELE-LAMBDA)
-   real*8 :: flambdabias !<scalar bias to be applied to flambda (osrw), unused
+   real*8 :: flambdabias !<scalar bias to be applied to flambda, unused
    real*8, allocatable :: deflambda(:,:,:) !<derivative of direct permanent field wrt elambda
    ! unscaled parameters of the mutated sites that altelec scales (saved at
    ! its first call, dropped when the parameters are assigned again)

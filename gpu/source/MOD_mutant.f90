@@ -17,7 +17,7 @@
 !     tlambda    state weighting value for torsional potential
 !     bvlambda   intervall bound for state weighting value vlambda
 !     belambda   intervall bound for state weighting value elambda
-!     flambdabias scalar bias to be applied to flambda (osrw)
+!     flambdabias scalar bias to be applied to flambda
 !     scexp  softcore vdw parameter for vdw Halgren potential
 !     scalpha softcore vdw parameter for vdw Halgren and LJ potential
 !     softcore parameters for vdw LJ potential:

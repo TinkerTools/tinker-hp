@@ -170,7 +170,6 @@ subroutine mdinit
 !     set default values for lambda dynamic
 !
    use_lambdadyn = .false.
-   use_OSRW = .false.
 !
 !     set default for pbc unwrapping
 !
@@ -314,15 +313,6 @@ subroutine mdinit
          read (string,*,iostat=ios) niter_deconvolution
        case ('LAMBDADYN')
          use_lambdadyn = .true.
-       case ('OSRW')
-!
-!     orthogonal space random walk needs the derivatives of the forces with
-!     respect to lambda (dxdelambdae, dxdelambdav) and d2E/dlambda2, which
-!     are not computed
-!
-         if (ranktot.eq.0) write(iout,'(/," MDINIT  --  OSRW is not ",&
-         &"implemented in this version (use LAMBDADYN)")')
-         call fatal
        case ('WRAP-TOGETHER')
          call wrap_join_keyword(string)
 #ifdef PLUMED
@@ -419,7 +409,7 @@ subroutine mdinit
 !
 !     lambda dynamic initialization
 !
-   if ((use_lambdadyn).or.(use_osrw)) then
+   if (use_lambdadyn) then
 !
 !     lambda-dynamics not compatible with pmecore
 !
