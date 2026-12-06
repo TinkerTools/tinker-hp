@@ -393,7 +393,7 @@ lambdadyn:
   cpu: yes
   gpu: yes
   note: "the GPU code stops without a Colvars input, the CPU code then keeps lambda fixed; the CPU code refuses PME-PROCS, the GPU code does not check it"
-  cite: [Lagardere2024, Fiorin2013]
+  cite: [Lagardere2024, Ansari2025, Fiorin2013]
 
 bar:
   title: Bennett acceptance ratio (program bar)
