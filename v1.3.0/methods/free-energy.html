@@ -531,12 +531,12 @@ four atoms are in the ligand and whose central bond is a
 <p>A series of simulations at fixed values of <a class="reference internal" href="#kw-vdw-lambda" title="kw-vdw-lambda"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">VDW-LAMBDA</span></code></a> and
 <a class="reference internal" href="#kw-ele-lambda" title="kw-ele-lambda"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">ELE-LAMBDA</span></code></a> (the electrostatics switched off first, then the van der
 Waals interactions) gives the free energy difference between consecutive
-windows with the Bennett acceptance ratio <span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id50" title="Charles H. Bennett. Efficient estimation of free energy differences from Monte Carlo data. Journal of Computational Physics, 22:245–268, 1976. doi:10.1016/0021-9991(76)90078-4.">Bennett, 1976</a>]</span>, computed by
+windows with the Bennett acceptance ratio <span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id52" title="Charles H. Bennett. Efficient estimation of free energy differences from Monte Carlo data. Journal of Computational Physics, 22:245–268, 1976. doi:10.1016/0021-9991(76)90078-4.">Bennett, 1976</a>]</span>, computed by
 the <code class="docutils literal notranslate"><span class="pre">bar</span></code> program from their trajectories
 (<a class="reference internal" href="../getting-started/programs.html"><span class="doc">Programs</span></a>).</p>
 <div class="thpciting tip admonition">
 <p class="admonition-title">Citing</p>
-<p>If you use this feature, please cite <span class="bibtex-citation" id="id2">[<a class="reference internal" href="#id50" title="Charles H. Bennett. Efficient estimation of free energy differences from Monte Carlo data. Journal of Computational Physics, 22:245–268, 1976. doi:10.1016/0021-9991(76)90078-4.">Bennett, 1976</a>]</span>.</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id2">[<a class="reference internal" href="#id52" title="Charles H. Bennett. Efficient estimation of free energy differences from Monte Carlo data. Journal of Computational Physics, 22:245–268, 1976. doi:10.1016/0021-9991(76)90078-4.">Bennett, 1976</a>]</span>.</p>
 </div>
 </section>
 <section id="lambda-dynamics-and-lambda-abf">
@@ -553,7 +553,7 @@ through the “lambda path”:</p>
 <p>with <span class="math notranslate nohighlight">\(b_v\)</span> = <a class="reference internal" href="#kw-bound-vdw-lambda" title="kw-bound-vdw-lambda"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">BOUND-VDW-LAMBDA</span></code></a> and <span class="math notranslate nohighlight">\(b_e\)</span> = <a class="reference internal" href="#kw-bound-ele-lambda" title="kw-bound-ele-lambda"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">BOUND-ELE-LAMBDA</span></code></a> (by
 default 0.5 both: the van der Waals interactions are switched on over
 <span class="math notranslate nohighlight">\([0, 0.5]\)</span>, the electrostatics over <span class="math notranslate nohighlight">\([0.5, 1]\)</span>). <span class="math notranslate nohighlight">\(\lambda\)</span> is then a
-collective variable of Colvars <span class="bibtex-citation" id="id3">[<a class="reference internal" href="#id49" title="Giacomo Fiorin, Michael L. Klein, and Jérôme Hénin. Using collective variables to drive molecular dynamics simulations. Molecular Physics, 111:3345–3362, 2013. doi:10.1080/00268976.2013.813594.">Fiorin <em>et al.</em>, 2013</a>]</span>, an extended variable
+collective variable of Colvars <span class="bibtex-citation" id="id3">[<a class="reference internal" href="#id51" title="Giacomo Fiorin, Michael L. Klein, and Jérôme Hénin. Using collective variables to drive molecular dynamics simulations. Molecular Physics, 111:3345–3362, 2013. doi:10.1080/00268976.2013.813594.">Fiorin <em>et al.</em>, 2013</a>]</span>, an extended variable
 that Tinker-HP provides with the derivative</p>
 <div class="math notranslate nohighlight" id="equation-alch-dedl">
 <span class="eqno">(56)<a class="headerlink" href="#equation-alch-dedl" title="Link to this equation">#</a></span>\[
@@ -564,7 +564,7 @@ that Tinker-HP provides with the derivative</p>
 \frac{\mathrm{d}\lambda_{\mathrm{ele}}}{\mathrm{d}\lambda}
 \]</div>
 <p>where <span class="math notranslate nohighlight">\(\partial E/\partial \lambda_{\mathrm{ele}}\)</span> includes the polarization.
-Any Colvars bias can act on <span class="math notranslate nohighlight">\(\lambda\)</span>. Lambda-ABF <span class="bibtex-citation" id="id4">[<a class="reference internal" href="#id44" title="Louis Lagardère, Lise Maurin, Olivier Adjoua, Krystel El Hage, Pierre Monmarché, Jean-Philip Piquemal, and Jérôme Hénin. Lambda-ABF: simplified, portable, accurate, and cost-effective alchemical free-energy computation. Journal of Chemical Theory and Computation, 20:4481–4498, 2024. doi:10.1021/acs.jctc.3c01249.">Lagardère <em>et al.</em>, 2024</a>]</span>
+Any Colvars bias can act on <span class="math notranslate nohighlight">\(\lambda\)</span>. Lambda-ABF <span class="bibtex-citation" id="id4">[<a class="reference internal" href="#id45" title="Louis Lagardère, Lise Maurin, Olivier Adjoua, Krystel El Hage, Pierre Monmarché, Jean-Philip Piquemal, and Jérôme Hénin. Lambda-ABF: simplified, portable, accurate, and cost-effective alchemical free-energy computation. Journal of Chemical Theory and Computation, 20:4481–4498, 2024. doi:10.1021/acs.jctc.3c01249.">Lagardère <em>et al.</em>, 2024</a>]</span>
 propagates it with a strongly damped Langevin dynamics of large mass and
 flattens its free energy profile with the adaptive biasing force; the free
 energy is the thermodynamic integral of the mean force, and multiple walkers
@@ -599,12 +599,15 @@ abf {
 }
 </pre></div>
 </div>
-<p>The damping, mass and width above are those of <span class="bibtex-citation" id="id5">Lagardère <em>et al.</em> [<a class="reference internal" href="#id44" title="Louis Lagardère, Lise Maurin, Olivier Adjoua, Krystel El Hage, Pierre Monmarché, Jean-Philip Piquemal, and Jérôme Hénin. Lambda-ABF: simplified, portable, accurate, and cost-effective alchemical free-energy computation. Journal of Chemical Theory and Computation, 20:4481–4498, 2024. doi:10.1021/acs.jctc.3c01249.">2024</a>]</span>,
+<p>The damping, mass and width above are those of <span class="bibtex-citation" id="id5">Lagardère <em>et al.</em> [<a class="reference internal" href="#id45" title="Louis Lagardère, Lise Maurin, Olivier Adjoua, Krystel El Hage, Pierre Monmarché, Jean-Philip Piquemal, and Jérôme Hénin. Lambda-ABF: simplified, portable, accurate, and cost-effective alchemical free-energy computation. Journal of Chemical Theory and Computation, 20:4481–4498, 2024. doi:10.1021/acs.jctc.3c01249.">2024</a>]</span>,
 found accurate for a wide range of systems: keep them. <code class="docutils literal notranslate"><span class="pre">extendedTemp</span></code> is the
 temperature of the simulation. The electrostatics leg uses the same input
 with <code class="docutils literal notranslate"><span class="pre">lowerBoundary</span> <span class="pre">0.5</span></code> and <code class="docutils literal notranslate"><span class="pre">upperBoundary</span> <span class="pre">1.0</span></code>. Without <code class="docutils literal notranslate"><span class="pre">shared</span></code> and
 <code class="docutils literal notranslate"><span class="pre">sharedFreq</span></code>, the <code class="docutils literal notranslate"><span class="pre">abf</span></code> block runs a single walker.</p>
-<p>Lambda-ABF-OPES replaces the <code class="docutils literal notranslate"><span class="pre">abf</span></code> block by an OPES bias on <span class="math notranslate nohighlight">\(\lambda\)</span>:</p>
+<p>Lambda-ABF-OPES <span class="bibtex-citation" id="id6">[<a class="reference internal" href="#id46" title="Narjes Ansari, Zhifeng Francis Jing, Antoine Gagelin, Florent Hédin, Félix Aviat, Jérôme Hénin, Jean-Philip Piquemal, and Louis Lagardère. Lambda-ABF-OPES: faster convergence with high accuracy in alchemical free energy calculations. The Journal of Physical Chemistry Letters, 16:4626–4634, 2025. doi:10.1021/acs.jpclett.5c00683.">Ansari <em>et al.</em>, 2025</a>]</span> adds an OPES bias on <span class="math notranslate nohighlight">\(\lambda\)</span> to the
+adaptive biasing force: ABF lowers the free energy barriers while OPES
+fills the valleys, which speeds up the convergence. Keep the <code class="docutils literal notranslate"><span class="pre">abf</span></code> block
+above and add an <code class="docutils literal notranslate"><span class="pre">opes_metad</span></code> block on the same variable:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>opes_metad {
   name opes_l
   colvars l
@@ -683,7 +686,7 @@ value it cannot read; the CPU code takes a missing value as 0.</p>
 
 <div class="thpciting tip admonition">
 <p class="admonition-title">Citing</p>
-<p>If you use this feature, please cite <span class="bibtex-citation" id="id6">[<a class="reference internal" href="#id49" title="Giacomo Fiorin, Michael L. Klein, and Jérôme Hénin. Using collective variables to drive molecular dynamics simulations. Molecular Physics, 111:3345–3362, 2013. doi:10.1080/00268976.2013.813594.">Fiorin <em>et al.</em>, 2013</a>, <a class="reference internal" href="#id44" title="Louis Lagardère, Lise Maurin, Olivier Adjoua, Krystel El Hage, Pierre Monmarché, Jean-Philip Piquemal, and Jérôme Hénin. Lambda-ABF: simplified, portable, accurate, and cost-effective alchemical free-energy computation. Journal of Chemical Theory and Computation, 20:4481–4498, 2024. doi:10.1021/acs.jctc.3c01249.">Lagardère <em>et al.</em>, 2024</a>]</span>.</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id7">[<a class="reference internal" href="#id46" title="Narjes Ansari, Zhifeng Francis Jing, Antoine Gagelin, Florent Hédin, Félix Aviat, Jérôme Hénin, Jean-Philip Piquemal, and Louis Lagardère. Lambda-ABF-OPES: faster convergence with high accuracy in alchemical free energy calculations. The Journal of Physical Chemistry Letters, 16:4626–4634, 2025. doi:10.1021/acs.jpclett.5c00683.">Ansari <em>et al.</em>, 2025</a>, <a class="reference internal" href="#id51" title="Giacomo Fiorin, Michael L. Klein, and Jérôme Hénin. Using collective variables to drive molecular dynamics simulations. Molecular Physics, 111:3345–3362, 2013. doi:10.1080/00268976.2013.813594.">Fiorin <em>et al.</em>, 2013</a>, <a class="reference internal" href="#id45" title="Louis Lagardère, Lise Maurin, Olivier Adjoua, Krystel El Hage, Pierre Monmarché, Jean-Philip Piquemal, and Jérôme Hénin. Lambda-ABF: simplified, portable, accurate, and cost-effective alchemical free-energy computation. Journal of Chemical Theory and Computation, 20:4481–4498, 2024. doi:10.1021/acs.jctc.3c01249.">Lagardère <em>et al.</em>, 2024</a>]</span>.</p>
 </div>
 <section id="binding-free-energies">
 <h3>Binding free energies<a class="headerlink" href="#binding-free-energies" title="Link to this heading">#</a></h3>
@@ -691,7 +694,7 @@ value it cannot read; the CPU code takes a missing value as 0.</p>
 and define the bound state, which makes the weakly coupled states converge.
 They are defined in Colvars as well, with any of the usual schemes (Boresch
 restraints, for instance), or with the distance to bound configuration (DBC)
-variable <span class="bibtex-citation" id="id7">[<a class="reference internal" href="#id45" title="Reza Salari, Thomas Joseph, Ruchi Lohia, Jérôme Hénin, and Grace Brannigan. A streamlined, general approach for computing ligand binding free energies and its application to GPCR-bound cholesterol. Journal of Chemical Theory and Computation, 14:6560–6573, 2018. doi:10.1021/acs.jctc.8b00447.">Salari <em>et al.</em>, 2018</a>]</span> used by <span class="bibtex-citation" id="id8">Lagardère <em>et al.</em> [<a class="reference internal" href="#id44" title="Louis Lagardère, Lise Maurin, Olivier Adjoua, Krystel El Hage, Pierre Monmarché, Jean-Philip Piquemal, and Jérôme Hénin. Lambda-ABF: simplified, portable, accurate, and cost-effective alchemical free-energy computation. Journal of Chemical Theory and Computation, 20:4481–4498, 2024. doi:10.1021/acs.jctc.3c01249.">2024</a>]</span>: the RMSD of
+variable <span class="bibtex-citation" id="id8">[<a class="reference internal" href="#id47" title="Reza Salari, Thomas Joseph, Ruchi Lohia, Jérôme Hénin, and Grace Brannigan. A streamlined, general approach for computing ligand binding free energies and its application to GPCR-bound cholesterol. Journal of Chemical Theory and Computation, 14:6560–6573, 2018. doi:10.1021/acs.jctc.8b00447.">Salari <em>et al.</em>, 2018</a>]</span> used by <span class="bibtex-citation" id="id9">Lagardère <em>et al.</em> [<a class="reference internal" href="#id45" title="Louis Lagardère, Lise Maurin, Olivier Adjoua, Krystel El Hage, Pierre Monmarché, Jean-Philip Piquemal, and Jérôme Hénin. Lambda-ABF: simplified, portable, accurate, and cost-effective alchemical free-energy computation. Journal of Chemical Theory and Computation, 20:4481–4498, 2024. doi:10.1021/acs.jctc.3c01249.">2024</a>]</span>: the RMSD of
 (some of) the ligand atoms in the moving frame of the binding site.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>colvar {
   name DBC
@@ -711,9 +714,9 @@ variable <span class="bibtex-citation" id="id7">[<a class="reference internal" h
 </pre></div>
 </div>
 <p>The DBC variable can be chosen by monitoring a plain MD run of the complex
-with the Colvars Dashboard of VMD <span class="bibtex-citation" id="id9">[<a class="reference internal" href="#id46" title="Jérôme Hénin, Laura J. S. Lopes, and Giacomo Fiorin. Human learning for molecular simulations: the collective variables dashboard in VMD. Journal of Chemical Theory and Computation, 18:1945–1956, 2022. doi:10.1021/acs.jctc.1c01081.">Hénin <em>et al.</em>, 2022</a>]</span>, and the free energy of
+with the Colvars Dashboard of VMD <span class="bibtex-citation" id="id10">[<a class="reference internal" href="#id48" title="Jérôme Hénin, Laura J. S. Lopes, and Giacomo Fiorin. Human learning for molecular simulations: the collective variables dashboard in VMD. Journal of Chemical Theory and Computation, 18:1945–1956, 2022. doi:10.1021/acs.jctc.1c01081.">Hénin <em>et al.</em>, 2022</a>]</span>, and the free energy of
 its restraint is computed numerically in the gas phase, as in the SAFEP
-approach <span class="bibtex-citation" id="id10">[<a class="reference internal" href="#id47" title="Ezry Santiago-McRae, Mina Ebrahimi, Jesse W. Sandberg, Grace Brannigan, and Jérôme Hénin. Computing absolute binding affinities by streamlined alchemical free energy perturbation (SAFEP). Living Journal of Computational Molecular Science, 5:2067, 2023. doi:10.33011/livecoms.5.1.2067.">Santiago-McRae <em>et al.</em>, 2023</a>]</span>.</p>
+approach <span class="bibtex-citation" id="id11">[<a class="reference internal" href="#id49" title="Ezry Santiago-McRae, Mina Ebrahimi, Jesse W. Sandberg, Grace Brannigan, and Jérôme Hénin. Computing absolute binding affinities by streamlined alchemical free energy perturbation (SAFEP). Living Journal of Computational Molecular Science, 5:2067, 2023. doi:10.33011/livecoms.5.1.2067.">Santiago-McRae <em>et al.</em>, 2023</a>]</span>.</p>
 </section>
 <section id="restarts">
 <h3>Restarts<a class="headerlink" href="#restarts" title="Link to this heading">#</a></h3>
@@ -740,33 +743,38 @@ transfer of the ligand pairs in <code class="docutils literal notranslate"><span
 </ul>
 </div>
 </details><p class="rubric">References</p>
-<div class="docutils container" id="id11">
+<div class="docutils container" id="id12">
 <div role="list" class="citation-list">
-<div class="citation" id="id50" role="doc-biblioentry">
+<div class="citation" id="id46" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>AJG+25<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id6">1</a>,<a role="doc-backlink" href="#id7">2</a>)</span>
+<p>Narjes Ansari, Zhifeng Francis Jing, Antoine Gagelin, Florent Hédin, Félix Aviat, Jérôme Hénin, Jean-Philip Piquemal, and Louis Lagardère. Lambda-ABF-OPES: faster convergence with high accuracy in alchemical free energy calculations. <em>The Journal of Physical Chemistry Letters</em>, 16:4626–4634, 2025. <a class="reference external" href="https://doi.org/10.1021/acs.jpclett.5c00683">doi:10.1021/acs.jpclett.5c00683</a>.</p>
+</div>
+<div class="citation" id="id52" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>Ben76<span class="fn-bracket">]</span></span>
 <span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id2">2</a>)</span>
 <p>Charles H. Bennett. Efficient estimation of free energy differences from Monte Carlo data. <em>Journal of Computational Physics</em>, 22:245–268, 1976. <a class="reference external" href="https://doi.org/10.1016/0021-9991(76)90078-4">doi:10.1016/0021-9991(76)90078-4</a>.</p>
 </div>
-<div class="citation" id="id49" role="doc-biblioentry">
+<div class="citation" id="id51" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>FKH13<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id6">2</a>)</span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id7">2</a>)</span>
 <p>Giacomo Fiorin, Michael L. Klein, and Jérôme Hénin. Using collective variables to drive molecular dynamics simulations. <em>Molecular Physics</em>, 111:3345–3362, 2013. <a class="reference external" href="https://doi.org/10.1080/00268976.2013.813594">doi:10.1080/00268976.2013.813594</a>.</p>
 </div>
-<div class="citation" id="id46" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id9">HLF22</a><span class="fn-bracket">]</span></span>
+<div class="citation" id="id48" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id10">HLF22</a><span class="fn-bracket">]</span></span>
 <p>Jérôme Hénin, Laura J. S. Lopes, and Giacomo Fiorin. Human learning for molecular simulations: the collective variables dashboard in VMD. <em>Journal of Chemical Theory and Computation</em>, 18:1945–1956, 2022. <a class="reference external" href="https://doi.org/10.1021/acs.jctc.1c01081">doi:10.1021/acs.jctc.1c01081</a>.</p>
 </div>
-<div class="citation" id="id44" role="doc-biblioentry">
+<div class="citation" id="id45" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>LMA+24<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id4">1</a>,<a role="doc-backlink" href="#id5">2</a>,<a role="doc-backlink" href="#id6">3</a>,<a role="doc-backlink" href="#id8">4</a>)</span>
+<span class="backrefs">(<a role="doc-backlink" href="#id4">1</a>,<a role="doc-backlink" href="#id5">2</a>,<a role="doc-backlink" href="#id7">3</a>,<a role="doc-backlink" href="#id9">4</a>)</span>
 <p>Louis Lagardère, Lise Maurin, Olivier Adjoua, Krystel El Hage, Pierre Monmarché, Jean-Philip Piquemal, and Jérôme Hénin. Lambda-ABF: simplified, portable, accurate, and cost-effective alchemical free-energy computation. <em>Journal of Chemical Theory and Computation</em>, 20:4481–4498, 2024. <a class="reference external" href="https://doi.org/10.1021/acs.jctc.3c01249">doi:10.1021/acs.jctc.3c01249</a>.</p>
 </div>
-<div class="citation" id="id45" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">SJL+18</a><span class="fn-bracket">]</span></span>
+<div class="citation" id="id47" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">SJL+18</a><span class="fn-bracket">]</span></span>
 <p>Reza Salari, Thomas Joseph, Ruchi Lohia, Jérôme Hénin, and Grace Brannigan. A streamlined, general approach for computing ligand binding free energies and its application to GPCR-bound cholesterol. <em>Journal of Chemical Theory and Computation</em>, 14:6560–6573, 2018. <a class="reference external" href="https://doi.org/10.1021/acs.jctc.8b00447">doi:10.1021/acs.jctc.8b00447</a>.</p>
 </div>
-<div class="citation" id="id47" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id10">SMES+23</a><span class="fn-bracket">]</span></span>
+<div class="citation" id="id49" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id11">SMES+23</a><span class="fn-bracket">]</span></span>
 <p>Ezry Santiago-McRae, Mina Ebrahimi, Jesse W. Sandberg, Grace Brannigan, and Jérôme Hénin. Computing absolute binding affinities by streamlined alchemical free energy perturbation (SAFEP). <em>Living Journal of Computational Molecular Science</em>, 5:2067, 2023. <a class="reference external" href="https://doi.org/10.33011/livecoms.5.1.2067">doi:10.33011/livecoms.5.1.2067</a>.</p>
 </div>
 </div>

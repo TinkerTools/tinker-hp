@@ -388,7 +388,7 @@ restraints add an energy term that holds coordinates near target values.</p>
 <h2>Constraints (RATTLE)<a class="headerlink" href="#constraints-rattle" title="Link to this heading">#</a></h2>
 <p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
 <p>Distances between atoms are held fixed by the RATTLE algorithm
-<span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id49" title="Hans C. Andersen. Rattle: a “velocity” version of the shake algorithm for molecular dynamics calculations. Journal of Computational Physics, 52:24–34, 1983. doi:10.1016/0021-9991(83)90014-1.">Andersen, 1983</a>]</span>, which corrects the positions and the velocities
+<span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id50" title="Hans C. Andersen. Rattle: a “velocity” version of the shake algorithm for molecular dynamics calculations. Journal of Computational Physics, 52:24–34, 1983. doi:10.1016/0021-9991(83)90014-1.">Andersen, 1983</a>]</span>, which corrects the positions and the velocities
 after each update so that every constrained distance <span class="math notranslate nohighlight">\(d_{ij}\)</span> keeps its value
 and its time derivative stays zero, to the tolerance <a class="reference internal" href="#kw-rattle-eps" title="kw-rattle-eps"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">RATTLE-EPS</span></code></a>. Angles
 are constrained through the distance between their end atoms. The target
@@ -437,7 +437,7 @@ plane, on a line or at the origin) are not implemented: the CPU code ignores
 them, and the GPU code stops on them.</p>
 <div class="thpciting tip admonition">
 <p class="admonition-title">Citing</p>
-<p>If you use this feature, please cite <span class="bibtex-citation" id="id2">[<a class="reference internal" href="#id49" title="Hans C. Andersen. Rattle: a “velocity” version of the shake algorithm for molecular dynamics calculations. Journal of Computational Physics, 52:24–34, 1983. doi:10.1016/0021-9991(83)90014-1.">Andersen, 1983</a>]</span>.</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id2">[<a class="reference internal" href="#id50" title="Hans C. Andersen. Rattle: a “velocity” version of the shake algorithm for molecular dynamics calculations. Journal of Computational Physics, 52:24–34, 1983. doi:10.1016/0021-9991(83)90014-1.">Andersen, 1983</a>]</span>.</p>
 </div>
 </section>
 <section id="geometric-restraints">
@@ -590,7 +590,7 @@ and <code class="docutils literal notranslate"><span class="pre">egeom.f90</span
 </details><p class="rubric">References</p>
 <div class="docutils container" id="id3">
 <div role="list" class="citation-list">
-<div class="citation" id="id49" role="doc-biblioentry">
+<div class="citation" id="id50" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>And83<span class="fn-bracket">]</span></span>
 <span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id2">2</a>)</span>
 <p>Hans C. Andersen. Rattle: a “velocity” version of the shake algorithm for molecular dynamics calculations. <em>Journal of Computational Physics</em>, 52:24–34, 1983. <a class="reference external" href="https://doi.org/10.1016/0021-9991(83)90014-1">doi:10.1016/0021-9991(83)90014-1</a>.</p>

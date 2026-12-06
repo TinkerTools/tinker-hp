@@ -390,7 +390,7 @@ step.</p>
 <section id="colvars">
 <h2>Colvars<a class="headerlink" href="#colvars" title="Link to this heading">#</a></h2>
 <p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
-<p>Colvars <span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id49" title="Giacomo Fiorin, Michael L. Klein, and Jérôme Hénin. Using collective variables to drive molecular dynamics simulations. Molecular Physics, 111:3345–3362, 2013. doi:10.1080/00268976.2013.813594.">Fiorin <em>et al.</em>, 2013</a>]</span> defines collective variables and applies biases
+<p>Colvars <span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id50" title="Giacomo Fiorin, Michael L. Klein, and Jérôme Hénin. Using collective variables to drive molecular dynamics simulations. Molecular Physics, 111:3345–3362, 2013. doi:10.1080/00268976.2013.813594.">Fiorin <em>et al.</em>, 2013</a>]</span> defines collective variables and applies biases
 to them (umbrella sampling, metadynamics, ABF, OPES, …). It is used when the
 program is built with Colvars (<code class="docutils literal notranslate"><span class="pre">--enable-colvars</span></code> on the CPU,
 <code class="docutils literal notranslate"><span class="pre">TINKERHP_ENABLE_COLVARS</span></code> on the GPU) and a Colvars input file with the same name as
@@ -411,13 +411,13 @@ of the state file, with <code class="docutils literal notranslate"><span class="
 boundaries as described in <a class="reference internal" href="../getting-started/files.html#wrapping"><span class="std std-ref">Periodic wrapping</span></a>.</p>
 <div class="thpciting tip admonition">
 <p class="admonition-title">Citing</p>
-<p>If you use this feature, please cite <span class="bibtex-citation" id="id2">[<a class="reference internal" href="#id49" title="Giacomo Fiorin, Michael L. Klein, and Jérôme Hénin. Using collective variables to drive molecular dynamics simulations. Molecular Physics, 111:3345–3362, 2013. doi:10.1080/00268976.2013.813594.">Fiorin <em>et al.</em>, 2013</a>]</span>.</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id2">[<a class="reference internal" href="#id50" title="Giacomo Fiorin, Michael L. Klein, and Jérôme Hénin. Using collective variables to drive molecular dynamics simulations. Molecular Physics, 111:3345–3362, 2013. doi:10.1080/00268976.2013.813594.">Fiorin <em>et al.</em>, 2013</a>]</span>.</p>
 </div>
 </section>
 <section id="plumed">
 <h2>PLUMED<a class="headerlink" href="#plumed" title="Link to this heading">#</a></h2>
 <p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
-<p>PLUMED <span class="bibtex-citation" id="id3">[<a class="reference internal" href="#id61" title="Gareth A. Tribello, Massimiliano Bonomi, Davide Branduardi, Carlo Camilloni, and Giovanni Bussi. PLUMED 2: new feathers for an old bird. Computer Physics Communications, 185:604–613, 2014. doi:10.1016/j.cpc.2013.09.018.">Tribello <em>et al.</em>, 2014</a>]</span> is used when the program is built with it
+<p>PLUMED <span class="bibtex-citation" id="id3">[<a class="reference internal" href="#id62" title="Gareth A. Tribello, Massimiliano Bonomi, Davide Branduardi, Carlo Camilloni, and Giovanni Bussi. PLUMED 2: new feathers for an old bird. Computer Physics Communications, 185:604–613, 2014. doi:10.1016/j.cpc.2013.09.018.">Tribello <em>et al.</em>, 2014</a>]</span> is used when the program is built with it
 (<code class="docutils literal notranslate"><span class="pre">--enable-plumed</span></code>, <code class="docutils literal notranslate"><span class="pre">TINKERHP_ENABLE_PLUMED</span></code>) and the key file has a <a class="reference internal" href="#kw-plumed" title="kw-plumed"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">PLUMED</span></code></a>
 line. Tinker-HP gives PLUMED its units (kJ/mol, nm, ps) and its MPI
 communicator. With <a class="reference internal" href="free-energy.html#kw-replicas" title="kw-replicas"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">REPLICAS</span></code></a>, the replicas are PLUMED’s multiple walkers
@@ -434,13 +434,13 @@ of PLUMED that span several molecules need <a class="reference internal" href=".
 
 <div class="thpciting tip admonition">
 <p class="admonition-title">Citing</p>
-<p>If you use this feature, please cite <span class="bibtex-citation" id="id4">[<a class="reference internal" href="#id61" title="Gareth A. Tribello, Massimiliano Bonomi, Davide Branduardi, Carlo Camilloni, and Giovanni Bussi. PLUMED 2: new feathers for an old bird. Computer Physics Communications, 185:604–613, 2014. doi:10.1016/j.cpc.2013.09.018.">Tribello <em>et al.</em>, 2014</a>]</span>.</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id4">[<a class="reference internal" href="#id62" title="Gareth A. Tribello, Massimiliano Bonomi, Davide Branduardi, Carlo Camilloni, and Giovanni Bussi. PLUMED 2: new feathers for an old bird. Computer Physics Communications, 185:604–613, 2014. doi:10.1016/j.cpc.2013.09.018.">Tribello <em>et al.</em>, 2014</a>]</span>.</p>
 </div>
 </section>
 <section id="steered-molecular-dynamics">
 <h2>Steered molecular dynamics<a class="headerlink" href="#steered-molecular-dynamics" title="Link to this heading">#</a></h2>
 <p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
-<p>Steered MD <span class="bibtex-citation" id="id5">[<a class="reference internal" href="#id58" title="Frédéric Célerse, Louis Lagardère, Etienne Derat, and Jean-Philip Piquemal. Massively parallel implementation of steered molecular dynamics in Tinker-HP: comparisons of polarizable and non-polarizable simulations of realistic systems. Journal of Chemical Theory and Computation, 15:3694–3709, 2019. doi:10.1021/acs.jctc.9b00199.">Célerse <em>et al.</em>, 2019</a>]</span> pulls the centre of mass <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> of a
+<p>Steered MD <span class="bibtex-citation" id="id5">[<a class="reference internal" href="#id59" title="Frédéric Célerse, Louis Lagardère, Etienne Derat, and Jean-Philip Piquemal. Massively parallel implementation of steered molecular dynamics in Tinker-HP: comparisons of polarizable and non-polarizable simulations of realistic systems. Journal of Chemical Theory and Computation, 15:3694–3709, 2019. doi:10.1021/acs.jctc.9b00199.">Célerse <em>et al.</em>, 2019</a>]</span> pulls the centre of mass <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> of a
 group of atoms (<a class="reference internal" href="#kw-smdatoms" title="kw-smdatoms"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">SMDATOMS</span></code></a>) along a direction <span class="math notranslate nohighlight">\(\mathbf{d}\)</span>
 (<a class="reference internal" href="#kw-smddir" title="kw-smddir"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">SMDDIR</span></code></a>), from its initial position <span class="math notranslate nohighlight">\(\mathbf{R}_0\)</span>. With
 <span class="math notranslate nohighlight">\(\Delta = \mathbf{d} \cdot (\mathbf{R} - \mathbf{R}_0)\)</span> the displacement
@@ -560,13 +560,13 @@ keyword but writes no file).</p>
 
 <div class="thpciting tip admonition">
 <p class="admonition-title">Citing</p>
-<p>If you use this feature, please cite <span class="bibtex-citation" id="id6">[<a class="reference internal" href="#id58" title="Frédéric Célerse, Louis Lagardère, Etienne Derat, and Jean-Philip Piquemal. Massively parallel implementation of steered molecular dynamics in Tinker-HP: comparisons of polarizable and non-polarizable simulations of realistic systems. Journal of Chemical Theory and Computation, 15:3694–3709, 2019. doi:10.1021/acs.jctc.9b00199.">Célerse <em>et al.</em>, 2019</a>]</span>.</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id6">[<a class="reference internal" href="#id59" title="Frédéric Célerse, Louis Lagardère, Etienne Derat, and Jean-Philip Piquemal. Massively parallel implementation of steered molecular dynamics in Tinker-HP: comparisons of polarizable and non-polarizable simulations of realistic systems. Journal of Chemical Theory and Computation, 15:3694–3709, 2019. doi:10.1021/acs.jctc.9b00199.">Célerse <em>et al.</em>, 2019</a>]</span>.</p>
 </div>
 </section>
 <section id="accelerated-md-gpu">
 <h2>Accelerated MD (GPU)<a class="headerlink" href="#accelerated-md-gpu" title="Link to this heading">#</a></h2>
 <p><span class="thpbadges"><span class="thpbadge thpno">CPU</span> <span class="thpbadge">GPU</span> </span></p>
-<p>Accelerated MD <span class="bibtex-citation" id="id7">[<a class="reference internal" href="#id59" title="Donald Hamelberg, John Mongan, and J. Andrew McCammon. Accelerated molecular dynamics: a promising and efficient simulation method for biomolecules. The Journal of Chemical Physics, 120:11919–11929, 2004. doi:10.1063/1.1755656.">Hamelberg <em>et al.</em>, 2004</a>]</span> adds a boost <span class="math notranslate nohighlight">\(\Delta V\)</span> to the
+<p>Accelerated MD <span class="bibtex-citation" id="id7">[<a class="reference internal" href="#id60" title="Donald Hamelberg, John Mongan, and J. Andrew McCammon. Accelerated molecular dynamics: a promising and efficient simulation method for biomolecules. The Journal of Chemical Physics, 120:11919–11929, 2004. doi:10.1063/1.1755656.">Hamelberg <em>et al.</em>, 2004</a>]</span> adds a boost <span class="math notranslate nohighlight">\(\Delta V\)</span> to the
 potential <span class="math notranslate nohighlight">\(V\)</span> when it is below a threshold <span class="math notranslate nohighlight">\(E\)</span>, which lowers the barriers
 while keeping the shape of the landscape:</p>
 <div class="math notranslate nohighlight" id="equation-amd">
@@ -582,7 +582,7 @@ stops the run, so only the dihedral and water boosts are possible. <code class="
 and <code class="docutils literal notranslate"><span class="pre">BAOABRESPA</span></code> apply no boost. Since the boost depends on the energies, they
 are computed at every step while a boost is on, not only at the printed steps.
 Gaussian accelerated MD
-<span class="bibtex-citation" id="id8">[<a class="reference internal" href="#id60" title="Yinglong Miao, Victoria A. Feher, and J. Andrew McCammon. Gaussian accelerated molecular dynamics: unconstrained enhanced sampling and free energy calculation. Journal of Chemical Theory and Computation, 11:3584–3595, 2015. doi:10.1021/acs.jctc.5b00436.">Miao <em>et al.</em>, 2015</a>]</span> (<a class="reference internal" href="#kw-gamd" title="kw-gamd"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">GAMD</span></code></a>) uses instead the harmonic boost</p>
+<span class="bibtex-citation" id="id8">[<a class="reference internal" href="#id61" title="Yinglong Miao, Victoria A. Feher, and J. Andrew McCammon. Gaussian accelerated molecular dynamics: unconstrained enhanced sampling and free energy calculation. Journal of Chemical Theory and Computation, 11:3584–3595, 2015. doi:10.1021/acs.jctc.5b00436.">Miao <em>et al.</em>, 2015</a>]</span> (<a class="reference internal" href="#kw-gamd" title="kw-gamd"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">GAMD</span></code></a>) uses instead the harmonic boost</p>
 <div class="math notranslate nohighlight" id="equation-gamd">
 <span class="eqno">(58)<a class="headerlink" href="#equation-gamd" title="Link to this equation">#</a></span>\[
 \Delta V = \tfrac12 k\,(E - V)^2 \quad (V &lt; E),
@@ -731,7 +731,7 @@ collected and <span class="math notranslate nohighlight">\(E\)</span> and <span 
 <dt class="sig sig-object thp" id="kw-gamdie">
 <span class="sig-name descname"><span class="pre">GAMDIE</span></span>&#160; <span class="thpbadges"><span class="thpbadge thpno"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-gamdie" title="Link to this definition">#</a></dt>
 <dd><p class="thpkwfields"><strong>Type: </strong>1 or 2  ·  <strong>Default: </strong>1</p>
-<p>Choice of the threshold <span class="math notranslate nohighlight">\(E\)</span> <span class="bibtex-citation" id="id9">[<a class="reference internal" href="#id60" title="Yinglong Miao, Victoria A. Feher, and J. Andrew McCammon. Gaussian accelerated molecular dynamics: unconstrained enhanced sampling and free energy calculation. Journal of Chemical Theory and Computation, 11:3584–3595, 2015. doi:10.1021/acs.jctc.5b00436.">Miao <em>et al.</em>, 2015</a>]</span>: 1, <span class="math notranslate nohighlight">\(E = V_{\max}\)</span>; 2,
+<p>Choice of the threshold <span class="math notranslate nohighlight">\(E\)</span> <span class="bibtex-citation" id="id9">[<a class="reference internal" href="#id61" title="Yinglong Miao, Victoria A. Feher, and J. Andrew McCammon. Gaussian accelerated molecular dynamics: unconstrained enhanced sampling and free energy calculation. Journal of Chemical Theory and Computation, 11:3584–3595, 2015. doi:10.1021/acs.jctc.5b00436.">Miao <em>et al.</em>, 2015</a>]</span>: 1, <span class="math notranslate nohighlight">\(E = V_{\max}\)</span>; 2,
 <span class="math notranslate nohighlight">\(E = V_{\min} + (V_{\max} - V_{\min})/k_0\)</span> when
 <span class="math notranslate nohighlight">\(k_0 = (1 - \sigma_0/\sigma_V)(V_{\max} - V_{\min})/(V_{\mathrm{avg}} - V_{\min})\)</span>
 lies in <span class="math notranslate nohighlight">\((0, 1]\)</span>, and the threshold of 1 otherwise.</p>
@@ -799,7 +799,7 @@ the summary: the boosted atoms are chosen by <a class="reference internal" href=
 
 <div class="thpciting tip admonition">
 <p class="admonition-title">Citing</p>
-<p>If you use this feature, please cite <span class="bibtex-citation" id="id10">[<a class="reference internal" href="#id59" title="Donald Hamelberg, John Mongan, and J. Andrew McCammon. Accelerated molecular dynamics: a promising and efficient simulation method for biomolecules. The Journal of Chemical Physics, 120:11919–11929, 2004. doi:10.1063/1.1755656.">Hamelberg <em>et al.</em>, 2004</a>, <a class="reference internal" href="#id60" title="Yinglong Miao, Victoria A. Feher, and J. Andrew McCammon. Gaussian accelerated molecular dynamics: unconstrained enhanced sampling and free energy calculation. Journal of Chemical Theory and Computation, 11:3584–3595, 2015. doi:10.1021/acs.jctc.5b00436.">Miao <em>et al.</em>, 2015</a>]</span>.</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id10">[<a class="reference internal" href="#id60" title="Donald Hamelberg, John Mongan, and J. Andrew McCammon. Accelerated molecular dynamics: a promising and efficient simulation method for biomolecules. The Journal of Chemical Physics, 120:11919–11929, 2004. doi:10.1063/1.1755656.">Hamelberg <em>et al.</em>, 2004</a>, <a class="reference internal" href="#id61" title="Yinglong Miao, Victoria A. Feher, and J. Andrew McCammon. Gaussian accelerated molecular dynamics: unconstrained enhanced sampling and free energy calculation. Journal of Chemical Theory and Computation, 11:3584–3595, 2015. doi:10.1021/acs.jctc.5b00436.">Miao <em>et al.</em>, 2015</a>]</span>.</p>
 </div>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
@@ -814,27 +814,27 @@ PLUMED initialization in <code class="docutils literal notranslate"><span class=
 </details><p class="rubric">References</p>
 <div class="docutils container" id="id11">
 <div role="list" class="citation-list">
-<div class="citation" id="id58" role="doc-biblioentry">
+<div class="citation" id="id59" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>CLDP19<span class="fn-bracket">]</span></span>
 <span class="backrefs">(<a role="doc-backlink" href="#id5">1</a>,<a role="doc-backlink" href="#id6">2</a>)</span>
 <p>Frédéric Célerse, Louis Lagardère, Etienne Derat, and Jean-Philip Piquemal. Massively parallel implementation of steered molecular dynamics in Tinker-HP: comparisons of polarizable and non-polarizable simulations of realistic systems. <em>Journal of Chemical Theory and Computation</em>, 15:3694–3709, 2019. <a class="reference external" href="https://doi.org/10.1021/acs.jctc.9b00199">doi:10.1021/acs.jctc.9b00199</a>.</p>
 </div>
-<div class="citation" id="id49" role="doc-biblioentry">
+<div class="citation" id="id50" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>FKH13<span class="fn-bracket">]</span></span>
 <span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id2">2</a>)</span>
 <p>Giacomo Fiorin, Michael L. Klein, and Jérôme Hénin. Using collective variables to drive molecular dynamics simulations. <em>Molecular Physics</em>, 111:3345–3362, 2013. <a class="reference external" href="https://doi.org/10.1080/00268976.2013.813594">doi:10.1080/00268976.2013.813594</a>.</p>
 </div>
-<div class="citation" id="id59" role="doc-biblioentry">
+<div class="citation" id="id60" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>HMM04<span class="fn-bracket">]</span></span>
 <span class="backrefs">(<a role="doc-backlink" href="#id7">1</a>,<a role="doc-backlink" href="#id10">2</a>)</span>
 <p>Donald Hamelberg, John Mongan, and J. Andrew McCammon. Accelerated molecular dynamics: a promising and efficient simulation method for biomolecules. <em>The Journal of Chemical Physics</em>, 120:11919–11929, 2004. <a class="reference external" href="https://doi.org/10.1063/1.1755656">doi:10.1063/1.1755656</a>.</p>
 </div>
-<div class="citation" id="id60" role="doc-biblioentry">
+<div class="citation" id="id61" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>MFM15<span class="fn-bracket">]</span></span>
 <span class="backrefs">(<a role="doc-backlink" href="#id8">1</a>,<a role="doc-backlink" href="#id9">2</a>,<a role="doc-backlink" href="#id10">3</a>)</span>
 <p>Yinglong Miao, Victoria A. Feher, and J. Andrew McCammon. Gaussian accelerated molecular dynamics: unconstrained enhanced sampling and free energy calculation. <em>Journal of Chemical Theory and Computation</em>, 11:3584–3595, 2015. <a class="reference external" href="https://doi.org/10.1021/acs.jctc.5b00436">doi:10.1021/acs.jctc.5b00436</a>.</p>
 </div>
-<div class="citation" id="id61" role="doc-biblioentry">
+<div class="citation" id="id62" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>TBB+14<span class="fn-bracket">]</span></span>
 <span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id4">2</a>)</span>
 <p>Gareth A. Tribello, Massimiliano Bonomi, Davide Branduardi, Carlo Camilloni, and Giovanni Bussi. PLUMED 2: new feathers for an old bird. <em>Computer Physics Communications</em>, 185:604–613, 2014. <a class="reference external" href="https://doi.org/10.1016/j.cpc.2013.09.018">doi:10.1016/j.cpc.2013.09.018</a>.</p>

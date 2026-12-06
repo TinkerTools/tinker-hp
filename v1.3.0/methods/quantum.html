@@ -384,7 +384,7 @@
 <h1>Nuclear quantum effects (Quantum-HP)<a class="headerlink" href="#nuclear-quantum-effects-quantum-hp" title="Link to this heading">#</a></h1>
 <p>Light nuclei, hydrogen above all, have quantum effects at room temperature
 (zero-point energy, tunnelling) that change structures and thermodynamics.
-Quantum-HP <span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id51" title="Thomas Plé, Nastasia Mauger, Olivier Adjoua, Théo Jaffrelot Inizan, Louis Lagardère, Simon Huppert, and Jean-Philip Piquemal. Routine molecular dynamics simulations including nuclear quantum effects: from force fields to machine learning potentials. Journal of Chemical Theory and Computation, 19:1432–1445, 2023. doi:10.1021/acs.jctc.2c01233.">Plé <em>et al.</em>, 2023</a>]</span> includes them with two methods: path integral
+Quantum-HP <span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id52" title="Thomas Plé, Nastasia Mauger, Olivier Adjoua, Théo Jaffrelot Inizan, Louis Lagardère, Simon Huppert, and Jean-Philip Piquemal. Routine molecular dynamics simulations including nuclear quantum effects: from force fields to machine learning potentials. Journal of Chemical Theory and Computation, 19:1432–1445, 2023. doi:10.1021/acs.jctc.2c01233.">Plé <em>et al.</em>, 2023</a>]</span> includes them with two methods: path integral
 molecular dynamics, exact for static properties but costing one force
 evaluation per bead, and the adaptive quantum thermal bath, approximate but
 at the cost of classical molecular dynamics. Both work with every force field
@@ -397,7 +397,7 @@ quantum effects.</p>
 <p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
 <p>The quantum Boltzmann distribution of the nuclei is that of a classical ring
 polymer: each atom is replaced by <span class="math notranslate nohighlight">\(P\)</span> beads, consecutive beads being linked
-by harmonic springs <span class="bibtex-citation" id="id2">[<a class="reference internal" href="#id52" title="Scott Habershon, David E. Manolopoulos, Thomas E. Markland, and Thomas F. Miller. Ring-polymer molecular dynamics: quantum effects in chemical dynamics from classical trajectories in an extended phase space. Annual Review of Physical Chemistry, 64:387–413, 2013. doi:10.1146/annurev-physchem-040412-110122.">Habershon <em>et al.</em>, 2013</a>]</span>:</p>
+by harmonic springs <span class="bibtex-citation" id="id2">[<a class="reference internal" href="#id53" title="Scott Habershon, David E. Manolopoulos, Thomas E. Markland, and Thomas F. Miller. Ring-polymer molecular dynamics: quantum effects in chemical dynamics from classical trajectories in an extended phase space. Annual Review of Physical Chemistry, 64:387–413, 2013. doi:10.1146/annurev-physchem-040412-110122.">Habershon <em>et al.</em>, 2013</a>]</span>:</p>
 <div class="math notranslate nohighlight" id="equation-pimd-h">
 <span class="eqno">(59)<a class="headerlink" href="#equation-pimd-h" title="Link to this equation">#</a></span>\[
 H_P = \sum_{k=1}^{P} \left[\sum_i \frac{\mathbf{p}_{i,k}^2}{2 m_i}
@@ -417,9 +417,9 @@ The printed temperature is computed from the quantum kinetic energy
 (centroid virial estimator), much higher than the target temperature, which
 is that of the centroid.</p>
 <p>The internal modes of the ring polymer are thermostatted as in thermostatted
-RPMD <span class="bibtex-citation" id="id3">[<a class="reference internal" href="#id55" title="Mariana Rossi, Michele Ceriotti, and David E. Manolopoulos. How to remove the spurious resonances from ring polymer molecular dynamics. The Journal of Chemical Physics, 140:234116, 2014. doi:10.1063/1.4883861.">Rossi <em>et al.</em>, 2014</a>]</span>: the friction of the mode of frequency
+RPMD <span class="bibtex-citation" id="id3">[<a class="reference internal" href="#id56" title="Mariana Rossi, Michele Ceriotti, and David E. Manolopoulos. How to remove the spurious resonances from ring polymer molecular dynamics. The Journal of Chemical Physics, 140:234116, 2014. doi:10.1063/1.4883861.">Rossi <em>et al.</em>, 2014</a>]</span>: the friction of the mode of frequency
 <span class="math notranslate nohighlight">\(\omega_k\)</span> is <span class="math notranslate nohighlight">\(\max(\gamma, \lambda\,\omega_k)\)</span>, with <span class="math notranslate nohighlight">\(\gamma\)</span> the
-<a class="reference internal" href="ensembles.html#kw-friction" title="kw-friction"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">FRICTION</span></code></a> of the centroid and <span class="math notranslate nohighlight">\(\lambda\)</span> = <a class="reference internal" href="#kw-lambda_trpmd" title="kw-lambda_trpmd"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">LAMBDA_TRPMD</span></code></a>. Ring polymer contraction <span class="bibtex-citation" id="id4">[<a class="reference internal" href="#id56" title="Thomas E. Markland and David E. Manolopoulos. An efficient ring polymer contraction scheme for imaginary time path integral simulations. The Journal of Chemical Physics, 129:024105, 2008. doi:10.1063/1.2953308.">Markland and Manolopoulos, 2008</a>]</span>
+<a class="reference internal" href="ensembles.html#kw-friction" title="kw-friction"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">FRICTION</span></code></a> of the centroid and <span class="math notranslate nohighlight">\(\lambda\)</span> = <a class="reference internal" href="#kw-lambda_trpmd" title="kw-lambda_trpmd"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">LAMBDA_TRPMD</span></code></a>. Ring polymer contraction <span class="bibtex-citation" id="id4">[<a class="reference internal" href="#id57" title="Thomas E. Markland and David E. Manolopoulos. An efficient ring polymer contraction scheme for imaginary time path integral simulations. The Journal of Chemical Physics, 129:024105, 2008. doi:10.1063/1.2953308.">Markland and Manolopoulos, 2008</a>]</span>
 computes the expensive forces on fewer beads (<a class="reference internal" href="#kw-nbeads_ctr" title="kw-nbeads_ctr"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">NBEADS_CTR</span></code></a>), and the
 long-range forces can be computed on the centroid only
 (<a class="reference internal" href="#kw-centroid_longrange" title="kw-centroid_longrange"><code class="xref thp thp-kw docutils literal notranslate"><span class="pre">CENTROID_LONGRANGE</span></code></a>).</p>
@@ -463,7 +463,7 @@ and the short-range one on the beads (or contracted beads).</p>
 <dd><p class="thpkwfields"><strong>Type: </strong>real  ·  <strong>Default: </strong>1.0</p>
 <p>Friction of the internal modes, in units of the optimal TRPMD value: 1 is
 optimally thermostatted RPMD, 0 is standard RPMD. It is twice the <span class="math notranslate nohighlight">\(\lambda\)</span>
-of <span class="bibtex-citation" id="id5">Rossi <em>et al.</em> [<a class="reference internal" href="#id55" title="Mariana Rossi, Michele Ceriotti, and David E. Manolopoulos. How to remove the spurious resonances from ring polymer molecular dynamics. The Journal of Chemical Physics, 140:234116, 2014. doi:10.1063/1.4883861.">2014</a>]</span> (1 corresponds to their 0.5). With the QTB thermostats
+of <span class="bibtex-citation" id="id5">Rossi <em>et al.</em> [<a class="reference internal" href="#id56" title="Mariana Rossi, Michele Ceriotti, and David E. Manolopoulos. How to remove the spurious resonances from ring polymer molecular dynamics. The Journal of Chemical Physics, 140:234116, 2014. doi:10.1063/1.4883861.">2014</a>]</span> (1 corresponds to their 0.5). With the QTB thermostats
 the friction of the internal modes is <span class="math notranslate nohighlight">\(\sqrt{\gamma^2 + (\lambda\,\omega_k)^2}\)</span>
 and the default 0.2.</p>
 </dd></dl>
@@ -509,13 +509,13 @@ bead.</p>
 
 <div class="thpciting tip admonition">
 <p class="admonition-title">Citing</p>
-<p>If you use this feature, please cite <span class="bibtex-citation" id="id6">[<a class="reference internal" href="#id52" title="Scott Habershon, David E. Manolopoulos, Thomas E. Markland, and Thomas F. Miller. Ring-polymer molecular dynamics: quantum effects in chemical dynamics from classical trajectories in an extended phase space. Annual Review of Physical Chemistry, 64:387–413, 2013. doi:10.1146/annurev-physchem-040412-110122.">Habershon <em>et al.</em>, 2013</a>, <a class="reference internal" href="#id51" title="Thomas Plé, Nastasia Mauger, Olivier Adjoua, Théo Jaffrelot Inizan, Louis Lagardère, Simon Huppert, and Jean-Philip Piquemal. Routine molecular dynamics simulations including nuclear quantum effects: from force fields to machine learning potentials. Journal of Chemical Theory and Computation, 19:1432–1445, 2023. doi:10.1021/acs.jctc.2c01233.">Plé <em>et al.</em>, 2023</a>]</span>.</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id6">[<a class="reference internal" href="#id53" title="Scott Habershon, David E. Manolopoulos, Thomas E. Markland, and Thomas F. Miller. Ring-polymer molecular dynamics: quantum effects in chemical dynamics from classical trajectories in an extended phase space. Annual Review of Physical Chemistry, 64:387–413, 2013. doi:10.1146/annurev-physchem-040412-110122.">Habershon <em>et al.</em>, 2013</a>, <a class="reference internal" href="#id52" title="Thomas Plé, Nastasia Mauger, Olivier Adjoua, Théo Jaffrelot Inizan, Louis Lagardère, Simon Huppert, and Jean-Philip Piquemal. Routine molecular dynamics simulations including nuclear quantum effects: from force fields to machine learning potentials. Journal of Chemical Theory and Computation, 19:1432–1445, 2023. doi:10.1021/acs.jctc.2c01233.">Plé <em>et al.</em>, 2023</a>]</span>.</p>
 </div>
 </section>
 <section id="quantum-thermal-bath">
 <h2>Quantum thermal bath<a class="headerlink" href="#quantum-thermal-bath" title="Link to this heading">#</a></h2>
 <p><span class="thpbadges"><span class="thpbadge">CPU</span> <span class="thpbadge">GPU</span> </span></p>
-<p>The quantum thermal bath (QTB) <span class="bibtex-citation" id="id7">[<a class="reference internal" href="#id54" title="Hichem Dammak, Yann Chalopin, Marine Laroche, Marc Hayoun, and Jean-Jacques Greffet. Quantum thermal bath for molecular dynamics simulation. Physical Review Letters, 103:190601, 2009. doi:10.1103/PhysRevLett.103.190601.">Dammak <em>et al.</em>, 2009</a>]</span> is a Langevin dynamics
+<p>The quantum thermal bath (QTB) <span class="bibtex-citation" id="id7">[<a class="reference internal" href="#id55" title="Hichem Dammak, Yann Chalopin, Marine Laroche, Marc Hayoun, and Jean-Jacques Greffet. Quantum thermal bath for molecular dynamics simulation. Physical Review Letters, 103:190601, 2009. doi:10.1103/PhysRevLett.103.190601.">Dammak <em>et al.</em>, 2009</a>]</span> is a Langevin dynamics
 whose random force is coloured so that each vibrational mode of frequency
 <span class="math notranslate nohighlight">\(\omega\)</span> receives the energy of a quantum harmonic oscillator,</p>
 <div class="math notranslate nohighlight" id="equation-qtb-theta">
@@ -525,7 +525,7 @@ whose random force is coloured so that each vibrational mode of frequency
 \]</div>
 <p>instead of <span class="math notranslate nohighlight">\(k_B T\)</span>. In anharmonic systems, energy leaks from the high
 frequency modes (rich in zero-point energy) to the low frequency ones. The
-adaptive QTB (adQTB) <span class="bibtex-citation" id="id8">[<a class="reference internal" href="#id53" title="Etienne Mangaud, Simon Huppert, Thomas Plé, Philippe Depondt, Sara Bonella, and Fabio Finocchi. The fluctuation-dissipation theorem as a diagnosis and cure for zero-point energy leakage in quantum thermal bath simulations. Journal of Chemical Theory and Computation, 15:2863–2880, 2019. doi:10.1021/acs.jctc.8b01164.">Mangaud <em>et al.</em>, 2019</a>]</span> corrects this leakage: it
+adaptive QTB (adQTB) <span class="bibtex-citation" id="id8">[<a class="reference internal" href="#id54" title="Etienne Mangaud, Simon Huppert, Thomas Plé, Philippe Depondt, Sara Bonella, and Fabio Finocchi. The fluctuation-dissipation theorem as a diagnosis and cure for zero-point energy leakage in quantum thermal bath simulations. Journal of Chemical Theory and Computation, 15:2863–2880, 2019. doi:10.1021/acs.jctc.8b01164.">Mangaud <em>et al.</em>, 2019</a>]</span> corrects this leakage: it
 measures, for each atom type and frequency, the deviation from the
 fluctuation-dissipation theorem</p>
 <div class="math notranslate nohighlight" id="equation-adqtb-fdt">
@@ -687,7 +687,7 @@ smaller batches need less memory.</p>
 
 <div class="thpciting tip admonition">
 <p class="admonition-title">Citing</p>
-<p>If you use this feature, please cite <span class="bibtex-citation" id="id9">[<a class="reference internal" href="#id53" title="Etienne Mangaud, Simon Huppert, Thomas Plé, Philippe Depondt, Sara Bonella, and Fabio Finocchi. The fluctuation-dissipation theorem as a diagnosis and cure for zero-point energy leakage in quantum thermal bath simulations. Journal of Chemical Theory and Computation, 15:2863–2880, 2019. doi:10.1021/acs.jctc.8b01164.">Mangaud <em>et al.</em>, 2019</a>, <a class="reference internal" href="#id51" title="Thomas Plé, Nastasia Mauger, Olivier Adjoua, Théo Jaffrelot Inizan, Louis Lagardère, Simon Huppert, and Jean-Philip Piquemal. Routine molecular dynamics simulations including nuclear quantum effects: from force fields to machine learning potentials. Journal of Chemical Theory and Computation, 19:1432–1445, 2023. doi:10.1021/acs.jctc.2c01233.">Plé <em>et al.</em>, 2023</a>]</span>.</p>
+<p>If you use this feature, please cite <span class="bibtex-citation" id="id9">[<a class="reference internal" href="#id54" title="Etienne Mangaud, Simon Huppert, Thomas Plé, Philippe Depondt, Sara Bonella, and Fabio Finocchi. The fluctuation-dissipation theorem as a diagnosis and cure for zero-point energy leakage in quantum thermal bath simulations. Journal of Chemical Theory and Computation, 15:2863–2880, 2019. doi:10.1021/acs.jctc.8b01164.">Mangaud <em>et al.</em>, 2019</a>, <a class="reference internal" href="#id52" title="Thomas Plé, Nastasia Mauger, Olivier Adjoua, Théo Jaffrelot Inizan, Louis Lagardère, Simon Huppert, and Jean-Philip Piquemal. Routine molecular dynamics simulations including nuclear quantum effects: from force fields to machine learning potentials. Journal of Chemical Theory and Computation, 19:1432–1445, 2023. doi:10.1021/acs.jctc.2c01233.">Plé <em>et al.</em>, 2023</a>]</span>.</p>
 </div>
 </section>
 <section id="infrared-spectra">
@@ -719,7 +719,7 @@ dipoles and the induced dipoles.</p>
 <span class="sig-name descname"><span class="pre">IR_DECONVOLUTION</span></span>&#160; <span class="thpbadges"><span class="thpbadge"><span class="pre">CPU</span></span> <span class="thpbadge"><span class="pre">GPU</span></span> </span><a class="headerlink" href="#kw-ir_deconvolution" title="Link to this definition">#</a></dt>
 <dd><p class="thpkwfields"><strong>Type: </strong>flag  ·  <strong>Default: </strong>off</p>
 <p>Removes the broadening due to the Langevin friction by deconvolution
-<span class="bibtex-citation" id="id10">[<a class="reference internal" href="#id48" title="Mariana Rossi, Venkat Kapil, and Michele Ceriotti. Fine tuning classical and quantum molecular dynamics using a generalized Langevin equation. The Journal of Chemical Physics, 148:102301, 2018. doi:10.1063/1.4990536.">Rossi <em>et al.</em>, 2018</a>]</span>.</p>
+<span class="bibtex-citation" id="id10">[<a class="reference internal" href="#id49" title="Mariana Rossi, Venkat Kapil, and Michele Ceriotti. Fine tuning classical and quantum molecular dynamics using a generalized Langevin equation. The Journal of Chemical Physics, 148:102301, 2018. doi:10.1063/1.4990536.">Rossi <em>et al.</em>, 2018</a>]</span>.</p>
 </dd></dl>
 
 <dl class="thp keyword">
@@ -802,35 +802,35 @@ integration, contraction, centroid forces), <code class="docutils literal notran
 </details><p class="rubric">References</p>
 <div class="docutils container" id="id11">
 <div role="list" class="citation-list">
-<div class="citation" id="id54" role="doc-biblioentry">
+<div class="citation" id="id55" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">DCL+09</a><span class="fn-bracket">]</span></span>
 <p>Hichem Dammak, Yann Chalopin, Marine Laroche, Marc Hayoun, and Jean-Jacques Greffet. Quantum thermal bath for molecular dynamics simulation. <em>Physical Review Letters</em>, 103:190601, 2009. <a class="reference external" href="https://doi.org/10.1103/PhysRevLett.103.190601">doi:10.1103/PhysRevLett.103.190601</a>.</p>
 </div>
-<div class="citation" id="id52" role="doc-biblioentry">
+<div class="citation" id="id53" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>HMMM13<span class="fn-bracket">]</span></span>
 <span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id6">2</a>)</span>
 <p>Scott Habershon, David E. Manolopoulos, Thomas E. Markland, and Thomas F. Miller. Ring-polymer molecular dynamics: quantum effects in chemical dynamics from classical trajectories in an extended phase space. <em>Annual Review of Physical Chemistry</em>, 64:387–413, 2013. <a class="reference external" href="https://doi.org/10.1146/annurev-physchem-040412-110122">doi:10.1146/annurev-physchem-040412-110122</a>.</p>
 </div>
-<div class="citation" id="id53" role="doc-biblioentry">
+<div class="citation" id="id54" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>MHP+19<span class="fn-bracket">]</span></span>
 <span class="backrefs">(<a role="doc-backlink" href="#id8">1</a>,<a role="doc-backlink" href="#id9">2</a>)</span>
 <p>Etienne Mangaud, Simon Huppert, Thomas Plé, Philippe Depondt, Sara Bonella, and Fabio Finocchi. The fluctuation-dissipation theorem as a diagnosis and cure for zero-point energy leakage in quantum thermal bath simulations. <em>Journal of Chemical Theory and Computation</em>, 15:2863–2880, 2019. <a class="reference external" href="https://doi.org/10.1021/acs.jctc.8b01164">doi:10.1021/acs.jctc.8b01164</a>.</p>
 </div>
-<div class="citation" id="id56" role="doc-biblioentry">
+<div class="citation" id="id57" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">MM08</a><span class="fn-bracket">]</span></span>
 <p>Thomas E. Markland and David E. Manolopoulos. An efficient ring polymer contraction scheme for imaginary time path integral simulations. <em>The Journal of Chemical Physics</em>, 129:024105, 2008. <a class="reference external" href="https://doi.org/10.1063/1.2953308">doi:10.1063/1.2953308</a>.</p>
 </div>
-<div class="citation" id="id51" role="doc-biblioentry">
+<div class="citation" id="id52" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>PMA+23<span class="fn-bracket">]</span></span>
 <span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id6">2</a>,<a role="doc-backlink" href="#id9">3</a>)</span>
 <p>Thomas Plé, Nastasia Mauger, Olivier Adjoua, Théo Jaffrelot Inizan, Louis Lagardère, Simon Huppert, and Jean-Philip Piquemal. Routine molecular dynamics simulations including nuclear quantum effects: from force fields to machine learning potentials. <em>Journal of Chemical Theory and Computation</em>, 19:1432–1445, 2023. <a class="reference external" href="https://doi.org/10.1021/acs.jctc.2c01233">doi:10.1021/acs.jctc.2c01233</a>.</p>
 </div>
-<div class="citation" id="id55" role="doc-biblioentry">
+<div class="citation" id="id56" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>RCM14<span class="fn-bracket">]</span></span>
 <span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id5">2</a>)</span>
 <p>Mariana Rossi, Michele Ceriotti, and David E. Manolopoulos. How to remove the spurious resonances from ring polymer molecular dynamics. <em>The Journal of Chemical Physics</em>, 140:234116, 2014. <a class="reference external" href="https://doi.org/10.1063/1.4883861">doi:10.1063/1.4883861</a>.</p>
 </div>
-<div class="citation" id="id48" role="doc-biblioentry">
+<div class="citation" id="id49" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id10">RKC18</a><span class="fn-bracket">]</span></span>
 <p>Mariana Rossi, Venkat Kapil, and Michele Ceriotti. Fine tuning classical and quantum molecular dynamics using a generalized Langevin equation. <em>The Journal of Chemical Physics</em>, 148:102301, 2018. <a class="reference external" href="https://doi.org/10.1063/1.4990536">doi:10.1063/1.4990536</a>.</p>
 </div>

@@ -240,7 +240,10 @@ temperature of the simulation. The electrostatics leg uses the same input
 with `lowerBoundary 0.5` and `upperBoundary 1.0`. Without `shared` and
 `sharedFreq`, the `abf` block runs a single walker.
 
-Lambda-ABF-OPES replaces the `abf` block by an OPES bias on $\lambda$:
+Lambda-ABF-OPES {cite:p}`Ansari2025` adds an OPES bias on $\lambda$ to the
+adaptive biasing force: ABF lowers the free energy barriers while OPES
+fills the valleys, which speeds up the convergence. Keep the `abf` block
+above and add an `opes_metad` block on the same variable:
 
 ```text
 opes_metad {
