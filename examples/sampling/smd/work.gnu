@@ -6,8 +6,8 @@ set output 'work.png'
 set key spacing 2.0
 set key on at 700,15 box
 set key width 5
-set xrange[0:15]
-set yrange[-5:40]
+set xrange[0:20]
+set yrange[-5:50]
 set ylabel "Pulling work (kcal/mol)" offset -1.5, 0
 set xlabel "Distance (\305)" offset 0, -0.6
 set grid

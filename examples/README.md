@@ -16,7 +16,7 @@ together.
 | [`forcefields/amoeba-plus`](forcefields/amoeba-plus) | AMOEBA+ with charge transfer and charge flux | CPU, GPU |
 | [`dynamics/respa`](dynamics/respa) | BAOAB-RESPA1 with a 6 fs outer step | CPU, GPU |
 | [`dynamics/ice`](dynamics/ice) | triclinic cell, minimization, NPT at 3000 atm | CPU, GPU |
-| [`free-energy/lambda-abf`](free-energy/lambda-abf) | lambda-ABF: hydration of water, host-guest binding | CPU, GPU (with Colvars) |
+| [`free-energy/lambda-abf`](free-energy/lambda-abf) | lambda-ABF-OPES: hydration of water, host-guest binding | CPU, GPU (with Colvars) |
 | [`sampling/plumed`](sampling/plumed) | PLUMED metadynamics of an ion pair | CPU, GPU (with PLUMED) |
 | [`sampling/smd`](sampling/smd) | steered MD at constant velocity and constant force | CPU, GPU |
 | [`sampling/umbrella`](sampling/umbrella) | umbrella sampling and WHAM | CPU, GPU |

@@ -6,9 +6,9 @@ set output 'Force_time.png'
 set key spacing 2.0
 set key on at 700,15 box
 set key width 5
-set xrange[0:1500]
+set xrange[0:2000]
 set yrange[-10:15]
-set ylabel "Pulling force (kcal/mol.\305^2)" offset -1.5, 0
+set ylabel "Pulling force along n (kcal/mol/\305)" offset -1.5, 0
 set xlabel'Time (ps)' offset 0, -0.6
 set grid
 set xlabel font "Helvetica,30"

@@ -28,3 +28,21 @@ abf {
   fullSamples 200
   historyFreq 1000
 }
+
+# lambda-ABF-OPES: an OPES bias on the same variable fills the free energy
+# valleys while ABF flattens the barriers (Ansari et al., 2025); remove this
+# block to run plain lambda-ABF
+opes_metad {
+  name opes_l
+  colvars l
+  newHillFrequency 300
+  barrier 5
+  adaptiveSigma on
+  neighborList on
+  printTrajectoryFrequency 1000
+  pmf on
+  pmfColvars l
+  pmfHistoryFrequency 1000
+  outputEnergy on
+  explore on
+}

@@ -1,94 +1,161 @@
-# Steered molecular dynamics: benzene leaving lysozyme
+# Steered molecular dynamics: pulling benzene out of lysozyme
 
-A benzene molecule bound in the buried pocket of lysozyme (PDB 181L),
-solvated and neutralized (19 789 atoms, CHARMM22 with CMAP and benzene
-parameters in `charmm22cmap-benzene.prm`), is pulled out of the pocket by
-steered molecular dynamics (SMD), at constant velocity (CVSMD) or with a
-constant force (CFSMD).
+A benzene molecule bound in the buried pocket of the L99A mutant of T4
+lysozyme (PDB 181L) is pulled out of the pocket by steered molecular dynamics
+(SMD): a spring attached to the benzene is moved at constant velocity, and
+the force needed to drag the benzene along tells where it meets resistance.
+The work done along the pull is the starting point of free energy estimates
+from nonequilibrium pulls.
 
 | | |
 |---|---|
-| Shows | the `CVSMD` and `CFSMD` keywords, the SMD output, the pulling work |
-| Runs on | CPU and GPU |
-| Size, time | 19 789 atoms; a 2 ns pull is 200 000 steps of 10 fs (BAOAB-RESPA1 with `heavy-hydrogen`) |
+| You will learn | the `CVSMD` keywords; the SMD output file; plotting the pulling distance, force and work; why one pull does not give a free energy |
+| Prerequisites | a GPU build of Tinker-HP; gnuplot and tclsh for the plots; the first tutorial, [`../../basics/watersmall`](../../basics/watersmall) |
+| Runs on, time | GPU (in Tinker-HP 1.3.0, SMD is unstable with the CPU code: fixed in a later release); a 2 ns pull is 1 000 000 steps of 2 fs, about 20 minutes on one RTX 3090 |
+| Size | 19 789 atoms: lysozyme, benzene, water and ions, cubic box of 60 Å, CHARMM22 with CMAP and benzene parameters (`charmm22cmap-benzene.prm`) |
 
-## Method
+Set `BIN` as in [`../../basics/watersmall`](../../basics/watersmall) and run
+everything in this directory.
 
-In **CVSMD**, a harmonic spring of constant `SMDk` links the center of mass
-(COM) of the steered atoms to a dummy point that moves at constant velocity
-`SMDvel` along the direction **n** (`SMDdir`, normalized by Tinker-HP):
+## 1. The method: constant velocity SMD
 
-U = ½ k (v t − (**R**(t) − **R**₀)·**n**)²
+A harmonic spring of constant k links the center of mass (COM) **R**(t) of
+the steered atoms to a dummy point that starts on the initial COM **R**₀ and
+moves at constant velocity v along a direction **n**:
 
-where **R**₀ is the initial COM. An optional second spring (`SMDk2`)
-restrains the motion perpendicular to **n**. In **CFSMD**, a constant force
-`SMDfor` (kcal/mol/Å) is applied to the COM along **n**. The manual's
-sampling page describes every SMD keyword.
+U(t) = ½ k (v t − (**R**(t) − **R**₀)·**n**)²
 
-Here the steered atoms are the 12 atoms of benzene (`SMDatoms 12 -2604 2615`,
-the atoms 2604 to 2615), pulled along (-4.834, 5.513, -2.323), towards the
-exit of the pocket; CVSMD uses k = 7 kcal/mol/Å² and v = 0.01 Å/ps, so 2 ns
-pull the COM by 20 Å; CFSMD a force of 5 kcal/mol/Å.
+As long as the benzene follows the dummy point, the spring is relaxed; when
+the benzene is held back (by the walls of the pocket), the spring stretches
+and pulls harder. The force of the spring along **n** is recorded during the
+pull, and its integral along the path is the work W.
 
-With the domain decomposition, every steered atom must be known by a process
-that computes the COM: when they spread over more than a few Å, set
-`dd-cutoff` to at least the radius of gyration of the steered atoms.
+## 2. The key file
 
-## Run
+`cvsmd.key` is a usual setup (the 60 Å box, particle mesh Ewald for the
+charges, `integrator respa` with 2 fs steps, `archive`) followed by the SMD
+block:
 
-With `BIN` as in [`../../basics/watersmall`](../../basics/watersmall/README.md),
-each run in its own copy of the directory (both write `SMD_output.dat`):
+| Keyword | Meaning |
+|---|---|
+| `CVSMD` | constant velocity SMD |
+| `SMDk 7.00` | spring constant k, kcal/mol/Å² |
+| `SMDvel 0.01` | velocity v of the dummy point, Å/ps: 2 ns move it by 20 Å |
+| `SMDatoms 12 -2604 2615` | the steered atoms: 12 atoms, the range 2604 to 2615 (the benzene) |
+| `SMDdir -4.834 5.513 -2.323` | the direction **n**, towards the exit of the pocket (normalized by Tinker-HP) |
+| `SMDoutputfreq 500` | a line of `SMD_output.dat` every 500 steps (1 ps) |
+| `SMDdt 0.002` | the advance of the spring at each step: it must equal the time step (ps) |
+
+Four atoms of the protein are held fixed (`inactive 2 845 1964 2582`), so
+that the protein does not drift along with the benzene, and the CMAP term is
+turned off (`tortorterm none`).
+
+With the domain decomposition, every steered atom must be known by the
+process that computes the COM: when the steered atoms spread over more than
+a few Å, set `dd-cutoff` to at least their radius of gyration.
+
+## 3. Run
 
 ```sh
-mpirun -np 8 $BIN/dynamic.prod system -k cvsmd.key 200000 10.0 1.0 4 300.0 1.0   # CVSMD, NPT
-mpirun -np 8 $BIN/dynamic.prod system -k cfsmd.key 200000 10.0 1.0 2 300.0       # CFSMD, NVT
+mpirun -np 1 $BIN/dynamic.fpa system -k cvsmd.key 1000000 2.0 1.0 4 300.0 1.0
 ```
 
-## Output and analysis
+with the program of your GPU build (`.fpa` in mixed precision, `.gpu` in
+double precision). `-k cvsmd.key` gives the key file, as its name differs
+from the one of `system.xyz`; then 1 000 000 steps of 2 fs, a frame every
+1 ps, NPT at 300 K and 1 atm.
 
-`SMD_output.dat` first lists the SMD parameters read from the keyfile, the
-steered atoms, the initial COM and the normalized direction (with a message
-and a stop if a parameter is missing or wrong), then one line per output
-interval (`SMDoutputfreq` steps), starting with `SMD`:
+## 4. The output
+
+`SMD_output.dat` first lists the SMD parameters, the steered atoms, the
+initial COM and the normalized direction:
+
+```text
+   Automatic coordinates of the SMD COM :
+           -7.879       5.403       1.177
+   ...
+   Normalized motion directory vector:
+     -0.628497236     0.716778085    -0.302027116
+```
+
+(a missing or wrong parameter is reported there, and the run stops), then
+one line per picosecond:
 
 | Column | Content |
 |---|---|
+| 1 | `SMD` |
 | 2 | time (ps) |
 | 3, 4, 5 | x, y, z of the COM (Å) |
-| 6, 7, 8 | x, y, z of the spring force (CVSMD only) |
+| 6, 7, 8 | x, y, z of the spring force (kcal/mol/Å) |
 
-The `.gnu` scripts (gnuplot) and `work.tcl` (tclsh) plot three curves from
-`SMD_output.dat`:
+## 5. Plots
 
-1. **Distance of the COM from its start against time**, both methods:
-   `gnuplot cvsmd_distance_vs_time.gnu` (or `cfsmd_...`), which writes
-   `Time_distance.png`. Set `xCOM`, `yCOM`, `zCOM` in the script to the
-   initial COM printed at the top of `SMD_output.dat`.
-2. **Pulling force against time**, CVSMD: `gnuplot force_vs_time.gnu`
-   (`Force_time.png`).
-3. **Pulling work against distance**, CVSMD: `tclsh work.tcl` integrates the
-   force along the pull into `work.dat`, then `gnuplot work.gnu`. Set the
-   normalized direction `nx`, `ny`, `nz` (from `SMD_output.dat`), the
-   velocity `v`, the time step `dt` (ps) and `outputfreq` at the top of
-   `work.tcl` to those of the run.
+The scripts read `SMD_output.dat` in this directory; their parameters (the
+initial COM, the direction, v, the time step and the output interval) are
+set for this example, and must be changed for another system:
+
+1. **Displacement of the COM along n against time**, with the dummy point:
+   `gnuplot cvsmd_distance_vs_time.gnu` writes `Time_distance.png`
+   (`xCOM`, `yCOM`, `zCOM` at the top: the initial COM; `xdir`, `ydir`,
+   `zdir`: the normalized direction).
+2. **Pulling force along n against time**: `gnuplot force_vs_time.gnu`
+   writes `Force_time.png` (`xdir`, `ydir`, `zdir`: the normalized
+   direction).
+3. **Work against the distance pulled**: `tclsh work.tcl` integrates the
+   force along the pull into `work.dat`, then `gnuplot work.gnu` writes
+   `work.png` (`nx`, `ny`, `nz`, `v`, `dt` and `outputfreq` at the top of
+   `work.tcl`).
 
 ## Expected results
 
-`cvsmd.SMD_output.ref` and `cfsmd.SMD_output.ref` are the outputs of
-complete runs, and the `.png` files their curves:
+`cvsmd.SMD_output.ref` is the output of a complete 2 ns pull with the GPU
+code of Tinker-HP 1.3.0, and `cvsmd_distance.png`, `cvsmd_force.png` and
+`cvsmd_work.png` are its three plots:
 
-- CVSMD (`cvsmd_distance.png`, `cvsmd_force.png`, `cvsmd_work.png`): the
-  COM follows the dummy point; the pulling force rises to a plateau of about
-  10 kcal/mol/Å between 300 and 500 ps, while benzene leaves the pocket,
-  then falls as the structure relaxes. The work along the pull reaches about
-  36 kcal/mol.
-- CFSMD (`cfsmd_distance.png`): 5 kcal/mol/Å does not take benzene out of
-  the pocket within the run; a larger force or a longer run is needed.
+![Displacement of the COM along n and the dummy point against time](cvsmd_distance.png)
 
-A single pull overestimates the free energy of the process: free energies
-come from many pulls, through the Jarzynski equality,
-exp(−βΔF) = ⟨exp(−βW)⟩, or its second order cumulant expansion when the
-work distribution is close to Gaussian, and from slower pulls. Exercises:
-estimate the cost of 20 pulls at 1, 0.1, 0.01 and 0.001 Å/ps; run 10 pulls
-at 0.1 Å/ps and compare ΔF from the Jarzynski equality and from the
-cumulant expansion.
+![Pulling force along n against time](cvsmd_force.png)
+
+![Pulling work against the distance pulled](cvsmd_work.png)
+
+Along the pull:
+
+| Time (ps) | 250 | 400 | 500 | 750 | 1000 | 1500 | 2000 |
+|---|---|---|---|---|---|---|---|
+| Dummy point (Å) | 2.5 | 4.0 | 5.0 | 7.5 | 10.0 | 15.0 | 20.0 |
+| COM along n (Å) | 1.2 | 2.9 | 4.4 | 7.8 | 9.9 | 15.0 | 20.1 |
+| Work (kcal/mol) | 10.9 | 22.6 | 26.5 | 29.2 | 28.5 | 36.1 | 37.7 |
+
+- While the benzene is in the pocket, it lags behind the dummy point and the
+  force rises, up to about 9 kcal/mol/Å (averaged over 50 ps) around 370 ps;
+- it leaves the pocket between 400 and 750 ps: the force falls and the COM
+  catches up with the dummy point;
+- once in the solvent the force averages about 1 kcal/mol/Å (the friction of
+  water at 0.01 Å/ps) and the work keeps increasing slowly, to about 38
+  kcal/mol after 20 Å.
+
+Another pull, with other random numbers, gives a similar profile with a peak force between 8 and 10 kcal/mol/Å; the work at
+the end varies by a few kcal/mol.
+
+A single pull overestimates the free energy of the process: part of the work
+is dissipated (the friction above). Free energies come from many pulls,
+through the Jarzynski equality exp(−ΔF/kT) = ⟨exp(−W/kT)⟩, or its second
+order cumulant expansion ΔF ≈ ⟨W⟩ − (⟨W²⟩ − ⟨W⟩²)/2kT when the work
+distribution is close to Gaussian, and from slower pulls.
+
+## Going further
+
+- Estimate the cost of 20 pulls at 1, 0.1, 0.01 and 0.001 Å/ps.
+- Run 10 pulls at 0.1 Å/ps (200 ps each) and compare ΔF from the Jarzynski
+  equality and from the cumulant expansion.
+- The manual describes every SMD keyword, including the second spring
+  restraining the motion perpendicular to **n** (`SMDk2`):
+  [sampling methods](https://tinkertools.github.io/tinker-hp/latest/methods/sampling.html).
+
+## Troubleshooting
+
+- *`SMD_output.dat` stops with a message*: a keyword of the SMD block is
+  missing or wrong; the message names it.
+- *`work.tcl` gives a wrong scale*: `dt` and `outputfreq` at its top must be
+  those of the run (the time between two lines of `SMD_output.dat` is
+  `dt` × `outputfreq`).

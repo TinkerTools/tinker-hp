@@ -79,6 +79,11 @@ a shared manual, parameters, examples and Python interface.
   variable needs a group of them together.
 - PLUMED 2.10 is bundled for both codes, with Colvars 2026-09-10 and Tcl
   8.6.13 (`external/`).
+- Tutorials reworked after the release, without code change: the READMEs of
+  `examples/` walk through each input and its results, checked with 1.3.0; a
+  system preparation tutorial (ubiquitin from the PDB), WHAM in the umbrella
+  sampling example, lambda-ABF-OPES inputs; the constant force SMD example
+  was removed.
 
 ### Fixed
 
