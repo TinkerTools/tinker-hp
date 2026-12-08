@@ -18,7 +18,7 @@ together.
 | [`dynamics/ice`](dynamics/ice) | triclinic cell, minimization, NPT at 3000 atm | CPU, GPU |
 | [`free-energy/lambda-abf`](free-energy/lambda-abf) | lambda-ABF-OPES: hydration of water, host-guest binding | CPU, GPU (with Colvars) |
 | [`sampling/plumed`](sampling/plumed) | PLUMED metadynamics of an ion pair | CPU, GPU (with PLUMED) |
-| [`sampling/smd`](sampling/smd) | steered MD at constant velocity and constant force | CPU, GPU |
+| [`sampling/smd`](sampling/smd) | steered MD at constant velocity: benzene out of lysozyme | GPU |
 | [`sampling/umbrella`](sampling/umbrella) | umbrella sampling and WHAM | CPU, GPU |
 | [`quantum`](quantum) | nuclear quantum effects: RPMD, QTB, adQTB | CPU, GPU |
 | [`deephp`](deephp) | Deep-HP: a machine learning potential, alone or embedded in AMOEBA; DMTS with a force-only model | GPU (with Deep-HP) |
@@ -67,8 +67,8 @@ python3 examples/smoke.py --code gpu --bin gpu/build/gpu-fpa/bin --precision fpa
 ## Benchmarks
 
 Larger systems used to measure performance (COX-2 with AMOEBA and CHARMM,
-DHFR with CHARMM, the water boxes puddle and pond, from 23 558 to 288 000
-atoms) are not in the repository: they are in the archive
+DHFR with CHARMM, the water boxes puddle and pond, STMV with AMOEBA and
+AMBER, from 23 558 to 1 066 624 atoms) are not in the repository: they are in the archive
 `tinker-hp-benchmarks-v1.3.0.tar.gz` attached to the
 [release](https://github.com/TinkerTools/tinker-hp/releases). The AMOEBA
 DHFR ([`basics/dhfr`](basics/dhfr)) and ubiquitin
