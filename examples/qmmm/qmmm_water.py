@@ -69,6 +69,8 @@ def parse_args():
     p.add_argument("--write", type=int, default=5, help="write a frame every n steps (0: none)")
     p.add_argument("--seed", type=int, default=12345, help="random seed (velocities, thermostat)")
     p.add_argument("--out", default="qmmm_water", help="prefix of the key and trajectory files")
+    p.add_argument("--dipole", action="store_true",
+                   help="also print the dipole (D) of the QM water in the box, and in vacuum at the same geometry")
     return p.parse_args()
 
 
@@ -79,6 +81,18 @@ def qm_geometry(xyz):
     r1, r2 = np.linalg.norm(d1), np.linalg.norm(d2)
     angle = np.degrees(np.arccos(np.dot(d1, d2) / (r1 * r2)))
     return r1, r2, angle
+
+
+def dipoles(engine):
+    """Dipole (D) of the QM water from the last SCF in the box, and in vacuum at the same geometry."""
+    from pyscf import dft, scf
+
+    mol = engine.mf.mol
+    box = np.linalg.norm(engine.mf.dip_moment(unit="Debye", verbose=0))
+    vac = scf.RHF(mol) if engine.xc is None else dft.RKS(mol, xc=engine.xc)
+    vac.verbose = 0
+    vac.kernel()
+    return box, np.linalg.norm(vac.dip_moment(unit="Debye", verbose=0))
 
 
 def write_frame(f, step, time_ps, xyz, symbols, box):
@@ -120,7 +134,8 @@ def main():
         print(f"periodic box {sim.get_box()[0]:.3f} A, near sites within {args.rcut} A, "
               f"polarizable embedding: {qmmm.polarizable}")
         print(f"{'step':>6s} {'time(ps)':>9s} {'E_pot':>14s} {'E_kin':>12s} {'E_tot':>14s} "
-              f"{'T(K)':>8s} {'r(OH1)':>7s} {'r(OH2)':>7s} {'HOH':>7s}")
+              f"{'T(K)':>8s} {'r(OH1)':>7s} {'r(OH2)':>7s} {'HOH':>7s}"
+              + (f" {'mu_box':>7s} {'mu_vac':>7s}" if args.dipole else ""))
 
     symbols = [SYMBOLS.get(int(z), "X") for z in sim.atomic_numbers]
     box = sim.get_box()[0]
@@ -140,7 +155,8 @@ def main():
             if master and istep % args.iprint == 0:
                 r1, r2, angle = qm_geometry(xyz)
                 print(f"{istep:6d} {istep * args.dt / 1000:9.4f} {epot:14.4f} {ekin:12.4f} "
-                      f"{epot + ekin:14.4f} {temp:8.2f} {r1:7.4f} {r2:7.4f} {angle:7.2f}",
+                      f"{epot + ekin:14.4f} {temp:8.2f} {r1:7.4f} {r2:7.4f} {angle:7.2f}"
+                      + (" {:7.3f} {:7.3f}".format(*dipoles(engine)) if args.dipole else ""),
                       flush=True)
             if traj and istep % args.write == 0:
                 write_frame(traj, istep, istep * args.dt / 1000, xyz, symbols, box)

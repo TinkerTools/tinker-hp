@@ -82,8 +82,9 @@ a shared manual, parameters, examples and Python interface.
 - Tutorials reworked after the release, without code change: the READMEs of
   `examples/` walk through each input and its results, checked with 1.3.0; a
   system preparation tutorial (ubiquitin from the PDB), WHAM in the umbrella
-  sampling example, lambda-ABF-OPES inputs; the constant force SMD example
-  was removed.
+  sampling example, lambda-ABF-OPES inputs, a QM/MM tutorial (the dipole of
+  a quantum water in AMOEBA water, option `--dipole` of `qmmm_water.py`); the
+  constant force SMD example was removed.
 
 ### Fixed
 
