@@ -90,7 +90,7 @@ Each option, precision and interface is described in the
 
 ## How to cite
 
-Published work that uses Tinker-HP cites Tinker 8 and Tinker-HP:
+Published work that uses Tinker-HP should cite:
 
 
 - L. Lagardère et al., "Tinker-HP: a massively parallel molecular dynamics
@@ -102,7 +102,7 @@ and, depending on what was used:
 
 - the GPU code: O. Adjoua et al., *J. Chem. Theory Comput.* 17, 2034-2053 (2021),
   [doi:10.1021/acs.jctc.0c01164](https://doi.org/10.1021/acs.jctc.0c01164)
-- Deep-HP: T. Jaffrelot Inizan et al., *Chem. Sci.* 14, 5438-5452 (2023),
+- Deep-HP (neural network engine): T. Jaffrelot Inizan et al., *Chem. Sci.* 14, 5438-5452 (2023),
   [doi:10.1039/D2SC04815A](https://doi.org/10.1039/D2SC04815A)
 - Quantum-HP (nuclear quantum effects): T. Plé et al., *J. Chem. Theory Comput.* 19, 1432-1445 (2023),
   [doi:10.1021/acs.jctc.2c01233](https://doi.org/10.1021/acs.jctc.2c01233)
