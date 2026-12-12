@@ -6,9 +6,9 @@
 [![License](https://img.shields.io/badge/license-Tinker-lightgrey)](LICENSE)
 
 Tinker-HP is a massively parallel molecular dynamics package for large
-biomolecular systems with polarizable force fields (AMOEBA, AMOEBA+, HIPPO)
-as well as classical ones (AMBER, CHARMM, OPLS), and with machine learning
-potentials (Deep-HP). It runs on CPUs (MPI) and on NVIDIA GPUs (one or
+biomolecular systems with polarizable force fields (AMOEBA, AMOEBA+, HIPPO, ...)
+as well as classical ones (AMBER, CHARMM, OPLS, ...), and with machine learning
+potentials via Deep-HP (FeNNix-Bio1, ANI/ANI-2X, MACE, ...). It runs on CPUs (MPI) and on NVIDIA GPUs (one or
 several), and can be driven from Python.
 
 ## Features at a glance
