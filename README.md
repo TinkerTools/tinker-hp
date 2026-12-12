@@ -106,7 +106,7 @@ and, depending on what was used:
   [doi:10.1039/D2SC04815A](https://doi.org/10.1039/D2SC04815A)
 - Quantum-HP (nuclear quantum effects): T. Plé et al., *J. Chem. Theory Comput.* 19, 1432-1445 (2023),
   [doi:10.1021/acs.jctc.2c01233](https://doi.org/10.1021/acs.jctc.2c01233)
-  - J. A. Rackers, M. L. Laury, C. Lu, Z. Wang, L. Lagardère, J.-P. Piquemal,
+- J. A. Rackers, M. L. Laury, C. Lu, Z. Wang, L. Lagardère, J.-P. Piquemal,
   P. Ren and J. W. Ponder, "TINKER 8: A Modular Software Package for Molecular
   Design and Simulation", *J. Chem. Theory Comput.* 14 (2018),
   [doi:10.1021/acs.jctc.8b00529](https://doi.org/10.1021/acs.jctc.8b00529)
